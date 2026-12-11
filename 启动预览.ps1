@@ -1,0 +1,8 @@
+﻿param([ValidateRange(0, 65535)][int]$Port = 18796, [switch]$NoBrowser)
+$ErrorActionPreference = 'Stop'
+$runtime = Join-Path $PSScriptRoot 'tools/node/node.exe'
+$server = Join-Path $PSScriptRoot 'tools/serve.mjs'
+$flags = @('--port', [string]$Port)
+if ($NoBrowser) { $flags += '--no-open' }
+& $runtime $server @flags
+exit $LASTEXITCODE

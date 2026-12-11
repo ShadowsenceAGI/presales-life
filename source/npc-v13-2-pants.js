@@ -1,0 +1,15 @@
+ function leg(l){
+ if(!window.NPC132_SHOES?.[cfg.id]){shoe(l);const ahe=cfg.id==='ahe';let r=ahe?[6.1,5.4,4.6]:(window.NPC13_CHARACTERS?.[cfg.id]?.legRadii||[10.4,9.7,8]),shin=b['shin_'+l.side],ankle=b['foot_'+l.side],L=Math.hypot(ankle.x-shin.x,ankle.y-shin.y)||1;
+ if(cfg.id==='guyan')r=[r[0],r[1],4.1];
+ const cuff=(ahe||cfg.id==='guyan')?{x:ankle.x+(ankle.x-shin.x)/L*.7,y:ankle.y+(ankle.y-shin.y)/L*.7}:ankle;
+ rounded(b['thigh_'+l.side],shin,cuff,...r,cfg.pants,cfg.pantLight);if(ahe||cfg.id==='guyan')npcDrawShoe(c,A,p,l,true);return;}
+ shoe(l);const chain=p.npc11.chains.find(q=>q.leg.side===l.side),shape=chain.shoe,a=shape.selected.meta,rimState=chain.artView==='N'&&shape.selected.state==='heel'?'flat':shape.selected.state,data=window.NPC132_SHOES[cfg.id].views[chain.artView][rimState],ankle=b['foot_'+l.side],knots=shape.warp;
+ const warp=(y,k,slope)=>{if(!k)return slope?y:0;if(y<=k[0][0])return k[0][1]+(slope?y-k[0][0]:0);if(y>=k.at(-1)[0])return k.at(-1)[1]+(slope?y-k.at(-1)[0]:0);let j=1;while(j<k.length-1&&y>k[j][0])j++;return mix(k[j-1][1],k[j][1],(y-k[j-1][0])/(k[j][0]-k[j-1][0]));};
+ const map=point=>{const x=(point[0]-a.pivot[0])*a.unit,y=(point[1]-a.pivot[1])*a.unit;return{x:ankle.x+chain.artFlip*(knots?x+warp(y,shape.warpX,false):shape.matrix[0]*x+shape.matrix[2]*y),y:ankle.y+(knots?warp(y,knots,true):shape.matrix[1]*x+shape.matrix[3]*y)}};
+ const boneHip=b['thigh_'+l.side],knee=b['shin_'+l.side],upperLength=Math.hypot(knee.x-boneHip.x,knee.y-boneHip.y)||1,hip={x:boneHip.x+(boneHip.x-knee.x)/upperLength*7.5,y:boneHip.y+(boneHip.y-knee.y)/upperLength*7.5},rad=window.NPC13_CHARACTERS[cfg.id].legRadii,normal=(u,v)=>{const L=Math.hypot(v.x-u.x,v.y-u.y)||1;return{x:-(v.y-u.y)/L,y:(v.x-u.x)/L}},n1=normal(hip,knee),n2=normal(knee,ankle),n={x:(n1.x+n2.x)/2,y:(n1.y+n2.y)/2},off=(p,n,r)=>({x:p.x+n.x*r,y:p.y+n.y*r});
+ const ends=[map(data.insertion.left),map(data.insertion.right)],middle=map(data.insertion.center);ends.sort((u,v)=>(v.x-ankle.x)*n2.x+(v.y-ankle.y)*n2.y-((u.x-ankle.x)*n2.x+(u.y-ankle.y)*n2.y));
+ const [zl,zr]=ends,al=off(hip,n1,rad[0]),ar=off(hip,n1,-rad[0]),kl=off(knee,n,rad[1]),kr=off(knee,n,-rad[1]),at=(u,v,t)=>({x:mix(u.x,v.x,t),y:mix(u.y,v.y,t)}),m1=at(al,kl,.65),m2=at(kl,zl,.55),m3=at(zr,kr,.45),m4=at(kr,ar,.35);
+ c.fillStyle=cfg.pants;c.strokeStyle=edge;c.lineWidth=1.45;c.lineJoin='round';c.beginPath();c.moveTo(al.x,al.y);c.lineTo(m1.x,m1.y);c.quadraticCurveTo(kl.x,kl.y,m2.x,m2.y);c.lineTo(zl.x,zl.y);c.quadraticCurveTo(middle.x,middle.y,zr.x,zr.y);c.lineTo(m3.x,m3.y);c.quadraticCurveTo(kr.x,kr.y,m4.x,m4.y);c.lineTo(ar.x,ar.y);c.closePath();c.fill();
+ c.beginPath();c.moveTo(al.x,al.y);c.lineTo(m1.x,m1.y);c.quadraticCurveTo(kl.x,kl.y,m2.x,m2.y);c.lineTo(zl.x,zl.y);c.moveTo(zr.x,zr.y);c.lineTo(m3.x,m3.y);c.quadraticCurveTo(kr.x,kr.y,m4.x,m4.y);c.lineTo(ar.x,ar.y);c.stroke();
+ c.beginPath();c.moveTo(hip.x-1.5,hip.y+2);const stop=at(knee,middle,.77);c.quadraticCurveTo(knee.x-1.5,knee.y,stop.x-1.5,stop.y);c.strokeStyle=cfg.pantLight;c.lineWidth=2.5;c.lineCap='round';c.stroke();npcDrawShoe(c,A,p,l,true);
+ }

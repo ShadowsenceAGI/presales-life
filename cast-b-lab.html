@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#163d78">
+  <title>B 组伙伴动作台 · 星讯未来街</title>
+  <link rel="stylesheet" href="source/cast-b-lab.css?v=motion-486474e64468">
+  <link rel="stylesheet" href="source/cozy-labs.css?v=motion-486474e64468">
+</head>
+<body data-ready="false" data-state="loading" data-build="cast-b-doctor-depth-v22" data-preview-build="motion-486474e64468">
+  <header class="topbar">
+    <a class="brand" href="life.html#street"><span aria-hidden="true">✦</span><span>售前人生<small>星讯未来街</small></span></a>
+    <nav aria-label="页面导航"><a href="npc-lab.html">原有伙伴动作台</a><a href="life.html#street">回到生活街 ↗</a></nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">CAST B / 利落都市</p><h1 id="page-title">八位新邻居，动起来。</h1></div>
+      <p class="intro-note">B 组形象的独立动作预览。<br>本页尚未将新角色接入生活街。</p>
+    </section>
+
+    <section class="cast-section" aria-labelledby="cast-title">
+      <div class="section-heading"><h2 id="cast-title">选一位伙伴</h2><span>八人同步播放 · 185 px 放大观察</span></div>
+      <div id="cast-gallery" class="cast-gallery" aria-label="八位 B 组伙伴"></div>
+    </section>
+
+    <section class="study" id="motion-study" aria-labelledby="study-title">
+      <div class="study-heading"><div><p class="eyebrow">MOTION STUDY / 动作观察</p><h2 id="study-title"><span id="selected-name">妈妈 · 林暖</span><small id="selected-role">家人</small></h2></div><span id="play-status" class="live-label"><i aria-hidden="true"></i><span>正在准备</span></span></div>
+      <div class="study-body">
+        <div id="cast-stage" class="viewer" data-ready="false">
+          <div class="viewer-top"><span id="pose-caption">走路 · 右前方</span><span id="size-caption">放大观察 · 185 px</span></div>
+          <canvas id="selected-canvas" width="640" height="330" aria-label="所选伙伴的动态预览"></canvas>
+          <div class="viewer-bottom"><span id="travel-caption">原地观察 · 角色脚底对齐地面</span><span id="time-caption">0.00 s</span></div>
+          <p id="selected-phrase" class="selected-phrase">一起走走，看看街上的新鲜事。</p>
+        </div>
+        <div class="control-deck">
+          <div class="action-control"><h3>动作</h3><div id="action-choices" class="action-choices" aria-label="选择伙伴动作"></div><p id="action-note" class="control-note">看左右换步、低抬脚与自然摆臂。</p></div>
+          <div class="view-row"><div><h3>出发朝向</h3><div id="direction-choices" class="compass" aria-label="选择人物朝向"></div></div><div class="detail-control"><h3>观察方式</h3><label for="size-select">人物大小<select id="size-select"><option value="185">放大 · 185 px</option><option value="75">场景 · 75 px</option></select></label><label class="check-label"><input id="skeleton-toggle" type="checkbox"><span>显示关节</span></label></div></div>
+          <div class="travel-control"><label class="check-label"><input id="travel-toggle" type="checkbox"><span>在地面上往返</span></label><p class="control-note" id="travel-note">走 / 跑时沿短路线往返；到点收脚，再转身。</p></div>
+        </div>
+      </div>
+      <div class="playbar"><div class="transport"><button id="play-toggle" type="button" class="primary-button" aria-pressed="false">暂停</button><button id="step-button" type="button">下一帧 →</button><button id="pose-step" type="button">下一关键姿势</button><button id="reset-button" type="button" class="quiet-button">回到站姿</button></div><label for="speed-select">速度<select id="speed-select"><option value="1">1× 正常</option><option value="0.5">0.5× 半速</option><option value="0.25">0.25× 慢放</option></select></label></div>
+      <p class="keyboard-note">空格：暂停 / 继续 <span>·</span> 右方向键：前进 1/60 秒 <span>·</span> 切换伙伴、朝向或尺寸会重启短路线</p>
+      <div id="cast-loading" role="status" aria-live="polite">正在准备 B 组伙伴…</div>
+    </section>
+
+    <details class="parts-study" id="parts-study" open>
+      <summary>当前角度的独立部件 <span id="parts-caption">角色自身的右侧与左侧分别绘制</span></summary>
+      <p>每组先右后左，按当前朝向展示使用的部件，方便对照袖口、手背、裤脚与鞋头。老唐的左右成对角度与许安的前斜招手共用镜像母版。</p>
+      <canvas id="parts-canvas" width="1200" height="260" aria-label="当前角度左右手臂、屈臂、裤腿和鞋子的独立素材"></canvas>
+    </details>
+
+    <section class="turnaround" aria-labelledby="turnaround-title">
+      <div class="section-heading"><div><p class="eyebrow">EIGHT VIEWS / 八个方向一起看</p><h2 id="turnaround-title"><span id="strip-name">妈妈 · 林暖</span>的每一步。</h2></div><span>点击朝向，上方同步切换</span></div>
+      <div id="direction-strip" class="direction-strip" aria-label="所选伙伴的八方向动作"></div>
+      <p class="strip-note">八方向均以 75 px 绘制。往返演示时与大图共用路程相位；窄屏可横向滑动。</p>
+    </section>
+
+    <aside class="source-note"><a class="concept-link" href="exports/npc-cast-concepts/B-利落都市.png" target="_blank" rel="noopener"><img src="exports/npc-cast-concepts/B-利落都市.png" alt="B 组利落都市八位伙伴原始形象稿" loading="lazy"><span><b>回看 B 组形象稿 ↗</b><small>用同一张原稿对照人物身份、服装和轮廓。</small></span></a><p>当前是独立 Canvas 动作台，使用分方向附件与骨架动画。原有四位伙伴和主角仍保留在各自页面。</p></aside>
+  </main>
+  <footer><span>星讯未来街 · B 组伙伴动作台</span><a href="exports/cast-b/八位新伙伴-动作演示.mp4">循环演示视频 ↗</a><a href="exports/npc-cast-concepts/index.html">查看原始角色提案 ↗</a></footer>
+  <script src="source/cast-b-lab.js?v=motion-486474e64468"></script>
+</body>
+</html>
+
+

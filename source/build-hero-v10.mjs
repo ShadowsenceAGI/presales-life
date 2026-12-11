@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const file=path.join(root,'source/rig.js'),manifestFile=path.join(root,'assets/manifest.js');
+const arms=JSON.parse(fs.readFileSync(path.join(root,'assets/hero-v10/far-arms.json'),'utf8'));
+let manifest=fs.readFileSync(manifestFile,'utf8').split('// HERO_V10_ASSETS')[0];
+manifest+='// HERO_V10_ASSETS\nwindow.HERO10_FAR_ARMS='+JSON.stringify(arms)+';\nwindow.ASSET_MANIFEST.rig_hero10_far_arms={src:'+JSON.stringify(arms.source)+'};\n';
+fs.writeFileSync(manifestFile,manifest);
+let s=fs.readFileSync(file,'utf8').replace(/\/\/ HERO_V(?:[789]|10)_EMBED_START[\s\S]*?\/\/ HERO_V(?:[789]|10)_EMBED_END\n/g,'');
+s=s.replace('function draw(c,A,p,pass=', '// HERO_V10_EMBED_START\n'+fs.readFileSync(path.join(root,'source/hero-v10-renderer.js'),'utf8')+'\n// HERO_V10_EMBED_END\nfunction draw(c,A,p,pass=');
+s=s.replace(/9\.0-directional-shoe-cycle|10\.0-far-arm-contact/g,'10.0-far-arm-contact');
+fs.writeFileSync(file,s);
+console.log('V10 complete far-arm attachments and corrected gait embedded.');

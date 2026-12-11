@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const file=path.join(root,'source/rig.js'),manifestFile=path.join(root,'assets/manifest.js');
+const shoes=JSON.parse(fs.readFileSync(path.join(root,'assets/hero-v9/shoes.json'),'utf8'));
+let manifest=fs.readFileSync(manifestFile,'utf8').split('// HERO_V9_ASSETS')[0];
+manifest+='// HERO_V9_ASSETS\nwindow.HERO9_SHOES='+JSON.stringify(shoes)+';\nwindow.ASSET_MANIFEST.rig_hero9_shoes={src:'+JSON.stringify(shoes.source)+'};\n';
+fs.writeFileSync(manifestFile,manifest);
+let s=fs.readFileSync(file,'utf8').replace(/\/\/ HERO_V[789]_EMBED_START[\s\S]*?\/\/ HERO_V[789]_EMBED_END\n/g,'');
+s=s.replace('function draw(c,A,p,pass=', '// HERO_V9_EMBED_START\n'+fs.readFileSync(path.join(root,'source/hero-v9-renderer.js'),'utf8')+'\n// HERO_V9_EMBED_END\nfunction draw(c,A,p,pass=');
+s=s.replace(/8\.0-view-rest-ik/g,'9.0-directional-shoe-cycle');
+fs.writeFileSync(file,s);
+console.log('V9 motion attachments embedded; original zero assets preserved.');

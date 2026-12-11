@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#223c35">
+  <title>主角动作台 · 星讯未来街</title>
+  <link rel="stylesheet" href="source/hero-lab.css?v=motion-486474e64468">
+  <link rel="stylesheet" href="source/cozy-labs.css?v=motion-486474e64468">
+</head>
+<body data-preview-build="motion-486474e64468">
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="index.html"><span class="street-mark" aria-hidden="true">星</span><span>售前人生</span></a>
+      <span class="street-name">星讯未来街</span>
+      <nav aria-label="游戏导航"><a href="npc-lab.html">伙伴动作台</a><a href="life.html#street">回到生活街 <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="page-title"><h1>主角动作台</h1><span class="page-rule"></span><span class="format">60 帧 / 秒</span></div>
+    <div class="bench">
+      <aside class="action-library" aria-labelledby="library-title">
+        <h2 id="library-title">动作目录</h2>
+        <div id="action-choices" class="action-choices" aria-label="选择动作"></div>
+        <p id="action-note"></p>
+      </aside>
+      <section class="desk" aria-label="主角动作预览">
+        <div class="viewport-row">
+          <section class="viewer" id="hero-stage" data-ready="false" data-state="loading" data-time="0" aria-label="动作镜头">
+            <div class="plate-title"><h2 id="pose-caption">走路 · 右前方</h2><span id="size-caption">放大观察</span></div>
+            <canvas id="hero-canvas" width="600" height="300" aria-label="主角实时动作与关节"></canvas>
+            <div id="hero-loading" role="status">正在准备主角…</div>
+          </section>
+          <section class="reference" aria-label="定型原画">
+            <div class="plate-title"><h2>定型原画</h2><span>同向 · 同高</span></div>
+            <canvas id="design-canvas" width="320" height="300" aria-label="与当前朝向同高的角色原画"></canvas>
+          </section>
+          <aside class="inspection" aria-label="观察设置">
+            <h2>观察方向</h2>
+            <div id="direction-choices" class="compass" aria-label="选择观察方向"></div>
+            <label class="size-field" for="size-select">人物尺寸
+              <select id="size-select"><option value="240">240 px · 特写</option><option value="185">185 px · 标准</option><option value="75">75 px · 实景</option></select>
+            </label>
+            <label class="check-label"><input id="skeleton-toggle" type="checkbox">叠加骨骼</label>
+            <label class="check-label"><input id="tour-toggle" type="checkbox">自动巡览</label>
+          </aside>
+        </div>
+        <div class="timeline">
+          <div class="timeline-meta"><label for="time-scrub">动作时间轴</label><output id="frame-caption" for="time-scrub">第 1 帧</output><span id="time-caption">0.00 s</span></div>
+          <input id="time-scrub" type="range" min="0" max="59" step="1" value="0" aria-label="逐帧定位">
+          <div class="playbar">
+            <div class="transport">
+              <button type="button" id="play-toggle" class="primary" aria-pressed="false">暂停</button>
+              <button type="button" id="prev-step" title="上一帧（←）" aria-label="上一帧"><span aria-hidden="true">◂</span><span>上一帧</span></button>
+              <button type="button" id="step-button" title="下一帧（→）" aria-label="下一帧"><span>下一帧</span><span aria-hidden="true">▸</span></button>
+              <button type="button" id="pose-step" title="前进八分之一个周期">下一姿势</button>
+              <button type="button" id="reset-button" class="quiet">零姿势</button>
+            </div>
+            <label class="speed-field" for="speed-select">速度 <select id="speed-select"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="turnaround" aria-labelledby="turnaround-title">
+      <div class="section-heading"><div><h2 id="turnaround-title">八向联看</h2><p>实景尺寸 75 px · 点击任一朝向，切换上方镜头</p></div><span id="tour-status">手动观察</span></div>
+      <div id="direction-strip" class="direction-strip" aria-label="八个方向同步播放"></div>
+    </section>
+    <details class="art-sheet">
+      <summary>五向原画 <span class="material-note">角色定型稿</span></summary>
+      <img src="assets/hero-v5/hero-five-view-design.png" alt="主角正面、右前、右侧、右后与背面五向定型原画" loading="lazy">
+    </details>
+  </main>
+  <script src="assets/hero-lab-atlas/atlas.js?v=motion-486474e64468"></script>
+  <script src="source/hero-lab.js?v=motion-486474e64468"></script>
+</body>
+</html>
+

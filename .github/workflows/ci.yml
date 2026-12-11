@@ -1,0 +1,38 @@
+name: Verify Presales Workbench & Routes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Node.js Core Validation (7 Suites)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check HTML asset cache-busting stamps
+        run: node source/stamp-assets.mjs --check
+
+      - name: Check hero build integrity
+        run: node source/build-hero-v16.mjs --check
+
+      - name: Validate Work Plaza stations & interactions
+        run: npm run validate
+
+      - name: Validate Life Street store, mini-games & routes
+        run: npm run validate:life
+
+      - name: Validate locomotion, 294 scene routes & 336 patrol reroutes
+        run: |
+          node source/test-locomotion.mjs
+          node source/test-scene-locomotion.mjs
+          node source/test-patrol.mjs

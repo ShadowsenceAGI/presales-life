@@ -1,0 +1,845 @@
+{
+  "npc_ahe_S": {
+    "src": "assets/portraits/ahe_S.png",
+    "anchor": 0.504914004914005,
+    "width": 407,
+    "height": 401
+  },
+  "npc_ahe_SE": {
+    "src": "assets/portraits/ahe_SE.png",
+    "anchor": 0.5559796437659033,
+    "width": 393,
+    "height": 396
+  },
+  "npc_ahe_E": {
+    "src": "assets/portraits/ahe_E.png",
+    "anchor": 0.5935828877005348,
+    "width": 374,
+    "height": 389
+  },
+  "npc_ahe_NE": {
+    "src": "assets/portraits/ahe_NE.png",
+    "anchor": 0.5237467018469657,
+    "width": 379,
+    "height": 382
+  },
+  "npc_ahe_N": {
+    "src": "assets/portraits/ahe_N.png",
+    "anchor": 0.4766009852216749,
+    "width": 406,
+    "height": 383
+  },
+  "npc_guyan_S": {
+    "src": "assets/portraits/guyan_S.png",
+    "anchor": 0.4899244332493703,
+    "width": 397,
+    "height": 422
+  },
+  "npc_guyan_SE": {
+    "src": "assets/portraits/guyan_SE.png",
+    "anchor": 0.49148418491484186,
+    "width": 411,
+    "height": 420
+  },
+  "npc_guyan_E": {
+    "src": "assets/portraits/guyan_E.png",
+    "anchor": 0.5076923076923077,
+    "width": 390,
+    "height": 419
+  },
+  "npc_guyan_NE": {
+    "src": "assets/portraits/guyan_NE.png",
+    "anchor": 0.5113350125944585,
+    "width": 397,
+    "height": 417
+  },
+  "npc_guyan_N": {
+    "src": "assets/portraits/guyan_N.png",
+    "anchor": 0.5040322580645161,
+    "width": 372,
+    "height": 409
+  },
+  "npc_xiaolan_S": {
+    "src": "assets/portraits/xiaolan_S.png",
+    "anchor": 0.5110837438423645,
+    "width": 406,
+    "height": 418
+  },
+  "npc_xiaolan_SE": {
+    "src": "assets/portraits/xiaolan_SE.png",
+    "anchor": 0.5267857142857143,
+    "width": 392,
+    "height": 420
+  },
+  "npc_xiaolan_E": {
+    "src": "assets/portraits/xiaolan_E.png",
+    "anchor": 0.5345268542199488,
+    "width": 391,
+    "height": 408
+  },
+  "npc_xiaolan_NE": {
+    "src": "assets/portraits/xiaolan_NE.png",
+    "anchor": 0.5392670157068062,
+    "width": 382,
+    "height": 415
+  },
+  "npc_xiaolan_N": {
+    "src": "assets/portraits/xiaolan_N.png",
+    "anchor": 0.5038759689922481,
+    "width": 387,
+    "height": 419
+  },
+  "npc_xiaomai_S": {
+    "src": "assets/portraits/xiaomai_S.png",
+    "anchor": 0.5063775510204082,
+    "width": 392,
+    "height": 412
+  },
+  "npc_xiaomai_SE": {
+    "src": "assets/portraits/xiaomai_SE.png",
+    "anchor": 0.5326876513317191,
+    "width": 413,
+    "height": 410
+  },
+  "npc_xiaomai_E": {
+    "src": "assets/portraits/xiaomai_E.png",
+    "anchor": 0.47961630695443647,
+    "width": 417,
+    "height": 401
+  },
+  "npc_xiaomai_NE": {
+    "src": "assets/portraits/xiaomai_NE.png",
+    "anchor": 0.5036855036855037,
+    "width": 407,
+    "height": 399
+  },
+  "npc_xiaomai_N": {
+    "src": "assets/portraits/xiaomai_N.png",
+    "anchor": 0.4920844327176781,
+    "width": 379,
+    "height": 404
+  },
+  "scene_street": {
+    "src": "assets/street.png"
+  },
+  "npc_body_ahe_S": {
+    "src": "assets/clothes/ahe_body_S.png",
+    "anchor": 0.49453698164299886,
+    "sockX": 0.5144455050029418,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 349,
+    "height": 364
+  },
+  "npc_body_ahe_SE": {
+    "src": "assets/clothes/ahe_body_SE.png",
+    "anchor": 0.4778481012658228,
+    "sockX": 0.521407929673905,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 316,
+    "height": 368
+  },
+  "npc_body_ahe_E": {
+    "src": "assets/clothes/ahe_body_E.png",
+    "anchor": 0.46502057613168724,
+    "sockX": 0.4133724199739816,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 243,
+    "height": 364
+  },
+  "npc_body_ahe_NE": {
+    "src": "assets/clothes/ahe_body_NE.png",
+    "anchor": 0.5771704180064309,
+    "sockX": 0.41967217017049885,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 311,
+    "height": 372
+  },
+  "npc_body_ahe_N": {
+    "src": "assets/clothes/ahe_body_N.png",
+    "anchor": 0.4943181818181818,
+    "sockX": 0.4976328607033221,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 352,
+    "height": 361
+  },
+  "npc_shoe_ahe_S": {
+    "src": "assets/clothes/ahe_shoe_S.png",
+    "anchor": 0.510548523206751,
+    "sockX": 0.4747755343001381,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 237,
+    "height": 302
+  },
+  "npc_shoe_ahe_SE": {
+    "src": "assets/clothes/ahe_shoe_SE.png",
+    "anchor": 0.6067961165048543,
+    "sockX": 0.3567280378144877,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 309,
+    "height": 286
+  },
+  "npc_shoe_ahe_E": {
+    "src": "assets/clothes/ahe_shoe_E.png",
+    "anchor": 0.6313432835820896,
+    "sockX": 0.32822605395181037,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 335,
+    "height": 267
+  },
+  "npc_shoe_ahe_NE": {
+    "src": "assets/clothes/ahe_shoe_NE.png",
+    "anchor": 0.39933993399339934,
+    "sockX": 0.43661586353282533,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 303,
+    "height": 269
+  },
+  "npc_shoe_ahe_N": {
+    "src": "assets/clothes/ahe_shoe_N.png",
+    "anchor": 0.49327354260089684,
+    "sockX": 0.5057416953357678,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 223,
+    "height": 284
+  },
+  "npc_body_guyan_S": {
+    "src": "assets/clothes/guyan_body_S.png",
+    "anchor": 0.5058139534883721,
+    "sockX": 0.4993296697462037,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 344,
+    "height": 340
+  },
+  "npc_body_guyan_SE": {
+    "src": "assets/clothes/guyan_body_SE.png",
+    "anchor": 0.4437869822485207,
+    "sockX": 0.5707475345167653,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 338,
+    "height": 346
+  },
+  "npc_body_guyan_E": {
+    "src": "assets/clothes/guyan_body_E.png",
+    "anchor": 0.5891472868217055,
+    "sockX": 0.5256141411469846,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 258,
+    "height": 343
+  },
+  "npc_body_guyan_NE": {
+    "src": "assets/clothes/guyan_body_NE.png",
+    "anchor": 0.53156146179402,
+    "sockX": 0.49379219544070885,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 301,
+    "height": 339
+  },
+  "npc_body_guyan_N": {
+    "src": "assets/clothes/guyan_body_N.png",
+    "anchor": 0.5,
+    "sockX": 0.500309827194973,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 340,
+    "height": 336
+  },
+  "npc_shoe_guyan_S": {
+    "src": "assets/clothes/guyan_shoe_S.png",
+    "anchor": 0.49557522123893805,
+    "sockX": 0.5004537480767157,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 226,
+    "height": 286
+  },
+  "npc_shoe_guyan_SE": {
+    "src": "assets/clothes/guyan_shoe_SE.png",
+    "anchor": 0.5949367088607594,
+    "sockX": 0.3528330074788109,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 316,
+    "height": 287
+  },
+  "npc_shoe_guyan_E": {
+    "src": "assets/clothes/guyan_shoe_E.png",
+    "anchor": 0.6139817629179332,
+    "sockX": 0.3171931151881975,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 329,
+    "height": 274
+  },
+  "npc_shoe_guyan_NE": {
+    "src": "assets/clothes/guyan_shoe_NE.png",
+    "anchor": 0.3271812080536913,
+    "sockX": 0.38502885046999225,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 298,
+    "height": 269
+  },
+  "npc_shoe_guyan_N": {
+    "src": "assets/clothes/guyan_shoe_N.png",
+    "anchor": 0.48660714285714285,
+    "sockX": 0.4961101478371966,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 224,
+    "height": 283
+  },
+  "npc_body_xiaolan_S": {
+    "src": "assets/clothes/xiaolan_body_S.png",
+    "anchor": 0.5072463768115942,
+    "sockX": 0.5061085753738781,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 345,
+    "height": 365
+  },
+  "npc_body_xiaolan_SE": {
+    "src": "assets/clothes/xiaolan_body_SE.png",
+    "anchor": 0.4486404833836858,
+    "sockX": 0.5965187710761486,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 331,
+    "height": 384
+  },
+  "npc_body_xiaolan_E": {
+    "src": "assets/clothes/xiaolan_body_E.png",
+    "anchor": 0.5574712643678161,
+    "sockX": 0.6526790450928381,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 261,
+    "height": 386
+  },
+  "npc_body_xiaolan_NE": {
+    "src": "assets/clothes/xiaolan_body_NE.png",
+    "anchor": 0.5610932475884244,
+    "sockX": 0.5,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 311,
+    "height": 375
+  },
+  "npc_body_xiaolan_N": {
+    "src": "assets/clothes/xiaolan_body_N.png",
+    "anchor": 0.5,
+    "sockX": 0.5,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 334,
+    "height": 361
+  },
+  "npc_shoe_xiaolan_S": {
+    "src": "assets/clothes/xiaolan_shoe_S.png",
+    "anchor": 0.49798387096774194,
+    "sockX": 0.5042441901752268,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 248,
+    "height": 298
+  },
+  "npc_shoe_xiaolan_SE": {
+    "src": "assets/clothes/xiaolan_shoe_SE.png",
+    "anchor": 0.5534591194968553,
+    "sockX": 0.3964581016467809,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 318,
+    "height": 286
+  },
+  "npc_shoe_xiaolan_E": {
+    "src": "assets/clothes/xiaolan_shoe_E.png",
+    "anchor": 0.6148255813953488,
+    "sockX": 0.36073795329128894,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 344,
+    "height": 263
+  },
+  "npc_shoe_xiaolan_NE": {
+    "src": "assets/clothes/xiaolan_shoe_NE.png",
+    "anchor": 0.34210526315789475,
+    "sockX": 0.4266981210786808,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 323,
+    "height": 270
+  },
+  "npc_shoe_xiaolan_N": {
+    "src": "assets/clothes/xiaolan_shoe_N.png",
+    "anchor": 0.49130434782608695,
+    "sockX": 0.4943857384851174,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 230,
+    "height": 273
+  },
+  "npc_body_xiaomai_S": {
+    "src": "assets/clothes/xiaomai_body_S.png",
+    "anchor": 0.5013013394274106,
+    "sockX": 0.5034106755222035,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 354,
+    "height": 351
+  },
+  "npc_body_xiaomai_SE": {
+    "src": "assets/clothes/xiaomai_body_SE.png",
+    "anchor": 0.4735202492211838,
+    "sockX": 0.6186468199015085,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 321,
+    "height": 362
+  },
+  "npc_body_xiaomai_E": {
+    "src": "assets/clothes/xiaomai_body_E.png",
+    "anchor": 0.5555555555555556,
+    "sockX": 0.6994354442808051,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 252,
+    "height": 360
+  },
+  "npc_body_xiaomai_NE": {
+    "src": "assets/clothes/xiaomai_body_NE.png",
+    "anchor": 0.5849673202614379,
+    "sockX": 0.5,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 306,
+    "height": 366
+  },
+  "npc_body_xiaomai_N": {
+    "src": "assets/clothes/xiaomai_body_N.png",
+    "anchor": 0.498567335243553,
+    "sockX": 0.5,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 349,
+    "height": 359
+  },
+  "npc_shoe_xiaomai_S": {
+    "src": "assets/clothes/xiaomai_shoe_S.png",
+    "anchor": 0.4855371900826446,
+    "sockX": 0.5243427883217742,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 242,
+    "height": 281
+  },
+  "npc_shoe_xiaomai_SE": {
+    "src": "assets/clothes/xiaomai_shoe_SE.png",
+    "anchor": 0.6093247588424437,
+    "sockX": 0.3910414415044546,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 311,
+    "height": 277
+  },
+  "npc_shoe_xiaomai_E": {
+    "src": "assets/clothes/xiaomai_shoe_E.png",
+    "anchor": 0.6404494382022472,
+    "sockX": 0.33085949241830837,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 356,
+    "height": 248
+  },
+  "npc_shoe_xiaomai_NE": {
+    "src": "assets/clothes/xiaomai_shoe_NE.png",
+    "anchor": 0.4181184668989547,
+    "sockX": 0.42956202138880284,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 287,
+    "height": 259
+  },
+  "npc_shoe_xiaomai_N": {
+    "src": "assets/clothes/xiaomai_shoe_N.png",
+    "anchor": 0.48,
+    "sockX": 0.48847485783656,
+    "sockY": 0.12,
+    "soleY": 0.965,
+    "width": 225,
+    "height": 268
+  },
+  "rig_hero12_arms": {
+    "src": "assets/hero-v12/registered-arms.png",
+    "width": 1263,
+    "height": 1246
+  },
+  "rig_hero13_legs": {
+    "src": "assets/hero-v13/legs.png",
+    "width": 1774,
+    "height": 887
+  },
+  "rig_hero13_far_arms": {
+    "src": "assets/hero-v13/far-arms.png",
+    "width": 1774,
+    "height": 887
+  },
+  "rig_hero13_S_straps": {
+    "src": "assets/hero-v13/S-shoulder-straps.png",
+    "width": 316,
+    "height": 634
+  },
+  "rig_hero14_wave": {
+    "src": "assets/hero-v14/wave.png",
+    "width": 2172,
+    "height": 724
+  },
+  "rig_hero14_S_straps": {
+    "src": "assets/hero-v14/S-straps.png",
+    "width": 316,
+    "height": 634
+  },
+  "rig_hero14_SE_straps": {
+    "src": "assets/hero-v14/SE-straps.png",
+    "width": 317,
+    "height": 634
+  },
+  "rig_hero14_E_straps": {
+    "src": "assets/hero-v14/E-straps.png",
+    "width": 305,
+    "height": 634
+  },
+  "rig_hero14_NE_straps": {
+    "src": "assets/hero-v14/NE-straps.png",
+    "width": 314,
+    "height": 629
+  },
+  "rig_hero14_N_straps": {
+    "src": "assets/hero-v14/N-straps.png",
+    "width": 312,
+    "height": 631
+  },
+  "rig_hero14_trunks": {
+    "src": "assets/hero-v14/trunks.png",
+    "width": 2172,
+    "height": 724
+  },
+  "rig_hero16_gear": {
+    "src": "assets/hero-v16/gear.png",
+    "width": 2172,
+    "height": 724
+  },
+  "rig_hero16_task_S_wave_base": {
+    "src": "assets/hero-v16-hands/S_wave_base.webp",
+    "width": 241,
+    "height": 384
+  },
+  "rig_hero16_task_S_wave_frames": {
+    "src": "assets/hero-v16-hands/S_wave_frames.webp",
+    "width": 1351,
+    "height": 1535
+  },
+  "rig_hero16_task_S_reach_base": {
+    "src": "assets/hero-v16-hands/S_reach_base.webp",
+    "width": 233,
+    "height": 384
+  },
+  "rig_hero16_task_S_reach_frames": {
+    "src": "assets/hero-v16-hands/S_reach_frames.webp",
+    "width": 1071,
+    "height": 1055
+  },
+  "rig_hero16_task_S_read_base": {
+    "src": "assets/hero-v16-hands/S_read_base.webp",
+    "width": 234,
+    "height": 384
+  },
+  "rig_hero16_task_S_read_frames": {
+    "src": "assets/hero-v16-hands/S_read_frames.webp",
+    "width": 1666,
+    "height": 1570
+  },
+  "rig_hero16_task_S_carry_base": {
+    "src": "assets/hero-v16-hands/S_carry_base.webp",
+    "width": 234,
+    "height": 384
+  },
+  "rig_hero16_task_S_carry_frames": {
+    "src": "assets/hero-v16-hands/S_carry_frames.webp",
+    "width": 1498,
+    "height": 715
+  },
+  "rig_hero16_task_SE_wave_base": {
+    "src": "assets/hero-v16-hands/SE_wave_base.webp",
+    "width": 231,
+    "height": 390
+  },
+  "rig_hero16_task_SE_wave_frames": {
+    "src": "assets/hero-v16-hands/SE_wave_frames.webp",
+    "width": 1386,
+    "height": 1515
+  },
+  "rig_hero16_task_SE_reach_base": {
+    "src": "assets/hero-v16-hands/SE_reach_base.webp",
+    "width": 240,
+    "height": 387
+  },
+  "rig_hero16_task_SE_reach_frames": {
+    "src": "assets/hero-v16-hands/SE_reach_frames.webp",
+    "width": 1253,
+    "height": 1315
+  },
+  "rig_hero16_task_SE_read_base": {
+    "src": "assets/hero-v16-hands/SE_read_base.webp",
+    "width": 235,
+    "height": 383
+  },
+  "rig_hero16_task_SE_read_frames": {
+    "src": "assets/hero-v16-hands/SE_read_frames.webp",
+    "width": 1673,
+    "height": 1555
+  },
+  "rig_hero16_task_SE_carry_base": {
+    "src": "assets/hero-v16-hands/SE_carry_base.webp",
+    "width": 235,
+    "height": 383
+  },
+  "rig_hero16_task_SE_carry_frames": {
+    "src": "assets/hero-v16-hands/SE_carry_frames.webp",
+    "width": 1547,
+    "height": 770
+  },
+  "rig_hero16_task_E_wave_base": {
+    "src": "assets/hero-v16-hands/E_wave_base.webp",
+    "width": 222,
+    "height": 386
+  },
+  "rig_hero16_task_E_wave_frames": {
+    "src": "assets/hero-v16-hands/E_wave_frames.webp",
+    "width": 1582,
+    "height": 1465
+  },
+  "rig_hero16_task_E_reach_base": {
+    "src": "assets/hero-v16-hands/E_reach_base.webp",
+    "width": 256,
+    "height": 386
+  },
+  "rig_hero16_task_E_reach_frames": {
+    "src": "assets/hero-v16-hands/E_reach_frames.webp",
+    "width": 1169,
+    "height": 1335
+  },
+  "rig_hero16_task_E_read_base": {
+    "src": "assets/hero-v16-hands/E_read_base.webp",
+    "width": 249,
+    "height": 388
+  },
+  "rig_hero16_task_E_read_frames": {
+    "src": "assets/hero-v16-hands/E_read_frames.webp",
+    "width": 1771,
+    "height": 1565
+  },
+  "rig_hero16_task_E_carry_base": {
+    "src": "assets/hero-v16-hands/E_carry_base.webp",
+    "width": 249,
+    "height": 388
+  },
+  "rig_hero16_task_E_carry_frames": {
+    "src": "assets/hero-v16-hands/E_carry_frames.webp",
+    "width": 1484,
+    "height": 795
+  },
+  "rig_hero16_task_NE_wave_base": {
+    "src": "assets/hero-v16-hands/NE_wave_base.webp",
+    "width": 240,
+    "height": 381
+  },
+  "rig_hero16_task_NE_wave_frames": {
+    "src": "assets/hero-v16-hands/NE_wave_frames.webp",
+    "width": 1309,
+    "height": 1415
+  },
+  "rig_hero16_task_NE_reach_base": {
+    "src": "assets/hero-v16-hands/NE_reach_base.webp",
+    "width": 283,
+    "height": 381
+  },
+  "rig_hero16_task_NE_reach_frames": {
+    "src": "assets/hero-v16-hands/NE_reach_frames.webp",
+    "width": 1155,
+    "height": 1220
+  },
+  "rig_hero16_task_NE_read_base": {
+    "src": "assets/hero-v16-hands/NE_read_base.webp",
+    "width": 225,
+    "height": 380
+  },
+  "rig_hero16_task_NE_read_frames": {
+    "src": "assets/hero-v16-hands/NE_read_frames.webp",
+    "width": 1603,
+    "height": 1525
+  },
+  "rig_hero16_task_NE_carry_base": {
+    "src": "assets/hero-v16-hands/NE_carry_base.webp",
+    "width": 225,
+    "height": 380
+  },
+  "rig_hero16_task_NE_carry_frames": {
+    "src": "assets/hero-v16-hands/NE_carry_frames.webp",
+    "width": 1057,
+    "height": 780
+  },
+  "rig_hero16_task_N_wave_base": {
+    "src": "assets/hero-v16-hands/N_wave_base.webp",
+    "width": 276,
+    "height": 375
+  },
+  "rig_hero16_task_N_wave_frames": {
+    "src": "assets/hero-v16-hands/N_wave_frames.webp",
+    "width": 1407,
+    "height": 1390
+  },
+  "rig_hero16_task_N_reach_base": {
+    "src": "assets/hero-v16-hands/N_reach_base.webp",
+    "width": 214,
+    "height": 372
+  },
+  "rig_hero16_task_N_reach_frames": {
+    "src": "assets/hero-v16-hands/N_reach_frames.webp",
+    "width": 987,
+    "height": 1025
+  },
+  "rig_hero16_task_N_read_base": {
+    "src": "assets/hero-v16-hands/N_read_base.webp",
+    "width": 214,
+    "height": 374
+  },
+  "rig_hero16_task_N_read_frames": {
+    "src": "assets/hero-v16-hands/N_read_frames.webp",
+    "width": 1526,
+    "height": 1520
+  },
+  "rig_hero16_task_N_carry_base": {
+    "src": "assets/hero-v16-hands/N_carry_base.webp",
+    "width": 214,
+    "height": 374
+  },
+  "rig_hero16_task_N_carry_frames": {
+    "src": "assets/hero-v16-hands/N_carry_frames.webp",
+    "width": 1519,
+    "height": 795
+  },
+  "rig_hero16_task_SE_wave_entry": {
+    "src": "assets/hero-v16-hands/SE_wave_entry.webp",
+    "width": 670,
+    "height": 908
+  },
+  "rig_hero16_task_SE_reach_entry": {
+    "src": "assets/hero-v16-hands/SE_reach_entry.webp",
+    "width": 675,
+    "height": 908
+  },
+  "rig_hero16_task_SE_read_entry": {
+    "src": "assets/hero-v16-hands/SE_read_entry.webp",
+    "width": 690,
+    "height": 908
+  },
+  "rig_hero16_task_SE_carry_entry": {
+    "src": "assets/hero-v16-hands/SE_carry_entry.webp",
+    "width": 685,
+    "height": 908
+  },
+  "rig_hero16_task_N_wave_entry": {
+    "src": "assets/hero-v16-hands/N_wave_entry.webp",
+    "width": 820,
+    "height": 912
+  },
+  "rig_hero16_task_N_reach_entry": {
+    "src": "assets/hero-v16-hands/N_reach_entry.webp",
+    "width": 660,
+    "height": 912
+  },
+  "rig_hero16_task_N_read_entry": {
+    "src": "assets/hero-v16-hands/N_read_entry.webp",
+    "width": 645,
+    "height": 912
+  },
+  "rig_hero16_task_N_carry_entry": {
+    "src": "assets/hero-v16-hands/N_carry_entry.webp",
+    "width": 645,
+    "height": 912
+  },
+  "rig_hero16_task_E_wave_entry": {
+    "src": "assets/hero-v16-hands/E_wave_entry.webp",
+    "width": 650,
+    "height": 908
+  },
+  "rig_hero16_task_E_reach_entry": {
+    "src": "assets/hero-v16-hands/E_reach_entry.webp",
+    "width": 675,
+    "height": 912
+  },
+  "rig_hero16_task_E_read_entry": {
+    "src": "assets/hero-v16-hands/E_read_entry.webp",
+    "width": 710,
+    "height": 912
+  },
+  "rig_hero16_task_E_carry_entry": {
+    "src": "assets/hero-v16-hands/E_carry_entry.webp",
+    "width": 720,
+    "height": 912
+  },
+  "rig_hero16_task_NE_wave_entry": {
+    "src": "assets/hero-v16-hands/NE_wave_entry.webp",
+    "width": 695,
+    "height": 912
+  },
+  "rig_hero16_task_NE_reach_entry": {
+    "src": "assets/hero-v16-hands/NE_reach_entry.webp",
+    "width": 775,
+    "height": 912
+  },
+  "rig_hero16_task_NE_read_entry": {
+    "src": "assets/hero-v16-hands/NE_read_entry.webp",
+    "width": 655,
+    "height": 912
+  },
+  "rig_hero16_task_NE_carry_entry": {
+    "src": "assets/hero-v16-hands/NE_carry_entry.webp",
+    "width": 665,
+    "height": 912
+  },
+  "rig_hero16_task_S_wave_entry": {
+    "src": "assets/hero-v16-hands/S_wave_entry.webp",
+    "width": 695,
+    "height": 908
+  },
+  "rig_hero16_task_S_reach_entry": {
+    "src": "assets/hero-v16-hands/S_reach_entry.webp",
+    "width": 680,
+    "height": 908
+  },
+  "rig_hero16_task_S_read_entry": {
+    "src": "assets/hero-v16-hands/S_read_entry.webp",
+    "width": 685,
+    "height": 908
+  },
+  "rig_hero16_task_S_carry_entry": {
+    "src": "assets/hero-v16-hands/S_carry_entry.webp",
+    "width": 685,
+    "height": 908
+  }
+}

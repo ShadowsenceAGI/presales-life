@@ -1,0 +1,137 @@
+.scene-dialogue {
+  --sd-blue: #131e30;
+  --sd-blue-2: #192d47;
+  --sd-cyan: #00e5ff;
+  --sd-warm: #eef6ff;
+  --sd-orange: #8b5cf6;
+  position: absolute;
+  z-index: 8;
+  left: clamp(10px, 2.2%, 30px);
+  right: clamp(10px, 2.2%, 30px);
+  bottom: clamp(10px, 2.2%, 28px);
+  color: var(--sd-warm);
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  pointer-events: none;
+}
+.scene-dialogue__frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(68px, 10vw, 116px) minmax(0, 1fr);
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 126px;
+  padding: 12px 68px 12px 12px;
+  background: rgba(9, 15, 29, 0.80);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  backdrop-filter: blur(16px) saturate(155%);
+  border-radius: 16px;
+  box-shadow: inset 0 1px #a7f3ff2b, 0 8px 24px #02081770;
+  pointer-events: auto;
+}
+.scene-dialogue__frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #8ceee538;
+  border-radius: 10px;
+  pointer-events: none;
+}
+.scene-dialogue__portrait {
+  align-self: center;
+  position: relative;
+  box-sizing: border-box;
+  height: 98px;
+  overflow: hidden;
+  border: 1px solid var(--sd-cyan);
+  border-radius: 10px;
+  background: radial-gradient(ellipse at 50% 75%, #26455d, #191c33);
+  box-shadow: 0 0 15px #00e5ff38;
+}
+.scene-dialogue__portrait img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center center; image-rendering: auto; }
+.scene-dialogue__body { min-width: 0; padding: 2px 0; }
+.scene-dialogue__meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; min-height: 23px; }
+.scene-dialogue__channel { font: 700 9px/1 sans-serif; letter-spacing: 1.6px; color: var(--sd-cyan); }
+.scene-dialogue__name { font-size: 15px; letter-spacing: .08em; color: #eef6ff; }
+.scene-dialogue__role { max-width: min(30vw, 240px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: #b8d8df; }
+.scene-dialogue__text { margin: 6px 0 2px; min-height: 3.25em; font-size: clamp(13px, 1.35vw, 17px); font-weight: 600; letter-spacing: .03em; line-height: 1.62; color: var(--sd-warm); text-shadow: 0 1px #06152c; }
+.scene-dialogue__hint { display: block; font-size: 10px; letter-spacing: .08em; color: #99d9dd; opacity: calc(.64 + var(--sd-reveal, 0) * .36); }
+.scene-dialogue__next,
+.scene-dialogue__minimize {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-sizing: border-box;
+  width: 44px;
+  height: 42px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  border: 1px solid #38bdf856;
+  border-radius: 10px;
+  background: #17283c;
+  color: var(--sd-warm);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 #071325;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.scene-dialogue__next { bottom: 12px; }
+.scene-dialogue__minimize { top: 12px; }
+.scene-dialogue__next svg,
+.scene-dialogue__minimize svg,
+.scene-dialogue__restore svg { display: block; flex: 0 0 auto; width: 18px; height: 18px; overflow: visible; }
+.scene-dialogue__control-label { display: block; font: inherit; line-height: 1; }
+.scene-dialogue__next:hover,
+.scene-dialogue__minimize:hover,
+.scene-dialogue__action:hover,
+.scene-dialogue__restore:hover { background: #1c4157; color: #fff; }
+.scene-dialogue__next:focus-visible,
+.scene-dialogue__minimize:focus-visible,
+.scene-dialogue__action:focus-visible,
+.scene-dialogue__restore:focus-visible { outline: 1px solid var(--sd-cyan); outline-offset: 2px; }
+.scene-dialogue__actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 12px 0 126px; pointer-events: auto; }
+.scene-dialogue__actions:empty { display: none; }
+.scene-dialogue__action,
+.scene-dialogue__restore { box-sizing: border-box; border: 1px solid var(--sd-cyan); border-radius: 10px; background: #131e30; color: var(--sd-warm); padding: 7px 12px; font-family: inherit; font-weight: 700; font-size: 12px; line-height: 1.4; cursor: pointer; box-shadow: 0 3px 0 #071325; }
+.scene-dialogue__action::before { content: "◆"; color: var(--sd-orange); margin-right: 6px; font-size: 9px; }
+.scene-dialogue__live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.scene-dialogue.is-collapsed { display: none; }
+.scene-dialogue__restore { position: absolute; z-index: 8; left: clamp(10px, 2.2%, 30px); bottom: clamp(10px, 2.2%, 28px); display: inline-flex; align-items: center; gap: 7px; }
+@media(max-width: 700px) {
+  .scene-dialogue { left: 7px; right: 7px; bottom: 7px; }
+  .scene-dialogue__frame { grid-template-columns: 58px minmax(0, 1fr); min-height: 112px; padding: 9px 53px 9px 9px; gap: 8px; border-radius: 13px; }
+  .scene-dialogue__frame::before { inset: 4px; border-radius: 8px; }
+  .scene-dialogue__portrait { height: 78px; border-radius: 8px; }
+  .scene-dialogue__channel { font-size: 8px; }
+  .scene-dialogue__name { font-size: 13px; }
+  .scene-dialogue__role { display: none; }
+  .scene-dialogue__text { margin-top: 4px; min-height: 3.1em; font-size: 12px; line-height: 1.5; }
+  .scene-dialogue__hint { font-size: 8px; }
+  .scene-dialogue__next,
+  .scene-dialogue__minimize { right: 8px; width: 36px; height: 40px; gap: 2px; font-size: 9px; border-radius: 9px; }
+  .scene-dialogue__next { bottom: 9px; }
+  .scene-dialogue__minimize { top: 9px; }
+  .scene-dialogue__actions { margin: 7px 4px 0 0; gap: 5px; }
+  .scene-dialogue__action { padding: 6px 8px; font-size: 11px; }
+  .scene-dialogue__restore { left: 7px; bottom: 7px; font-size: 11px; padding: 6px 9px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .scene-dialogue__next,
+  .scene-dialogue__action,
+  .scene-dialogue__restore { transition: none; }
+  .scene-dialogue__hint { opacity: 1; }
+}
+.scene-dialogue[hidden],
+.scene-dialogue [hidden],
+.scene-dialogue__restore[hidden] { display: none !important; }

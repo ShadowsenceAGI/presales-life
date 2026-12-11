@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const file=path.join(root,'source/rig.js');
+const arms=JSON.parse(fs.readFileSync(path.join(root,'assets/hero-v8/arms.json'),'utf8'));
+const manifestFile=path.join(root,'assets/manifest.js');
+const manifest=fs.readFileSync(manifestFile,'utf8').split('// HERO_V8_ASSETS')[0];
+const originalParts=JSON.parse(fs.readFileSync(path.join(root,'assets/hero-v7/parts/metadata.json'),'utf8'));
+const infill=Object.fromEntries(['SE','NE'].map(view=>[view,originalParts.directions[view].convenience.far_leg]));
+fs.writeFileSync(manifestFile,manifest+'// HERO_V8_ASSETS\nwindow.HERO8_ARMS='+JSON.stringify(arms)+';\nwindow.ASSET_MANIFEST.rig_hero8_arms={src:'+JSON.stringify(arms.source)+'};\nwindow.HERO8_INFILL='+JSON.stringify(infill)+';\n'+Object.entries(infill).map(([v,m])=>'window.ASSET_MANIFEST.rig_hero8_'+v+'_far_infill={src:'+JSON.stringify(m.file)+'};').join('\n')+'\n');
+let s=fs.readFileSync(file,'utf8');
+s=s.replace(/\/\/ HERO_V7_EMBED_START[\s\S]*?\/\/ HERO_V7_EMBED_END\n/g,'');
+s=s.replace(/\/\/ HERO_V8_EMBED_START[\s\S]*?\/\/ HERO_V8_EMBED_END\n/g,'');
+s=s.replace('function draw(c,A,p,pass=', '// HERO_V8_EMBED_START\n'+fs.readFileSync(path.join(root,'source/hero-v8-renderer.js'),'utf8')+'\n// HERO_V8_EMBED_END\nfunction draw(c,A,p,pass=');
+s=s.replace(/7\.0-original-zero/g,'8.0-view-rest-ik');
+fs.writeFileSync(file,s);
+console.log('V8 source-view rig embedded; original assets unchanged.');

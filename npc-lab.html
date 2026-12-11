@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#163d78">
+  <title>伙伴动作台 · 星讯未来街</title>
+  <link rel="stylesheet" href="source/npc-lab.css?v=motion-486474e64468">
+  <link rel="stylesheet" href="source/cozy-labs.css?v=motion-486474e64468">
+</head>
+<body data-preview-build="motion-486474e64468">
+  <header class="topbar">
+    <a class="brand" href="life.html#street"><span aria-hidden="true">✦</span><span>售前人生<small>星讯未来街</small></span></a>
+    <nav aria-label="页面导航"><a href="cast-b-lab.html">八位新伙伴 B ↗</a><a href="hero-lab.html">主角动作台</a><a href="life.html#street">回到生活街 ↗</a></nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">NPC V14 / 街上的伙伴</p><h1 id="page-title">四位伙伴，各有步调。</h1></div>
+      <p class="intro-note">一起走，一起跑。<br>选中一位伙伴，再从八个方向看动作。</p>
+    </section>
+
+    <section class="study" aria-labelledby="stage-title">
+      <div class="study-heading"><h2 id="stage-title">伙伴同屏</h2><span class="live-label"><i aria-hidden="true"></i> 同步播放</span></div>
+      <div id="npc-stage" class="viewer" data-ready="false" data-state="loading" data-time="0">
+        <div class="viewer-top"><span id="pose-caption">走路 · 右前方</span><span id="size-caption">放大观察 · 185 px</span></div>
+        <div id="people-grid" class="people-grid" aria-label="选择要观察的伙伴"></div>
+        <div class="viewer-bottom"><span>点击伙伴，查看下方八个方向</span><span id="time-caption">0.00 s</span></div>
+        <div id="npc-loading" role="status">正在准备伙伴…</div>
+      </div>
+      <div class="playbar">
+        <div class="transport"><button type="button" id="play-toggle" class="primary-button" aria-pressed="false">暂停</button><button type="button" id="step-button">下一帧 →</button><button type="button" id="pose-step">关键姿势 →</button><button type="button" id="reset-button" class="quiet-button">回到站姿</button></div>
+        <label for="speed-select">速度 <select id="speed-select"><option value="1">1× 正常</option><option value="0.5">0.5× 半速</option><option value="0.25">0.25× 慢放</option></select></label>
+      </div>
+      <div class="control-deck">
+        <div class="action-control"><h3>动作</h3><div id="action-choices" class="action-choices" aria-label="选择伙伴动作"></div><p id="action-note" class="action-note">看左右换步、低抬脚与自然摆臂。</p></div>
+        <div class="view-control"><h3>视角</h3><div id="direction-choices" class="compass" aria-label="选择人物朝向"></div></div>
+        <div class="detail-control"><h3>观察方式</h3><label for="size-select">人物大小<select id="size-select"><option value="185">放大观察 · 185 px</option><option value="75">原场景大小 · 75 px</option></select></label><label class="check-label"><input id="skeleton-toggle" type="checkbox"><span>显示关节与连接</span></label></div>
+      </div>
+      <p class="keyboard-note">空格：暂停 / 继续 <span>·</span> 右方向键：逐帧 <span>·</span> 每次前进 1/30 秒</p>
+    </section>
+
+    <section class="turnaround" aria-labelledby="turnaround-title">
+      <div class="section-title"><div><p class="eyebrow">TURN AROUND / 八个方向一起看</p><h2 id="turnaround-title"><span id="selected-name">阿禾</span>的每一步。</h2></div><span>点击朝向，上方同步切换</span></div>
+      <div id="direction-strip" class="direction-strip" aria-label="所选伙伴的八方向同步动作"></div>
+      <p class="strip-note">小人物以 75 px 绘制，与上方共用播放时间。窄屏可横向滑动。</p>
+    </section>
+  </main>
+  <footer><span>星讯未来街 · 伙伴动作台</span><a href="exports/npc-v14/npc-v14-motion.mp4">观看新版伙伴动效 ↗</a><a href="exports/npc-v14/跑步修正对照.png">查看跑步修正对照 ↗</a><a href="life.html#street">带着伙伴回到街上 ↗</a></footer>
+  <script src="source/npc-lab.js?v=motion-486474e64468"></script>
+</body>
+</html>

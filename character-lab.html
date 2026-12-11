@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>先把人画对，再让人走好 · 售前人生</title>
+  <link rel="stylesheet" href="source/character-lab.css?v=motion-486474e64468">
+  <link rel="stylesheet" href="source/cozy-labs.css?v=motion-486474e64468">
+</head>
+<body data-preview-build="motion-486474e64468">
+  <header class="lab-top">
+    <a class="brand" href="life.html#street"><span aria-hidden="true">✦</span><b>售前人生<small>星讯未来街 · 人物改良</small></b></a>
+    <a class="return-link" href="life.html#street">回到生活街 ↗</a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">CHARACTER STUDY / 从身形到动作</p><h1 id="page-title">先把人画对，<br>再让人走好。</h1></div>
+      <p class="intro-note">V6 · 主角按定型稿重做部件与动作。<br>伙伴保持已确认版本。<br><a href="hero-lab.html">打开主角八方向动作台 ↗</a><br><a href="life.html#home">回到家里看实际效果 ↗</a></p>
+    </section>
+    <section class="cast-section" aria-labelledby="cast-title">
+      <div class="section-heading"><h2 id="cast-title">街上的五位伙伴</h2><span>改良后的站姿 · 面向右前方</span></div>
+      <canvas id="cast-canvas" width="1280" height="260" aria-label="五位角色改良后的站姿"></canvas>
+      <div class="cast-choices" id="cast-choices" aria-label="选择角色"></div>
+    </section>
+    <section class="comparison" aria-labelledby="compare-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / 动作对照</p><h2 id="compare-title">同框看清每一步</h2></div><span id="comparison-caption">主角 · 站立 · 右前方</span></div>
+      <div id="lab-stage" class="lab-stage" data-ready="false" data-time="0" data-state="loading">
+        <div class="stage-labels"><div><span class="version-tag old">历史 V4.3</span><small>早期身体与动作</small></div><div><span class="version-tag new">本版 V6</span><small>主角贴图网格 · NPC保持原版</small></div></div>
+        <canvas id="compare-canvas" width="1280" height="360" aria-label="人物动作前后实时对照"></canvas>
+        <div class="stage-foot"><span id="size-caption">放大观察 · 两侧均以 185 为绘制尺度</span><span id="time-caption">动作时间 0.00 秒</span></div>
+        <div id="lab-loading" role="status">正在准备五位伙伴…</div>
+      </div>
+      <div class="controls">
+        <div class="control-group actions-group"><h3>看什么动作</h3><div id="action-choices" class="button-grid" aria-label="选择动作"></div><p id="action-note" class="control-note">停下来，先看头、身体与双脚的关系。</p></div>
+        <div class="control-group direction-group"><h3>从哪个方向看</h3><div id="direction-choices" class="compass" aria-label="选择人物朝向"></div></div>
+        <div class="control-group playback-group"><h3>慢一点，看仔细</h3><div class="playback-buttons"><button id="play-toggle" type="button" aria-pressed="false">暂停</button><button id="step-button" type="button">下一帧 →</button><button id="reset-button" type="button">从头看</button></div><div class="option-row"><label for="speed-select">播放速度</label><select id="speed-select"><option value="1">正常速度</option><option value="0.5">半速 0.5×</option><option value="0.25">慢放 0.25×</option></select></div><div class="option-row"><label for="size-select">观察大小</label><select id="size-select"><option value="185">放大观察 · 185</option><option value="75">实景大小 · 75</option></select></div><label class="check-row"><input id="skeleton-toggle" type="checkbox"><span>显示身体连接点</span></label></div>
+      </div>
+      <div class="keyboard-note">空格：暂停 / 继续 <span>·</span> →：暂停后看下一帧 <span>·</span> 每帧前进 1/30 秒</div>
+    </section>
+    <section class="small-scale" aria-labelledby="small-title"><div class="section-heading"><div><p class="eyebrow">02 / 放回游戏里</p><h2 id="small-title">缩小后，也要看得清</h2></div><span>五人均以 75 为绘制尺度 · 当前动作同步播放</span></div><canvas id="scale-canvas" width="1280" height="168" aria-label="五位人物以实景大小播放当前动作"></canvas></section>
+    <section class="reference-study" aria-labelledby="balance-title"><p class="eyebrow">V4.2 / 历史调整记录</p><h2 id="balance-title">手臂收回腰胯旁，家里的人也有合适的大小。</h2><div class="study-columns"><div><h3>五人手臂配平</h3><p class="study-note">上臂＋前臂由35–37.5缩至25–27，手掌缩小约10–12%；主角较低的肩接点上移。读书、递方案、抱箱和平板同步靠近身体，保持固定臂长。</p></div><div><h3>室内家具作尺子</h3><p class="study-note">家中绘制尺度由150改为270，街道保持150。脚底位置、步长、碰撞余量与停靠点一同调整；按冰箱、桌台、门口与前景矮柜检查。</p></div></div><figure class="study-figure wide"><img src="assets/character-study/v42-arm-comparison.png" alt="五位角色上一版和本版手臂比例对照" loading="lazy"><figcaption>腿长与身高没有继续缩短；本轮重点是肩、肘、腕和手掌。</figcaption></figure></section>
+    <section class="reference-study" aria-labelledby="attachment-title">
+      <p class="eyebrow">V4.3 / 历史调整记录</p><h2 id="attachment-title">裤腿分别迈步，肩带连着书包。</h2>
+      <div class="study-columns"><div><h3>已选定的主角比例</h3><img src="assets/character-study/approved-hero-proportion.png" alt="用户选定的住宅设计稿主角比例" style="width:180px;max-width:100%;height:auto"><p class="study-note">大头短颈、衣身饱满、手掌靠近衣摆、短而完整的腿脚。后续角色以此轮廓核对。</p></div><div><h3>连接关系修正</h3><p class="study-note">主角与四位伙伴都移除固定裤胯覆盖层，两条裤腿各自随髋、膝、踝运动。主角包体与肩带共用衣身坐标，手臂摆动不再带着肩带分离。保持已校准的骨长与位移规则。</p><p class="study-note">上方对照台可切换八个方向，慢放或逐帧查看。现场对话框同步改为闭合圆角边线和可读的收起、继续按钮。</p></div></div>
+      <figure class="study-figure wide"><img src="assets/character-study/hero-attachment-comparison.png" alt="主角七个视角修正前后衣摆裤腿与肩带连接对照" loading="lazy"><figcaption>上一版 V4.2 与本版 V4.3，同一骨架、同一动作时刻。</figcaption></figure>
+    </section>
+    <section id="reference-study" class="reference-study" aria-labelledby="reference-title">
+      <p class="eyebrow">03 / 视频拆解 · 角色先有轮廓，动作才有重量</p>
+      <h2 id="reference-title">不是把腿缩短一点，<br>而是重新分配头、衣身和脚的关系。</h2>
+      <p class="study-lead">原片中的高矮胖瘦，主要靠<strong>头发轮廓、肩宽、衣长和体块</strong>区分。头收在肩领里，手短而有体积，鞋底宽实；不是每个人都套同一副身体，再换一件衣服。</p>
+      <div class="study-facts"><span><b>02:05.7</b>本次视频时长</span><span><b>9 种轮廓</b>篝火群像对照</span><span><b>逐帧放大</b>保留原像素，不补画细节</span></div>
+      <figure class="study-figure"><img src="assets/character-study/reference-body-types.jpg" alt="原片九种角色轮廓局部：轻巧少年、宽厚、长衣、瘦高、白衣成人等" loading="lazy"><figcaption>本次视频 00:15 附近的群像局部。白衣成人下方有前景人物遮挡，不据此推算完整腿长。图片是视频采样与近邻放大，未生成修复。</figcaption></figure>
+      <div class="study-columns">
+        <div><h3>① 站姿：先有连贯的大体块</h3><ul><li><b>头—肩：</b>下巴接近衣领，颈部只露一小段；侧面也不伸成细长支杆。</li><li><b>衣身—胯：</b>外套、裙摆形成完整轮廓，腹部和胯部有体积，衣摆不会停在胸下。</li><li><b>手—袖：</b>手掌像圆润的小块，袖口连续；远侧手臂大部分被躯干遮住。</li><li><b>腿—鞋：</b>露出的腿短而结实，鞋底有宽度；站立不持续屈膝、前倾。</li></ul></div>
+        <div><h3>落到这五个人身上</h3><table><thead><tr><th>人物</th><th>体型与动作差异</th></tr></thead><tbody><tr><td>主角</td><td>轻巧；长一点的夹克衣身、短腿、宽鞋</td></tr><tr><td>阿禾</td><td>圆润；短前臂，读书贴身，摆幅较小</td></tr><tr><td>顾言</td><td>挺拔；衣身更长，肩腰起伏更克制</td></tr><tr><td>小岚</td><td>紧凑；收短颈部，跑步肩肘稍活跃</td></tr><tr><td>小麦</td><td>宽实；增加衣身和胯宽，抱物更贴身</td></tr></tbody></table></div>
+      </div>
+      <div class="study-step"><span>02</span><div><h3>转身：先换朝向，再检查遮挡</h3><p><b>00:02.80–00:03.72：</b>绿色衣服少年由正面转到背面。这段主要是持帧后换向，不是手脚长距离扭转。背面要换整套头、衣服和前后手关系；不能只翻转一只手、让绑带左右漂移。</p></div></div>
+      <figure class="study-figure wide"><img src="assets/character-study/turn2-sequence.jpg" alt="绿色衣服少年从正面转到背面的12帧采样，末段朝向发生切换" loading="lazy"><figcaption>每秒采样12帧，包含持续站姿。画面只能证明可见换向结果，不能证明原游戏是否使用骨骼动画。</figcaption></figure>
+      <div class="study-step"><span>03</span><div><h3>动作衔接：收手、分离、重心回到脚下</h3><p><b>00:58.50–00:59.42：</b>两人从剧情贴近动作回到站姿，手臂先收回，身体分开，人物转向，双脚重新形成各自的支撑。要看“接触解除后怎么站稳”，而不是让手脚独立摆动。</p></div></div>
+      <figure class="study-figure wide"><img src="assets/character-study/reaction-sequence.jpg" alt="两个人物从互动恢复为分离站姿的12帧采样" loading="lazy"><figcaption>此前 00:50–00:58 的悬浮贴近是剧情姿势，不把它当作走路或跑步范例。</figcaption></figure>
+      <div class="study-step"><span>04</span><div><h3>走跑补证：脚向身体收，不画成细长弧线</h3><p>本次视频以对白与站姿为主，缺少完整的多方向走跑循环。因此补看此前保留的移动片段：<b>片段内 00:05.000–00:05.467</b>。可以看到前后臂交替、后脚向大腿回收、宽鞋落地，头部相对稳定。后几帧被另一位 NPC 遮住，不拿它们量腿长。</p></div></div>
+      <figure class="study-figure wide"><img src="assets/character-study/move-sequence.jpg" alt="此前移动片段的12帧采样：短腿回收、双臂交替以及后段NPC遮挡" loading="lazy"><figcaption>时间为旧片段内部时间，不是本次视频时间。这里展示的是可见移动姿势，不声称已取得原作完整八方向动作表。</figcaption></figure>
+      <div class="motion-rule"><span>落地承重</span><i>→</i><span>蹬地离地</span><i>→</i><span>后脚回收</span><i>→</i><span>膝向前送</span><i>→</i><span>伸脚落地</span></div>
+      <p class="study-note">本版按这条连续关系重调步态：缩短腿骨与抬脚范围，肩、肘、胯错开小幅变化；手臂保持固定长度，鞋跟着脚踝，地面位移跟着步长。五个人使用各自的身体参数。</p>
+      <details class="source-video"><summary>打开原片核对时间点</summary><div class="study-columns"><div><h3>本次 · 狮子岛群像</h3><video id="study-video" controls preload="metadata" src="assets/character-study/reference.mp4"></video><div class="seek-buttons"><button data-seek="15">00:15 群像</button><button data-seek="2.8">00:02.8 转身</button><button data-seek="58.5">00:58.5 恢复站姿</button></div><p class="study-note">本地文件编码为 592×1280，约29.92帧/秒；游戏上屏裁区为 x0 / y84 / 宽592 / 高440。</p></div><div><h3>补充 · 此前移动片段</h3><video controls preload="metadata" src="assets/character-study/earlier-motion.mp4#t=5"></video><p class="study-note">此前保留的18秒局部视频，744×540、30帧/秒。使用00:05附近的清楚移动画面。</p></div></div></details>
+      <div class="study-step"><span>05</span><div><h3>上一轮保留的调整：衣身与腿脚</h3><p>下表记录V3.3到V4.1的变化，本轮沿用这些躯干、腿脚与步长。数值是本项目的设计单位与渲染测量，<b>不是对原作像素的精确比例复刻</b>。</p></div></div>
+      <div class="table-scroll"><table class="metrics"><thead><tr><th>部位</th><th>改良前</th><th>改良后</th><th>画面作用</th></tr></thead><tbody><tr><td>外套绘制高度</td><td>统一59</td><td>70–76，分人物</td><td>胸、腹、胯连成完整衣身</td></tr><tr><td>大腿＋小腿</td><td>统一20＋21</td><td>15.5–17.5 ＋ 16.5–18.5</td><td>短而结实，回收范围随之缩小</td></tr><tr><td>脚踝离地高度</td><td>19</td><td>14–15</td><td>降低鞋帮，保留宽实鞋底</td></tr><tr><td>衣摆到地面（正面）</td><td>约52</td><td>约37–42</td><td>衣短腿长的观感明显减少</td></tr><tr><td>走 / 跑完整周期步长</td><td>52 / 84</td><td>44 / 72</td><td>位移与新短腿幅度匹配</td></tr><tr><td>150尺度的横向巡航速度</td><td>约57 / 160 px/s</td><td>约54 / 149 px/s</td><td>近处走，远处跑，支撑脚不滑地</td></tr></tbody></table></div>
+      <figure class="study-figure wide"><img src="assets/character-study/after-standing.png" alt="改良后的五个人物正面、右前、右侧站姿及衣摆地面测量" loading="lazy"><figcaption>橙色虚线标示衣服范围及胯部。保留服装与人物识别特征，通过身体分段、衣身和鞋部尺寸调整比例。</figcaption></figure>
+      <details><summary>展开查看跑步逐帧与工作动作抽样</summary><figure class="study-figure wide"><img src="assets/character-study/after-run.png" alt="顾言右前、右侧、右后跑步，每个方向八个相位" loading="lazy"><figcaption>同一完整循环分为8个相位；上方动态对照台可看所有人物与方向。</figcaption></figure><figure class="study-figure"><img src="assets/character-study/character-render-proof.png" alt="五人站立、跑步和四位NPC读书、递方案、抱箱、平板工作的真实渲染" loading="lazy"></figure></details>
+      <p class="study-note scope-note">已接入当前生活街、小家与六室的站立、走跑和 NPC 工作动作。实现为自定义 Canvas 骨架与 IK，不是原生 Spine 工程。早期晨间演示的坐下、洗漱、弯腰、伸展仍使用历史版本，不计入本次更新范围。</p>
+    </section>
+  </main>
+  <footer><span>星讯未来街 · 角色动作对照台</span><span>前后使用同一时钟，暂停与逐帧同时生效。</span></footer>
+  <script src="source/character-lab.js?v=motion-486474e64468"></script>
+</body>
+</html>

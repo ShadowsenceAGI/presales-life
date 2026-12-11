@@ -1,0 +1,41 @@
+{
+  "name": "presales-life",
+  "version": "17.2.0",
+  "description": "售前人生 · 星讯未来街 — 像玩游戏一样轻松玩转 AI 售前全流程的沉浸式 2.5D 互动实战工作台，完整覆盖签单 6 大阶段，内置 NOVA-AI 智脑。",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ShadowsenceAGI/presales-life.git"
+  },
+  "homepage": "https://github.com/ShadowsenceAGI/presales-life#readme",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "presales",
+    "solutions-architecture",
+    "sales-engineering",
+    "ai-presales",
+    "gamified-workspace",
+    "interactive-workbench",
+    "b2b-deal-workflow",
+    "ai-copilot",
+    "canvas-2d",
+    "retina-60fps"
+  ],
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node source/stamp-assets.mjs --check && node source/build-hero-v16.mjs --check && npm run validate && npm run validate:life && node source/test-locomotion.mjs && node source/test-scene-locomotion.mjs && node source/test-patrol.mjs",
+    "validate": "node source/validate.mjs && node source/interaction.test.mjs",
+    "render": "node source/render-designs.mjs",
+    "render:interaction": "node source/render-interactions.mjs",
+    "validate:life": "node source/test-life-store.cjs && node source/test-life-games.cjs && node source/test-life-navigation.mjs",
+    "render:life": "node source/render-life.mjs",
+    "validate:motion": "node source/stamp-assets.mjs --check && node source/test-locomotion.mjs && node source/test-scene-locomotion.mjs && node source/test-patrol.mjs && node source/test-npc-leg-safety.mjs && node source/test-character-design.mjs && node source/test-home-scale.mjs && node source/test-attachments.mjs",
+    "stamp:assets": "node source/stamp-assets.mjs",
+    "validate:hero": "node source/build-hero-v16.mjs --check && node source/test-hero-v15.mjs",
+    "render:hero": "node source/render-hero-v15.mjs",
+    "build:hero": "node source/build-hero-v16.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}
