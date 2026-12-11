@@ -1,0 +1,107 @@
+name: Release & Publish Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release-and-package:
+    name: Verify, Release & Publish GHCR Package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine version tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          VERSION="${TAG#v}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run full 7-suite verification before release
+        run: npm test
+
+      - name: Package portable static release archive (.zip)
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          OUT="presales-life-${TAG}.zip"
+          zip -r -q "$OUT" \
+            index.html life.html hero-lab.html cast-b-lab.html character-lab.html npc-lab.html 步态校准.html \
+            assets source tools package.json LICENSE README.md README.en.md README.ja.md CHANGELOG.md \
+            -x "*/__pycache__/*" "*.pyc" "**/.DS_Store"
+          ls -lh "$OUT"
+          echo "zip_file=${OUT}" >> "$GITHUB_OUTPUT"
+        id: pkg
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "售前人生 · 星讯未来街 ${{ steps.meta.outputs.tag }}"
+          draft: false
+          prerelease: false
+          files: ${{ steps.pkg.outputs.zip_file }}
+          body: |
+            ## ✨ 售前人生 · 星讯未来街 `${{ steps.meta.outputs.tag }}`
+
+            **像玩游戏一样，轻松玩转 AI 售前全流程！**
+
+            ### 🚀 核心亮点
+            - **六大 AI 售前全流程实战空间**：01 情报站 → 02 标书室（RAG 审校）→ 03 方案工坊 → 04 XR 演示剧场 → 05 零信任交付港 → 06 复盘书屋，内置 **34 处互动工位** 与 **专业沙盘台账**。
+            - **NOVA-AI 售前智脑（`Q` 键）**：全息扫描波、智能下一站推荐、一键自动导航与全流程辅助研判。
+            - **原生 2× Retina 60.0 FPS 零依赖画质引擎**：8 帧零变形漫步、13 位未来街区角色、异步自然眨眼微表情、Y 轴防穿模前景遮挡、桌面与移动端自适应。
+            - **劳逸结合充能闭环**：下班生活街与云端智慧小家，所有工位草稿与进度纯本地持久化。
+
+            ### 📦 快速运行
+            - **方式一 · Docker 一键启动（GitHub Packages）**：
+              ```bash
+              docker run -d -p 8080:80 ghcr.io/shadowsenceagi/presales-life:${{ steps.meta.outputs.version }}
+              # 浏览器打开 http://127.0.0.1:8080/index.html#town
+              ```
+            - **方式二 · 下载本页附件 `presales-life-${{ steps.meta.outputs.tag }}.zip`**：
+              解压后直接运行 `npm start`（仅需 Node.js >= 18，无需 `npm install`）。
+
+            详细变更见 [CHANGELOG.md](https://github.com/ShadowsenceAGI/presales-life/blob/main/CHANGELOG.md)。
+
+      - name: Log in to GitHub Container Registry (GHCR)
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push Docker image to GitHub Packages
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/shadowsenceagi/presales-life:${{ steps.meta.outputs.version }}
+            ghcr.io/shadowsenceagi/presales-life:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

@@ -204,14 +204,15 @@ Measured in cold-cache headless Chrome (`v1.0.0`, build `motion-486474e64468`):
 **Requirements:** [Node.js](https://nodejs.org/) `>= 18` only — **zero `npm install`** required to launch the presales workspace or run the entire 7-suite verification pipeline.
 
 ```bash
-# 1. Clone the repository
+# Option 1: Zero-dependency local Node.js server
 git clone https://github.com/ShadowsenceAGI/presales-life.git
 cd presales-life
-
-# 2. Launch the built-in zero-dependency local server
 npm start
 # Or bind a custom port without auto-opening a browser:
 node tools/serve.mjs --port 8080 --no-open
+
+# Option 2: One-command Docker container (GitHub Packages)
+docker run -d -p 8080:80 ghcr.io/shadowsenceagi/presales-life:latest
 ```
 
 Open in your browser:

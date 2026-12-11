@@ -204,14 +204,15 @@ AI プリセールスエンジニア **星澈（シンチェ）** となり、�
 **動作環境：** [Node.js](https://nodejs.org/) `>= 18` のみ（ワークスペースの起動も 7 種類の自動検証テストも **`npm install` 不要** です）。
 
 ```bash
-# 1. リポジトリをクローン
+# 方法 1：Node.js 依存ゼロのローカル起動
 git clone https://github.com/ShadowsenceAGI/presales-life.git
 cd presales-life
-
-# 2. 内蔵の依存ゼロ HTTP サーバーを起動
 npm start
 # ポート指定（ブラウザ自動起動なし）：
 node tools/serve.mjs --port 8080 --no-open
+
+# 方法 2：Docker ワンコマンド起動（GitHub Packages）
+docker run -d -p 8080:80 ghcr.io/shadowsenceagi/presales-life:latest
 ```
 
 ブラウザでアクセス：

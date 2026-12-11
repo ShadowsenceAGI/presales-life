@@ -204,14 +204,15 @@
 **环境要求**：仅需 [Node.js](https://nodejs.org/) `>= 18`（**无需 `npm install`** 即可直接启动工作台并跑通全部 7 项核心工程校验）。
 
 ```bash
-# 1. 克隆仓库
+# 方式一：本地 Node.js 零依赖启动
 git clone https://github.com/ShadowsenceAGI/presales-life.git
 cd presales-life
-
-# 2. 启动内置零依赖本地服务
 npm start
 # 或指定端口且不自动弹出浏览器：
 node tools/serve.mjs --port 8080 --no-open
+
+# 方式二：Docker 一键启动（GitHub Packages）
+docker run -d -p 8080:80 ghcr.io/shadowsenceagi/presales-life:latest
 ```
 
 浏览器打开以下入口即可体验：

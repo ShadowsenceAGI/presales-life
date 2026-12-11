@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+work
+exports
+docs
+tools
+*.md
+*.cmd
+*.ps1
+*.txt
+.DS_Store
+**/__pycache__
