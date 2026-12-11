@@ -1,12 +1,12 @@
 <div align="center">
 
-# ✨ プリセールスライフ · 星訊フューチャーストリート (`v17.2`)
+# ✨ プリセールスライフ · 星訊フューチャーストリート (`v1.0.0`)
 
 **ゲーム感覚で、エンタープライズ AI プリセールスの全プロセスを軽やかに攻略**
 
 *プリセールスエンジニア＆ソリューションアーキテクトのための体験型 2.5D インタラクティブ実戦ワークスペース · 商談6ステージ完全網羅 · NOVA-AI コパイロット内蔵 · ネイティブ 2× Retina 60 FPS*
 
-[![Version](https://img.shields.io/badge/バージョン-v17.2-00d4ff?style=for-the-badge)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/バージョン-v1.0.0-00d4ff?style=for-the-badge)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/ライセンス-MIT-22c55e?style=for-the-badge)](LICENSE)
 [![Focus](https://img.shields.io/badge/コンセプト-AI%20プリセールス体験型ワークスペース-f59e0b?style=for-the-badge)](#6ステージの-ai-プリセールス実戦フロー)
 [![Render](https://img.shields.io/badge/描画性能-60.0%20FPS%20Retina%202x-8b5cf6?style=for-the-badge)](#描画パフォーマンス実測)
@@ -189,7 +189,7 @@ AI プリセールスエンジニア **星澈（シンチェ）** となり、�
 
 ## ⚡ 描画パフォーマンス実測
 
-コールドキャッシュ状態のヘッドレス Chrome 実測（`v17.2` / `motion-486474e64468`）：
+コールドキャッシュ状態のヘッドレス Chrome 実測（`v1.0.0` / `motion-486474e64468`）：
 
 | 環境 | 実測 FPS | 平均 `renderMs` | ホットスポット誤差 | コンソールエラー / 404 |
 | :--- | :---: | :---: | :---: | :---: |

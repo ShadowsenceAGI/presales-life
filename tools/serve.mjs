@@ -92,7 +92,7 @@ for(let offset=0;offset<32&&!service;offset++){
 }
 if(!service)throw new Error('暂未找到空闲端口。可使用 --port 0 自动分配。');
 const address='http://127.0.0.1:'+service.port+'/index.html';
-console.log('星讯未来街 V16\n'+address);
+console.log('售前人生 · 星讯未来街 v1.0.0\n'+address);
 if(!args.includes('--no-open')){
   const comspec=process.env.ComSpec||'C:\\Windows\\System32\\cmd.exe';
   const child=spawn(comspec,['/d','/c','start','',address],{windowsHide:true,stdio:'ignore'});

@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Only the latest release on the `main` branch (`v17.x`) is actively maintained with security and stability updates.
+Only the latest release on the `main` branch (`v1.x`) is actively maintained with security and stability updates.
 
 ## Reporting a Vulnerability
 

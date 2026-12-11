@@ -1,12 +1,12 @@
 <div align="center">
 
-# ✨ Presales Life · Xingxun Future Street (`v17.2`)
+# ✨ Presales Life · Xingxun Future Street (`v1.0.0`)
 
 **Master Enterprise AI Presales as Effortlessly as Playing a Game**
 
 *A Gamified 2.5D Interactive Presales Workbench · Full 6-Stage Deal Lifecycle · Built-in NOVA-AI Copilot · Native 2× Retina 60 FPS*
 
-[![Version](https://img.shields.io/badge/version-v17.2-00d4ff?style=for-the-badge)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.0.0-00d4ff?style=for-the-badge)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
 [![Focus](https://img.shields.io/badge/Focus-B2B%20AI%20Presales%20Workbench-f59e0b?style=for-the-badge)](#six-stage-presales-lifecycle)
 [![Render](https://img.shields.io/badge/Canvas-60.0%20FPS%20Retina%202x-8b5cf6?style=for-the-badge)](#rendering--performance-benchmarks)
@@ -189,7 +189,7 @@ All 13 characters blink asynchronously, smile when greeting teammates, and pass 
 
 ## ⚡ Rendering & Performance Benchmarks
 
-Measured in cold-cache headless Chrome (`v17.2`, build `motion-486474e64468`):
+Measured in cold-cache headless Chrome (`v1.0.0`, build `motion-486474e64468`):
 
 | Profile | Measured FPS | Avg `renderMs` | Hotspot Precision | Console Errors / 404s |
 | :--- | :---: | :---: | :---: | :---: |

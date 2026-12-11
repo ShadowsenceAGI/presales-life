@@ -1,46 +1,21 @@
-# Changelog
+# 更新日志 · Changelog
 
-All notable changes to **Xingxun Future Street (售前人生 · 星讯未来街)** are documented in this file.
+All notable releases of **Presales Life · Xingxun Future Street (售前人生 · 星讯未来街)** are documented in this file.
 
-## [v17.2] — Native 2× Retina Sharpness & 8-Frame Relaxed Stroll
+## [v1.0.0] — Initial Open-Source Release (2026-12-11)
 
-### Added
-- **Native 2× Retina Rendering Pipeline** (`source/cozy-camera.js`): Device-pixel resolution static backdrop caching and 2× crisp character rendering with **60.0 FPS** locked across desktop (`0.54–0.65 ms` avg render) and mobile viewports (`0.94–2.77 ms`).
-- **4px/World-Unit Speech Bubble Crispness** (`source/cozy-acting.js`): Razor-sharp speech bubbles even at `1.65×` zoom with cached offscreen rendering.
-- **8-Frame Relaxed Casual Stroll** (`walk1 → down1 → pass1 → up1 → walk2 → down2 → pass2 → up2`): Expanded patrolling NPC walk cycles (`guyan`, `linche`, `xuan`) with 36 additional intermediate frames (`112` NPC walk plates total), achieving `0.0000%` head width/height deviation and `0 px` vertical jump (`source/normalize-v17-npc-walks.py`).
-- **Open-Source Release Package**: Multilingual illustrated READMEs (`EN` / `ZH` / `JA`), curated showcase visuals (`docs/images/`), MIT License, GitHub Actions CI, issue/PR templates, and clean `.gitignore`.
+### ✨ Presales Workflow & Interactive Workbench
+- **Six-Stage Enterprise AI Presales District (`index.html`)**: Complete walkable 2.5D workspace spanning **01 Intelligence Hub** → **02 Tender & RAG Bid Review** → **03 Solution Workshop** → **04 XR Demo Theater** → **05 Zero-Trust Delivery Port** → **06 Knowledge Debrief Library**, featuring **34 interactive workstations** and **232 verified indoor navigation routes**.
+- **Interactive Scenario Drills & Professional Deal Ledger**: Bite-sized hands-on presales decision drills paired with a persistent sandbox ledger (`localStorage`), tracking full end-to-end deal progress (`0/6 → 6/6`).
+- **NOVA-AI Copilot (`[Q]`)**: Holographic district scan wave, tactical stage brief, smart next-station auto-navigation, 60-second `+25%` Star Coin efficiency boost, and AI-assisted hints across all 6 presales stages.
+- **After-Hours Recharge Loop (`life.html`)**: Work-life balance spaces including the After-Hours Street, Cloud Smart Loft, 11 quick-break activities, collectible display, and 62 verified routes.
 
-### Improved
-- Hotspot alignment accuracy tightened to `≤ 0.0235 CSS px` under 2× Retina scaling.
-- Smoothed NPC patrol easing (`0.28s` ease-in / ease-out, `1.8s` endpoint pause, `0%` idle/greet frame flicker during movement).
+### 🎨 Visual Craft, Animation & Performance
+- **Native 2× Retina 60.0 FPS Canvas Engine** (`source/cozy-camera.js`): Zero-dependency vanilla HTML5 Canvas with device-pixel static backdrop caching (`0.54–0.65 ms` avg desktop Metal render, `0.94–2.77 ms` mobile simulation, hotspot accuracy `≤ 0.0235 CSS px`).
+- **Free Deadzone & Drag-Pan Camera**: Smooth hero tracking, mouse/touch drag-pan, wheel zoom (`0.96×–1.65×`), click-vs-drag mistap suppression, `[C]` instant recenter, and 4 px/world-unit crisp speech bubbles.
+- **13-Character Futuristic Cast & 8-Frame Zero-Deformation Stroll**: Full cast with asynchronous eye blinking, joyful greeting smiles (`^ ^`), stop-facing direction lock, and 112 normalized NPC walk plates achieving `0.0000%` head proportion drift and `0 px` vertical jump.
+- **Dual-Polygon Collision & Y-Sorted Foreground Depth**: Separate physical walking footprints and visual foreground silhouettes across buildings, hover shuttles, planters, crystal fountains, and indoor workstations.
 
----
-
-## [v17.1] — Zero-Deformation Painted NPC Walks, Living Blink & Anti-Clipping
-
-### Added
-- **Living Facial Expressions & Asynchronous Eye Blinking** (`source/detect-v17-faces.py`, `source/v17-sprite-rig.js`): Natural asynchronous blinking, joyful `^ ^` greeting eyes, and subtle talking mouth animations across all 13 characters.
-- **Town & Room Anti-Clipping Depth Occlusion**: Separated physical collision footprints from visual foreground occlusion silhouettes (buildings, hover shuttle, planters, crystal fountain, indoor desks) for seamless Y-sorted layering.
-
-### Fixed
-- **Stop-Facing Lock**: Releasing WASD keys or arriving at a clicked destination preserves the exact final travel direction without snapping back to default facing.
-- **Cross-Direction Replanning Normalization**: Fixed angle wrap-around edge case during rapid mid-stride click rerouting across 8 directions.
-- **Zero-Deformation NPC Walk Normalization**: Rebuilt all NPC walk plates with strict collar seam registration and eye-to-sole height locking.
-
----
-
-## [v17.0] — Neo-Futuristic Clean-Tech AI Visual Overhaul & NOVA-AI HUD
-
-### Added
-- **9 All-New Neo-Futuristic Clean-Tech AI Scenes** (`1536×1024`): Futuristic Work Plaza, 6 AI Presales Labs (Intel Hub, Tender Review, Solution Workshop, XR Demo Theater, Delivery Port, Knowledge Library), Futuristic Life Street (Holo-Gacha, Unmanned Smart Mart, Holo-Arcade), and Cloud Smart Loft.
-- **13 All-New Anime Chibi Characters & Portraits** (`assets/v17/chars/`, `assets/v17/portraits/`): Protagonist Xingche (`hero`) with floating `NOVA-AI` companion drone, 4 core presales partners, and 8 futuristic street residents.
-- **Dark Frosted-Glass HUD & Free Camera**: Smooth deadzone follow, mouse/touch drag-pan, scroll-wheel zoom (`0.96×–1.65×`), and `[C]` instant camera recenter.
-- **NOVA-AI Copilot (`[Q]`)**: Holographic scene scan wave, smart next-station navigation recommendations, 60-second `+25%` Star Coin efficiency boost, and AI-assisted tactical clues across all 6 presales workflow stages.
-
----
-
-## [v16.0] — Foundational Interactive Presales Workbench Engine
-
-- Core 6-stage enterprise presales workflow workbench (`index.html`), 34 interactive workstations, 232 room navigation routes.
-- After-hours Street & Smart Loft recharge loop (`life.html`), 11 quick-break activities, 62 street/home routes, local storage persistence.
-- Hero 8-direction locomotion physics, interactive labs (`hero-lab.html`, `cast-b-lab.html`, `npc-lab.html`, `character-lab.html`), and automated regression test suite.
+### 📦 Open-Source Infrastructure
+- Chinese-first multilingual README (`README.md`, `README.en.md`, `README.ja.md`) with 23-second end-to-end demo (`MP4` + auto-playing `WebP`) and 14 curated showcase visuals.
+- MIT License, Contributing Guide, Code of Conduct, Security Policy, Issue/PR templates, and zero-dependency GitHub Actions CI running all 7 automated verification suites (`npm test`).

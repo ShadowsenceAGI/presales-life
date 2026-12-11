@@ -1,12 +1,12 @@
 <div align="center">
 
-# ✨ 售前人生 · 星讯未来街 (`v17.2`)
+# ✨ 售前人生 · 星讯未来街 (`v1.0.0`)
 
 **像玩游戏一样，轻松玩转 AI 售前全流程**
 
 *面向售前工程师与解决方案架构师的沉浸式互动实战工作台 · 覆盖签单 6 大核心阶段 · 内置 NOVA-AI 智能助手 · 原生 2× Retina 60 FPS*
 
-[![Version](https://img.shields.io/badge/版本-v17.2-00d4ff?style=for-the-badge)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/版本-v1.0.0-00d4ff?style=for-the-badge)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/开源协议-MIT-22c55e?style=for-the-badge)](LICENSE)
 [![Focus](https://img.shields.io/badge/核心定位-AI%20售前互动实战工作台-f59e0b?style=for-the-badge)](#六大售前全流程实战空间)
 [![Render](https://img.shields.io/badge/画质引擎-60.0%20FPS%20Retina%202x-8b5cf6?style=for-the-badge)](#性能与渲染实测)
@@ -189,7 +189,7 @@
 
 ## ⚡ 性能与渲染实测
 
-冷缓存无头 Chrome 实测数据（`v17.2`，构建版本 `motion-486474e64468`）：
+冷缓存无头 Chrome 实测数据（`v1.0.0`，构建版本 `motion-486474e64468`）：
 
 | 测试环境 | 实测帧率 | 平均渲染耗时 `renderMs` | 工位热点最大误差 | 控制台报错 / 404 |
 | :--- | :---: | :---: | :---: | :---: |
