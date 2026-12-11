@@ -1,0 +1,302 @@
+{
+  "rig_hero16_task_S_wave_base": {
+    "src": "assets/hero-v16-hands/S_wave_base.webp",
+    "width": 241,
+    "height": 384
+  },
+  "rig_hero16_task_S_wave_frames": {
+    "src": "assets/hero-v16-hands/S_wave_frames.webp",
+    "width": 1351,
+    "height": 1535
+  },
+  "rig_hero16_task_S_reach_base": {
+    "src": "assets/hero-v16-hands/S_reach_base.webp",
+    "width": 233,
+    "height": 384
+  },
+  "rig_hero16_task_S_reach_frames": {
+    "src": "assets/hero-v16-hands/S_reach_frames.webp",
+    "width": 1071,
+    "height": 1055
+  },
+  "rig_hero16_task_S_read_base": {
+    "src": "assets/hero-v16-hands/S_read_base.webp",
+    "width": 234,
+    "height": 384
+  },
+  "rig_hero16_task_S_read_frames": {
+    "src": "assets/hero-v16-hands/S_read_frames.webp",
+    "width": 1666,
+    "height": 1570
+  },
+  "rig_hero16_task_S_carry_base": {
+    "src": "assets/hero-v16-hands/S_carry_base.webp",
+    "width": 234,
+    "height": 384
+  },
+  "rig_hero16_task_S_carry_frames": {
+    "src": "assets/hero-v16-hands/S_carry_frames.webp",
+    "width": 1498,
+    "height": 715
+  },
+  "rig_hero16_task_SE_wave_base": {
+    "src": "assets/hero-v16-hands/SE_wave_base.webp",
+    "width": 231,
+    "height": 390
+  },
+  "rig_hero16_task_SE_wave_frames": {
+    "src": "assets/hero-v16-hands/SE_wave_frames.webp",
+    "width": 1386,
+    "height": 1515
+  },
+  "rig_hero16_task_SE_reach_base": {
+    "src": "assets/hero-v16-hands/SE_reach_base.webp",
+    "width": 240,
+    "height": 387
+  },
+  "rig_hero16_task_SE_reach_frames": {
+    "src": "assets/hero-v16-hands/SE_reach_frames.webp",
+    "width": 1253,
+    "height": 1315
+  },
+  "rig_hero16_task_SE_read_base": {
+    "src": "assets/hero-v16-hands/SE_read_base.webp",
+    "width": 235,
+    "height": 383
+  },
+  "rig_hero16_task_SE_read_frames": {
+    "src": "assets/hero-v16-hands/SE_read_frames.webp",
+    "width": 1673,
+    "height": 1555
+  },
+  "rig_hero16_task_SE_carry_base": {
+    "src": "assets/hero-v16-hands/SE_carry_base.webp",
+    "width": 235,
+    "height": 383
+  },
+  "rig_hero16_task_SE_carry_frames": {
+    "src": "assets/hero-v16-hands/SE_carry_frames.webp",
+    "width": 1547,
+    "height": 770
+  },
+  "rig_hero16_task_E_wave_base": {
+    "src": "assets/hero-v16-hands/E_wave_base.webp",
+    "width": 222,
+    "height": 386
+  },
+  "rig_hero16_task_E_wave_frames": {
+    "src": "assets/hero-v16-hands/E_wave_frames.webp",
+    "width": 1582,
+    "height": 1465
+  },
+  "rig_hero16_task_E_reach_base": {
+    "src": "assets/hero-v16-hands/E_reach_base.webp",
+    "width": 256,
+    "height": 386
+  },
+  "rig_hero16_task_E_reach_frames": {
+    "src": "assets/hero-v16-hands/E_reach_frames.webp",
+    "width": 1169,
+    "height": 1335
+  },
+  "rig_hero16_task_E_read_base": {
+    "src": "assets/hero-v16-hands/E_read_base.webp",
+    "width": 249,
+    "height": 388
+  },
+  "rig_hero16_task_E_read_frames": {
+    "src": "assets/hero-v16-hands/E_read_frames.webp",
+    "width": 1771,
+    "height": 1565
+  },
+  "rig_hero16_task_E_carry_base": {
+    "src": "assets/hero-v16-hands/E_carry_base.webp",
+    "width": 249,
+    "height": 388
+  },
+  "rig_hero16_task_E_carry_frames": {
+    "src": "assets/hero-v16-hands/E_carry_frames.webp",
+    "width": 1484,
+    "height": 795
+  },
+  "rig_hero16_task_NE_wave_base": {
+    "src": "assets/hero-v16-hands/NE_wave_base.webp",
+    "width": 240,
+    "height": 381
+  },
+  "rig_hero16_task_NE_wave_frames": {
+    "src": "assets/hero-v16-hands/NE_wave_frames.webp",
+    "width": 1309,
+    "height": 1415
+  },
+  "rig_hero16_task_NE_reach_base": {
+    "src": "assets/hero-v16-hands/NE_reach_base.webp",
+    "width": 283,
+    "height": 381
+  },
+  "rig_hero16_task_NE_reach_frames": {
+    "src": "assets/hero-v16-hands/NE_reach_frames.webp",
+    "width": 1155,
+    "height": 1220
+  },
+  "rig_hero16_task_NE_read_base": {
+    "src": "assets/hero-v16-hands/NE_read_base.webp",
+    "width": 225,
+    "height": 380
+  },
+  "rig_hero16_task_NE_read_frames": {
+    "src": "assets/hero-v16-hands/NE_read_frames.webp",
+    "width": 1603,
+    "height": 1525
+  },
+  "rig_hero16_task_NE_carry_base": {
+    "src": "assets/hero-v16-hands/NE_carry_base.webp",
+    "width": 225,
+    "height": 380
+  },
+  "rig_hero16_task_NE_carry_frames": {
+    "src": "assets/hero-v16-hands/NE_carry_frames.webp",
+    "width": 1057,
+    "height": 780
+  },
+  "rig_hero16_task_N_wave_base": {
+    "src": "assets/hero-v16-hands/N_wave_base.webp",
+    "width": 276,
+    "height": 375
+  },
+  "rig_hero16_task_N_wave_frames": {
+    "src": "assets/hero-v16-hands/N_wave_frames.webp",
+    "width": 1407,
+    "height": 1390
+  },
+  "rig_hero16_task_N_reach_base": {
+    "src": "assets/hero-v16-hands/N_reach_base.webp",
+    "width": 214,
+    "height": 372
+  },
+  "rig_hero16_task_N_reach_frames": {
+    "src": "assets/hero-v16-hands/N_reach_frames.webp",
+    "width": 987,
+    "height": 1025
+  },
+  "rig_hero16_task_N_read_base": {
+    "src": "assets/hero-v16-hands/N_read_base.webp",
+    "width": 214,
+    "height": 374
+  },
+  "rig_hero16_task_N_read_frames": {
+    "src": "assets/hero-v16-hands/N_read_frames.webp",
+    "width": 1526,
+    "height": 1520
+  },
+  "rig_hero16_task_N_carry_base": {
+    "src": "assets/hero-v16-hands/N_carry_base.webp",
+    "width": 214,
+    "height": 374
+  },
+  "rig_hero16_task_N_carry_frames": {
+    "src": "assets/hero-v16-hands/N_carry_frames.webp",
+    "width": 1519,
+    "height": 795
+  },
+  "rig_hero16_task_SE_wave_entry": {
+    "src": "assets/hero-v16-hands/SE_wave_entry.webp",
+    "width": 670,
+    "height": 908
+  },
+  "rig_hero16_task_SE_reach_entry": {
+    "src": "assets/hero-v16-hands/SE_reach_entry.webp",
+    "width": 675,
+    "height": 908
+  },
+  "rig_hero16_task_SE_read_entry": {
+    "src": "assets/hero-v16-hands/SE_read_entry.webp",
+    "width": 690,
+    "height": 908
+  },
+  "rig_hero16_task_SE_carry_entry": {
+    "src": "assets/hero-v16-hands/SE_carry_entry.webp",
+    "width": 685,
+    "height": 908
+  },
+  "rig_hero16_task_N_wave_entry": {
+    "src": "assets/hero-v16-hands/N_wave_entry.webp",
+    "width": 820,
+    "height": 912
+  },
+  "rig_hero16_task_N_reach_entry": {
+    "src": "assets/hero-v16-hands/N_reach_entry.webp",
+    "width": 660,
+    "height": 912
+  },
+  "rig_hero16_task_N_read_entry": {
+    "src": "assets/hero-v16-hands/N_read_entry.webp",
+    "width": 645,
+    "height": 912
+  },
+  "rig_hero16_task_N_carry_entry": {
+    "src": "assets/hero-v16-hands/N_carry_entry.webp",
+    "width": 645,
+    "height": 912
+  },
+  "rig_hero16_task_E_wave_entry": {
+    "src": "assets/hero-v16-hands/E_wave_entry.webp",
+    "width": 650,
+    "height": 908
+  },
+  "rig_hero16_task_E_reach_entry": {
+    "src": "assets/hero-v16-hands/E_reach_entry.webp",
+    "width": 675,
+    "height": 912
+  },
+  "rig_hero16_task_E_read_entry": {
+    "src": "assets/hero-v16-hands/E_read_entry.webp",
+    "width": 710,
+    "height": 912
+  },
+  "rig_hero16_task_E_carry_entry": {
+    "src": "assets/hero-v16-hands/E_carry_entry.webp",
+    "width": 720,
+    "height": 912
+  },
+  "rig_hero16_task_NE_wave_entry": {
+    "src": "assets/hero-v16-hands/NE_wave_entry.webp",
+    "width": 695,
+    "height": 912
+  },
+  "rig_hero16_task_NE_reach_entry": {
+    "src": "assets/hero-v16-hands/NE_reach_entry.webp",
+    "width": 775,
+    "height": 912
+  },
+  "rig_hero16_task_NE_read_entry": {
+    "src": "assets/hero-v16-hands/NE_read_entry.webp",
+    "width": 655,
+    "height": 912
+  },
+  "rig_hero16_task_NE_carry_entry": {
+    "src": "assets/hero-v16-hands/NE_carry_entry.webp",
+    "width": 665,
+    "height": 912
+  },
+  "rig_hero16_task_S_wave_entry": {
+    "src": "assets/hero-v16-hands/S_wave_entry.webp",
+    "width": 695,
+    "height": 908
+  },
+  "rig_hero16_task_S_reach_entry": {
+    "src": "assets/hero-v16-hands/S_reach_entry.webp",
+    "width": 680,
+    "height": 908
+  },
+  "rig_hero16_task_S_read_entry": {
+    "src": "assets/hero-v16-hands/S_read_entry.webp",
+    "width": 685,
+    "height": 908
+  },
+  "rig_hero16_task_S_carry_entry": {
+    "src": "assets/hero-v16-hands/S_carry_entry.webp",
+    "width": 685,
+    "height": 908
+  }
+}

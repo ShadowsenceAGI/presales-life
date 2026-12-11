@@ -1,0 +1,82 @@
+[
+  {
+    "id": "mom",
+    "name": "妈妈 · 林暖",
+    "role": "家人",
+    "position": "B01 top left",
+    "description": "adult woman, auburn low ponytail, yellow-green flower hairclip, amber eyes, ivory and pale-blue striped rolled-sleeve shirt, denim blue bib overalls ending at waist in torso piece (overall straps and bib remain on torso), caramel leather loafers",
+    "pantFabric": "blue denim",
+    "pants": "#375d7d",
+    "pantLight": "#6688a5"
+  },
+  {
+    "id": "luo",
+    "name": "罗叔",
+    "role": "便利店店长",
+    "position": "B02 top second",
+    "description": "middle-aged man, swept silver gray hair, brown rectangular glasses, oatmeal ribbed turtleneck, deep teal work overshirt with small pockets, navy trousers, off-white sneakers",
+    "pantFabric": "navy",
+    "pants": "#293346",
+    "pantLight": "#475265"
+  },
+  {
+    "id": "linche",
+    "name": "林澈",
+    "role": "社区巡警",
+    "position": "B03 top third",
+    "description": "adult athletic woman, dark navy high ponytail, yellow and navy zip patrol jacket with narrow white chest reflector, rolled short sleeves, compact radio fixed to belt, navy trousers, navy and yellow trainers; NO held helmet",
+    "pantFabric": "navy",
+    "pants": "#29384d",
+    "pantLight": "#47566c"
+  },
+  {
+    "id": "granny",
+    "name": "叶婆婆",
+    "role": "社区园丁",
+    "position": "B04 top right",
+    "description": "older round-bodied woman, short silver curls, round reddish glasses, sage visor with small white flower, lilac rolled-sleeve blouse under olive green dungarees, golden brown short boots; NO held gloves",
+    "pantFabric": "olive",
+    "pants": "#586044",
+    "pantLight": "#808564"
+  },
+  {
+    "id": "atuo",
+    "name": "阿拓",
+    "role": "街机店主",
+    "position": "B05 bottom left",
+    "description": "young adult man, black tousled hair with turquoise streak, cobalt bomber jacket with small gold star pin, ocher yellow T shirt, charcoal cargo trousers, blue and white trainers; hands out of pockets",
+    "pantFabric": "charcoal",
+    "pants": "#33363d",
+    "pantLight": "#515764"
+  },
+  {
+    "id": "suke",
+    "name": "苏珂",
+    "role": "咖啡师",
+    "position": "B06 bottom second",
+    "description": "adult slim woman, short chocolate wavy bob, mustard yellow knit beanie, black rolled-sleeve shirt, oatmeal full apron with caramel ties extending a little below waist, plum trousers, cream canvas shoes",
+    "pantFabric": "plum",
+    "pants": "#60404d",
+    "pantLight": "#87616d"
+  },
+  {
+    "id": "xuan",
+    "name": "许安",
+    "role": "社区医生",
+    "position": "B07 bottom third",
+    "description": "adult man, textured brown dark side-part hair, no glasses, white short open clinic coat with short sleeves and blue pen in chest pocket, pale-blue V-neck clinic tunic, dark teal trousers, gray sneakers; NO held tablet",
+    "pantFabric": "deep teal",
+    "pants": "#294952",
+    "pantLight": "#42646c"
+  },
+  {
+    "id": "tang",
+    "name": "老唐",
+    "role": "维修师傅",
+    "position": "B08 bottom right",
+    "description": "older man, silver sideburns, gray mustache, charcoal knit cap, sand work overshirt with moss shoulder yoke and rolled sleeves, dark gray cargo trousers, black work boots; NO held tool bag",
+    "pantFabric": "gray",
+    "pants": "#42434c",
+    "pantLight": "#646570"
+  }
+]
