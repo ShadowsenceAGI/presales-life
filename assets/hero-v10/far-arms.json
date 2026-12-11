@@ -1,0 +1,148 @@
+{
+  "source": "assets/hero-v10/far-arms-rgba.png",
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "policy": "Six fully drawn far-left arms (three views, relaxed and flexed); whole limb goes behind torso and legs. Current joint motion is retained. Unmodified approved image remains the static zero.",
+  "views": {
+    "SE": {
+      "walk": {
+        "crop": [
+          125,
+          45,
+          320,
+          495
+        ],
+        "pivot": [
+          251,
+          153
+        ],
+        "elbow": [
+          299,
+          300
+        ],
+        "end": [
+          331,
+          430
+        ],
+        "unit": 0.095,
+        "mirror": 1
+      },
+      "run": {
+        "crop": [
+          100,
+          550,
+          410,
+          360
+        ],
+        "pivot": [
+          219,
+          654
+        ],
+        "elbow": [
+          258,
+          801
+        ],
+        "end": [
+          403,
+          779
+        ],
+        "unit": 0.105,
+        "mirror": -1
+      }
+    },
+    "E": {
+      "walk": {
+        "crop": [
+          620,
+          45,
+          280,
+          495
+        ],
+        "pivot": [
+          735,
+          153
+        ],
+        "elbow": [
+          766,
+          302
+        ],
+        "end": [
+          789,
+          435
+        ],
+        "unit": 0.095,
+        "mirror": 1
+      },
+      "run": {
+        "crop": [
+          600,
+          550,
+          400,
+          360
+        ],
+        "pivot": [
+          716,
+          654
+        ],
+        "elbow": [
+          745,
+          813
+        ],
+        "end": [
+          905,
+          786
+        ],
+        "unit": 0.105,
+        "mirror": 1
+      }
+    },
+    "NE": {
+      "walk": {
+        "crop": [
+          1100,
+          45,
+          320,
+          495
+        ],
+        "pivot": [
+          1237,
+          155
+        ],
+        "elbow": [
+          1264,
+          305
+        ],
+        "end": [
+          1291,
+          438
+        ],
+        "unit": 0.09,
+        "mirror": 1
+      },
+      "run": {
+        "crop": [
+          1100,
+          550,
+          415,
+          370
+        ],
+        "pivot": [
+          1220,
+          655
+        ],
+        "elbow": [
+          1263,
+          812
+        ],
+        "end": [
+          1406,
+          786
+        ],
+        "unit": 0.1,
+        "mirror": -1
+      }
+    }
+  }
+}

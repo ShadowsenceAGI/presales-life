@@ -1,0 +1,13 @@
+Built-in image_gen, transparent_background=true.
+Reference 1: assets/hero-v5/hero-five-view-design.png (identity, jacket color and drawing style).
+Reference 2: assets/hero-v8/run-arms-rgba.png (isolated sleeve construction only).
+
+Create a production sprite attachment sheet for this exact chibi game's protagonist, using the first reference for the blue jacket's shape/color/clean linework and the second reference only for isolated sleeve construction. Four independently drawn complete BLUE JACKET ARMS INCLUDING SMALL RELAXED CLOSED FISTS in a spacious 2 x 2 grid on true transparent background. No head, body, straps, backpack, legs, text, labels, shadows, or grid lines. Each arm is a detached contiguous limb from a rounded complete shoulder cap to elbow to ribbed blue cuff to small skin-toned fist; keep hidden shoulder material complete. Match the existing smooth rounded azure-blue puffy jacket, dark blue fine outlines, simple folds, soft cel shading and child-sized hands. Avoid photorealism, wrinkles/noise, pointed cloth, white outlines.
+
+ARM POSE for ALL FOUR: compact running arm, upper arm hangs down from shoulder, elbow flexed about 75-90 degrees, forearm gathered toward the body's front; not a straight hanging sleeve and NOT an extreme folded elbow above its shoulder.
+
+Top row: true straight FRONT view, character facing viewer. TOP LEFT = character's own RIGHT arm (on viewer's left), with elbow slightly outward to image left, fist slightly inward toward image right and mildly toward the viewer, small visible knuckles, thumb correctly at inner edge. TOP RIGHT = character's own LEFT arm, on viewer's right, separately drawn matching perspective, elbow outward to image right, fist slightly inward to image left.
+
+Bottom row: true straight BACK view, character facing away from viewer. BOTTOM LEFT = character's own LEFT arm (viewer left), visible back of blue shoulder and outer elbow to image left, bent forearm points inward and AWAY from camera, cuff and a small back-of-hand sliver to image right. BOTTOM RIGHT = character's own RIGHT arm (viewer right), elbow outward to image right, forearm bends inward away from camera, correctly oriented hand sliver to image left. Rear arms must show actual rear seams and back-of-hand rather than the front knuckle surface. Forearms should be visible enough to register but compact and correctly foreshortened.
+
+Keep each of the four arms centered entirely within its own quadrant with large transparent gutters and no overlap. Same anatomical arm length/thickness and hand size in all cells. This is new correctly oriented game art for animation, not a screenshot or a diagram.

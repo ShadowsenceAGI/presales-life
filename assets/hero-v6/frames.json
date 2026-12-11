@@ -1,0 +1,277 @@
+{
+  "rig_hero6_head_S": {
+    "src": "assets/hero-v6/head_S.png",
+    "w": 386,
+    "h": 339,
+    "sourceFrame": [
+      12,
+      191,
+      386,
+      339
+    ]
+  },
+  "rig_hero6_head_SE": {
+    "src": "assets/hero-v6/head_SE.png",
+    "w": 388,
+    "h": 335,
+    "sourceFrame": [
+      440,
+      191,
+      388,
+      335
+    ]
+  },
+  "rig_hero6_head_E": {
+    "src": "assets/hero-v6/head_E.png",
+    "w": 378,
+    "h": 331,
+    "sourceFrame": [
+      884,
+      191,
+      378,
+      331
+    ]
+  },
+  "rig_hero6_head_NE": {
+    "src": "assets/hero-v6/head_NE.png",
+    "w": 381,
+    "h": 336,
+    "sourceFrame": [
+      1304,
+      189,
+      381,
+      336
+    ]
+  },
+  "rig_hero6_head_N": {
+    "src": "assets/hero-v6/head_N.png",
+    "w": 385,
+    "h": 340,
+    "sourceFrame": [
+      1754,
+      186,
+      385,
+      340
+    ]
+  },
+  "rig_hero6_arm_S": {
+    "src": "assets/hero-v6/arm_S.png",
+    "w": 99,
+    "h": 199,
+    "sourceFrame": [
+      74,
+      540,
+      99,
+      199
+    ]
+  },
+  "rig_hero6_arm_SE": {
+    "src": "assets/hero-v6/arm_SE.png",
+    "w": 120,
+    "h": 202,
+    "sourceFrame": [
+      339,
+      538,
+      120,
+      202
+    ]
+  },
+  "rig_hero6_arm_E": {
+    "src": "assets/hero-v6/arm_E.png",
+    "w": 99,
+    "h": 201,
+    "sourceFrame": [
+      604,
+      538,
+      99,
+      201
+    ]
+  },
+  "rig_hero6_arm_NE": {
+    "src": "assets/hero-v6/arm_NE.png",
+    "w": 117,
+    "h": 199,
+    "sourceFrame": [
+      833,
+      538,
+      117,
+      199
+    ]
+  },
+  "rig_hero6_arm_N": {
+    "src": "assets/hero-v6/arm_N.png",
+    "w": 100,
+    "h": 198,
+    "sourceFrame": [
+      1118,
+      537,
+      100,
+      198
+    ]
+  },
+  "rig_hero6_leg_S": {
+    "src": "assets/hero-v6/leg_S.png",
+    "w": 112,
+    "h": 193,
+    "sourceFrame": [
+      75,
+      766,
+      112,
+      193
+    ]
+  },
+  "rig_hero6_leg_SE": {
+    "src": "assets/hero-v6/leg_SE.png",
+    "w": 137,
+    "h": 193,
+    "sourceFrame": [
+      337,
+      766,
+      137,
+      193
+    ]
+  },
+  "rig_hero6_leg_E": {
+    "src": "assets/hero-v6/leg_E.png",
+    "w": 165,
+    "h": 191,
+    "sourceFrame": [
+      575,
+      766,
+      165,
+      191
+    ]
+  },
+  "rig_hero6_leg_NE": {
+    "src": "assets/hero-v6/leg_NE.png",
+    "w": 155,
+    "h": 186,
+    "sourceFrame": [
+      841,
+      766,
+      155,
+      186
+    ]
+  },
+  "rig_hero6_leg_N": {
+    "src": "assets/hero-v6/leg_N.png",
+    "w": 113,
+    "h": 187,
+    "sourceFrame": [
+      1103,
+      766,
+      113,
+      187
+    ]
+  },
+  "rig_hero6_fararm_S": {
+    "src": "assets/hero-v6/fararm_S.png",
+    "w": 107,
+    "h": 213,
+    "sourceFrame": [
+      94,
+      976,
+      107,
+      213
+    ]
+  },
+  "rig_hero6_fararm_SE": {
+    "src": "assets/hero-v6/fararm_SE.png",
+    "w": 119,
+    "h": 206,
+    "sourceFrame": [
+      339,
+      976,
+      119,
+      206
+    ]
+  },
+  "rig_hero6_fararm_E": {
+    "src": "assets/hero-v6/fararm_E.png",
+    "w": 116,
+    "h": 205,
+    "sourceFrame": [
+      600,
+      977,
+      116,
+      205
+    ]
+  },
+  "rig_hero6_fararm_NE": {
+    "src": "assets/hero-v6/fararm_NE.png",
+    "w": 115,
+    "h": 208,
+    "sourceFrame": [
+      850,
+      976,
+      115,
+      208
+    ]
+  },
+  "rig_hero6_fararm_N": {
+    "src": "assets/hero-v6/fararm_N.png",
+    "w": 104,
+    "h": 212,
+    "sourceFrame": [
+      1103,
+      976,
+      104,
+      212
+    ]
+  },
+  "rig_hero6_body_S": {
+    "src": "assets/hero-v6/body_S.png",
+    "w": 392,
+    "h": 416,
+    "sourceFrame": [
+      42,
+      175,
+      392,
+      416
+    ]
+  },
+  "rig_hero6_body_SE": {
+    "src": "assets/hero-v6/body_SE.png",
+    "w": 385,
+    "h": 423,
+    "sourceFrame": [
+      484,
+      171,
+      385,
+      423
+    ]
+  },
+  "rig_hero6_body_E": {
+    "src": "assets/hero-v6/body_E.png",
+    "w": 356,
+    "h": 428,
+    "sourceFrame": [
+      921,
+      171,
+      356,
+      428
+    ]
+  },
+  "rig_hero6_body_NE": {
+    "src": "assets/hero-v6/body_NE.png",
+    "w": 386,
+    "h": 419,
+    "sourceFrame": [
+      1320,
+      175,
+      386,
+      419
+    ]
+  },
+  "rig_hero6_body_N": {
+    "src": "assets/hero-v6/body_N.png",
+    "w": 388,
+    "h": 418,
+    "sourceFrame": [
+      1743,
+      171,
+      388,
+      418
+    ]
+  }
+}

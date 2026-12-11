@@ -1,0 +1,174 @@
+{
+  "rig_hero5_head_S": {
+    "src": "assets/hero-v5/head_S.png",
+    "w": 252,
+    "h": 235,
+    "sourceFrame": [
+      27,
+      62,
+      252,
+      235
+    ]
+  },
+  "rig_hero5_head_SE": {
+    "src": "assets/hero-v5/head_SE.png",
+    "w": 249,
+    "h": 234,
+    "sourceFrame": [
+      312,
+      63,
+      249,
+      234
+    ]
+  },
+  "rig_hero5_head_E": {
+    "src": "assets/hero-v5/head_E.png",
+    "w": 243,
+    "h": 233,
+    "sourceFrame": [
+      594,
+      64,
+      243,
+      233
+    ]
+  },
+  "rig_hero5_head_NE": {
+    "src": "assets/hero-v5/head_NE.png",
+    "w": 242,
+    "h": 237,
+    "sourceFrame": [
+      869,
+      60,
+      242,
+      237
+    ]
+  },
+  "rig_hero5_head_N": {
+    "src": "assets/hero-v5/head_N.png",
+    "w": 245,
+    "h": 233,
+    "sourceFrame": [
+      1134,
+      64,
+      245,
+      233
+    ]
+  },
+  "rig_hero5_bag_S": {
+    "src": "assets/hero-v5/bag_S.png",
+    "w": 196,
+    "h": 214,
+    "sourceFrame": [
+      61,
+      614,
+      196,
+      214
+    ]
+  },
+  "rig_hero5_bag_SE": {
+    "src": "assets/hero-v5/bag_SE.png",
+    "w": 175,
+    "h": 212,
+    "sourceFrame": [
+      373,
+      618,
+      175,
+      212
+    ]
+  },
+  "rig_hero5_bag_E": {
+    "src": "assets/hero-v5/bag_E_clean.png",
+    "w": 307,
+    "h": 473
+  },
+  "rig_hero5_bag_NE": {
+    "src": "assets/hero-v5/bag_NE_clean.png",
+    "w": 476,
+    "h": 500
+  },
+  "rig_hero5_bag_N": {
+    "src": "assets/hero-v5/bag_N_clean.png",
+    "w": 503,
+    "h": 487
+  },
+  "rig_hero5_shoe_S": {
+    "src": "assets/hero-v5/shoe_S.png",
+    "w": 124,
+    "h": 137,
+    "sourceFrame": [
+      89,
+      927,
+      124,
+      137
+    ]
+  },
+  "rig_hero5_shoe_SE": {
+    "src": "assets/hero-v5/shoe_SE.png",
+    "w": 165,
+    "h": 134,
+    "sourceFrame": [
+      361,
+      924,
+      165,
+      134
+    ]
+  },
+  "rig_hero5_shoe_E": {
+    "src": "assets/hero-v5/shoe_E.png",
+    "w": 211,
+    "h": 113,
+    "sourceFrame": [
+      617,
+      936,
+      211,
+      113
+    ]
+  },
+  "rig_hero5_shoe_NE": {
+    "src": "assets/hero-v5/shoe_NE.png",
+    "w": 156,
+    "h": 129,
+    "sourceFrame": [
+      912,
+      929,
+      156,
+      129
+    ]
+  },
+  "rig_hero5_shoe_N": {
+    "src": "assets/hero-v5/shoe_N.png",
+    "w": 112,
+    "h": 133,
+    "sourceFrame": [
+      1201,
+      925,
+      112,
+      133
+    ]
+  },
+  "rig_hero5_body_S": {
+    "src": "assets/hero-v5/body_S.png",
+    "w": 393,
+    "h": 402
+  },
+  "rig_hero5_body_SE": {
+    "src": "assets/hero-v5/body_SE.png",
+    "w": 372,
+    "h": 409
+  },
+  "rig_hero5_body_E": {
+    "src": "assets/hero-v5/body_E.png",
+    "w": 326,
+    "h": 417
+  },
+  "rig_hero5_body_NE": {
+    "src": "assets/hero-v5/body_NE.png",
+    "w": 358,
+    "h": 408
+  },
+  "rig_hero5_body_N": {
+    "src": "assets/hero-v5/body_N.png",
+    "w": 409,
+    "h": 398
+  }
+}

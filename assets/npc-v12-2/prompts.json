@@ -1,0 +1,9 @@
+{
+  "mode": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. Production sprite attachments for the existing game character Ahe. Image 1 is the current atlas style and color reference; Image 2 shows the actual character at front three-quarter right facing (SE). Create ONLY two complete far-side anatomical LEFT ARM attachments for that exact SE viewing angle, on a genuinely transparent background. No body, head, skirt, text, labels or shadows. Left half: relaxed arm hanging with gentle elbow bend and small rounded hand. Right half: the same far-side left arm bent about 80 degrees at the elbow, small soft fist forward to image-right. Match the sage-green cardigan sleeve and cream ribbed wrist cuff and warm skin of reference exactly. Critically: the SHOULDER TOP is entirely sage-green cloth with a compact softly rounded cap, NO WHITE OR CREAM UPPER BORDER, no open sleeve hole, no exposed skin at shoulder, no ring, no detached pad, no protruding spherical shoulder. Only the WRIST cuff is cream. This is the far arm behind torso, so render the correct slim foreshortened upper sleeve for the SE view, modest rounded shoulder blending into the cardigan, not a mirror of a near-facing bulbous sleeve. Preserve the reference's hand size, short limb proportions, fine dark outlines and soft cel-painted shading. The whole shoulder cap, elbow, sleeve cuff and hand must be drawn, hidden parts included. Keep upper arm and forearm sizes consistent between both attachments. Arms upright top to bottom, shoulders aligned in a top row; relaxed fingertips at bottom, bent fist points right. Place with generous transparent spacing in a wide landscape canvas; large isolated clear sprites, no other objects.",
+  "source": "ahe-far-se-source.png",
+  "references": [
+    "assets/npc-v12/ahe-outfit-rgba.png",
+    "work/npc-v12-1/qa/ahe-before-after.png"
+  ]
+}

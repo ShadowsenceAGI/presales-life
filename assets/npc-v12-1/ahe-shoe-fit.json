@@ -1,0 +1,48 @@
+{
+  "character": "ahe",
+  "source": "assets/npc-v11/ahe-shoes-rgba.png",
+  "coordinateSpace": "absolute source pixels in the 1402x1122 atlas",
+  "method": "Visual registration against enlarged source pixel grids: insert the calf tip at the lower interior of the opening, behind its front rim. Preserve crop, heel, toe and unit.",
+  "preserve": ["crop", "heel", "toe", "unit"],
+  "sourceCoordinateTolerancePx": 3,
+  "views": {
+    "S": {
+      "flat": {"oldPivot": [138,104], "pivot": [138,98], "confidence": "medium", "note": "Front tongue begins here; place the sock endpoint just inside its rear edge."},
+      "heel": {"oldPivot": [138,345], "pivot": [138,336], "confidence": "medium", "note": "Old point lands on the upper lace; opening lies above it."},
+      "toe": {"oldPivot": [138,622], "pivot": [138,604], "confidence": "high", "note": "Dark opening bottom behind the tongue; old point is on tongue/lace."},
+      "recovery": {"oldPivot": [137,922], "pivot": [137,893], "confidence": "high", "note": "Lower interior of the large visible hole; old point is on the tongue."}
+    },
+    "SE": {
+      "flat": {"oldPivot": [363,109], "pivot": [390,109], "confidence": "high", "note": "Opening floor between rear collar and tongue; old point is on rear-left collar."},
+      "heel": {"oldPivot": [368,352], "pivot": [388,350], "confidence": "high", "note": "Seat toward the front interior; old point is too far back."},
+      "toe": {"oldPivot": [379,627], "pivot": [397,599], "confidence": "high", "note": "Old point is on beige quarter-panel, outside the opening."},
+      "recovery": {"oldPivot": [388,905], "pivot": [416,872], "confidence": "high", "note": "Old point is on beige quarter-panel; insert behind tongue into dark mouth."}
+    },
+    "E": {
+      "flat": {"oldPivot": [650,111], "pivot": [658,116], "confidence": "medium", "note": "Small correction toward visible opening floor."},
+      "heel": {"oldPivot": [660,357], "pivot": [654,359], "confidence": "medium", "note": "Keep within the dark opening, slightly behind the old point."},
+      "toe": {"oldPivot": [665,617], "pivot": [704,608], "confidence": "high", "note": "Old point lies on rear collar/sidewall; actual mouth is forward-right."},
+      "recovery": {"oldPivot": [670,905], "pivot": [738,862], "confidence": "high", "note": "Old point lies on beige heel wall; actual opening is upper-right."}
+    },
+    "NE": {
+      "flat": {"oldPivot": [985,110], "pivot": [990,121], "confidence": "medium", "note": "Lower interior behind the foreground collar, not the upper hole center."},
+      "heel": {"oldPivot": [986,348], "pivot": [993,358], "confidence": "medium", "note": "Small correction toward lower interior behind foreground collar."},
+      "toe": {"oldPivot": [996,603], "pivot": [1042,600], "confidence": "high", "note": "Old point is on beige heel side; actual opening is to the right."},
+      "recovery": {"oldPivot": [1005,886], "pivot": [1069,866], "confidence": "high", "note": "Old point is on beige heel wall; actual mouth is far right near the tongue."}
+    },
+    "N": {
+      "flat": {"oldPivot": [1268,100], "pivot": [1268,104], "confidence": "medium", "note": "Opening center is partly occluded by heel tab; sock must render behind that foreground tab."},
+      "heel": {"oldPivot": [1268,343], "pivot": [1268,352], "confidence": "medium", "note": "Insertion lies behind heel tab; a foreground collar/tab occluder is needed."},
+      "toe": {"oldPivot": [1268,578], "pivot": [1268,570], "confidence": "medium", "note": "Opening is hidden behind the heel tab; anchor follows the top opening, not beige heel wall."},
+      "recovery": {"oldPivot": [1268,861], "pivot": [1268,835], "confidence": "high", "note": "Old point is on beige heel panel; insertion is immediately behind the tab base."}
+    }
+  },
+  "occlusionRecommendation": {
+    "scope": "Ahe only",
+    "sockRadius": 4.6,
+    "extraInsertionDesignPx": 0.7,
+    "reason": "The current order draws shoe then calf; a thin sock endpoint therefore paints over the collar. Correct pivots first, then repaint only a small front-rim/tab region over the inserted endpoint. Do not widen the whole calf to the previous 8px radius.",
+    "doNot": ["change the other NPCs", "change stride or cadence", "stretch the whole sock toward a wrong pivot", "replace heel/toe landmarks with the collar position"]
+  }
+}
+

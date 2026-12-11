@@ -1,0 +1,14 @@
+Create a production sprite atlas of the SAME tiny orange-and-white chibi sneakers worn by the boy in the reference. Reference image is identity/style reference ONLY; don't redraw the boy.
+Transparent background, exactly 5 columns by 4 rows, 20 isolated SINGLE SHOES, each centered in equal sized cells with ample separation, no text, no grid, no ground shadows, no leg or trousers or ankle skin. Clean 2D anime game lineart, orange leather, rounded WHITE rubber toe cap, thick white rubber sole with dark navy outline, white laces, small white diamond side panel. Cute chunky short shoe, not elongated adult sneaker. Consistent size and shoe construction in all cells.
+COLUMNS are precise heading/camera angles:
+col1 directly FRONT, toe toward viewer, symmetrical narrow front foreshortening.
+col2 FRONT THREE QUARTER pointing diagonally lower-right toward viewer. Same heading for every shoe in this column, NOT outward-splayed stance.
+col3 pure RIGHT SIDE profile, heel left toe right.
+col4 REAR THREE QUARTER pointing diagonally upper-right away from viewer. See heel and OUTER side, toe receding.
+col5 directly REAR, toe pointing away/up, see orange rounded heel/back and rear sole, NOT the laces on front.
+ROWS are actual foot pitch/artwork changes, not merely rotating the same flat shoe:
+row1 flat weight-bearing shoe, heel and forefoot at ground level.
+row2 heel-first contact shoe, heel down and toes raised about 20 degrees; show the forward underside/toe outsole appropriately to each camera view.
+row3 toe-off, forefoot down and heel lifted about 30 degrees, shoe bends at ball of foot, ankle opening rises behind the toe, show more top in front views and outsole/heel in rear views.
+row4 recovery with heel raised behind leg, toe lowered about 45 degrees, forefoot hanging down, rotated foot has its own correct perspective/outsole view for each column.
+Each column must retain its specified heading exactly. Front/rear pitch changes foreshortening and visible surfaces. All shoes have an empty open ankle cuff at their rear end; enough orange upper to overlap trouser cuff. No copies of whole standing figures. No extra floating parts. Render high resolution 2000x1600 or similar landscape atlas.

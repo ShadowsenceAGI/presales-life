@@ -1,0 +1,947 @@
+{
+  "version": "hero14-connected-arms",
+  "wave": {
+    "S": {
+      "key": "rig_hero14_wave",
+      "crop": [
+        40,
+        145,
+        360,
+        490
+      ],
+      "pivot": [
+        345,
+        502
+      ],
+      "elbow": [
+        180,
+        506
+      ],
+      "wrist": [
+        150,
+        350
+      ],
+      "handTip": [
+        148,
+        183
+      ],
+      "unit": 0.10188112529725823,
+      "anatomicalSide": "R",
+      "period": 2.8
+    },
+    "SE": {
+      "key": "rig_hero14_wave",
+      "crop": [
+        485,
+        145,
+        330,
+        490
+      ],
+      "pivot": [
+        748,
+        505
+      ],
+      "elbow": [
+        599,
+        509
+      ],
+      "wrist": [
+        582,
+        350
+      ],
+      "handTip": [
+        592,
+        184
+      ],
+      "unit": 0.10680997618013273,
+      "anatomicalSide": "R",
+      "period": 2.8
+    },
+    "E": {
+      "key": "rig_hero14_wave",
+      "crop": [
+        865,
+        145,
+        355,
+        490
+      ],
+      "pivot": [
+        935,
+        520
+      ],
+      "elbow": [
+        1075,
+        500
+      ],
+      "wrist": [
+        1121,
+        355
+      ],
+      "handTip": [
+        1159,
+        190
+      ],
+      "unit": 0.11241963858143901,
+      "anatomicalSide": "R",
+      "period": 2.8
+    },
+    "NE": {
+      "key": "rig_hero14_wave",
+      "crop": [
+        1280,
+        145,
+        410,
+        490
+      ],
+      "pivot": [
+        1345,
+        520
+      ],
+      "elbow": [
+        1499,
+        510
+      ],
+      "wrist": [
+        1544,
+        352
+      ],
+      "handTip": [
+        1573,
+        195
+      ],
+      "unit": 0.10357567533938773,
+      "anatomicalSide": "R",
+      "period": 2.8
+    },
+    "N": {
+      "key": "rig_hero14_wave",
+      "crop": [
+        1720,
+        145,
+        405,
+        490
+      ],
+      "pivot": [
+        1789,
+        520
+      ],
+      "elbow": [
+        1930,
+        514
+      ],
+      "wrist": [
+        1981,
+        351
+      ],
+      "handTip": [
+        1994,
+        184
+      ],
+      "unit": 0.10579640100624235,
+      "anatomicalSide": "R",
+      "period": 2.8
+    }
+  },
+  "shoulders": {
+    "S": {
+      "near": [
+        80,
+        313
+      ],
+      "far": [
+        234,
+        313
+      ]
+    },
+    "SE": {
+      "near": [
+        89,
+        310
+      ],
+      "far": [
+        234,
+        310
+      ]
+    },
+    "E": {
+      "near": [
+        141,
+        322
+      ],
+      "far": [
+        204,
+        313
+      ]
+    },
+    "NE": {
+      "near": [
+        216,
+        318
+      ],
+      "far": [
+        85,
+        318
+      ]
+    },
+    "N": {
+      "near": [
+        238,
+        315
+      ],
+      "far": [
+        72,
+        315
+      ]
+    }
+  },
+  "straps": {
+    "S": {
+      "key": "rig_hero14_S_straps",
+      "source": "approved zero_S pixels"
+    },
+    "SE": {
+      "key": "rig_hero14_SE_straps",
+      "source": "approved zero_SE pixels"
+    },
+    "E": {
+      "key": "rig_hero14_E_straps",
+      "source": "approved zero_E pixels"
+    },
+    "NE": {
+      "key": "rig_hero14_NE_straps",
+      "source": "approved zero_NE pixels"
+    },
+    "N": {
+      "key": "rig_hero14_N_straps",
+      "source": "approved zero_N pixels"
+    }
+  },
+  "reach": {
+    "S_reach_0_near": {
+      "handProtect": [
+        23,
+        1,
+        63,
+        42
+      ],
+      "source": "assets/hero-v7/actions/S_reach_0_near.png"
+    },
+    "S_reach_1_near": {
+      "handProtect": [
+        4,
+        0,
+        55,
+        54
+      ],
+      "source": "assets/hero-v7/actions/S_reach_1_near.png"
+    },
+    "S_reach_2_near": {
+      "handProtect": [
+        2,
+        16,
+        56,
+        61
+      ],
+      "source": "assets/hero-v7/actions/S_reach_2_near.png"
+    },
+    "SE_reach_0_near": {
+      "handProtect": [
+        35,
+        3,
+        86,
+        71
+      ],
+      "source": "assets/hero-v7/actions/SE_reach_0_near.png"
+    },
+    "SE_reach_1_near": {
+      "handProtect": [
+        39,
+        6,
+        90,
+        51
+      ],
+      "source": "assets/hero-v7/actions/SE_reach_1_near.png"
+    },
+    "SE_reach_2_near": {
+      "handProtect": [
+        86,
+        5,
+        158,
+        50
+      ],
+      "source": "assets/hero-v7/actions/SE_reach_2_near.png"
+    },
+    "E_reach_0_near": {
+      "handProtect": [
+        76,
+        5,
+        114,
+        46
+      ],
+      "source": "assets/hero-v7/actions/E_reach_0_near.png"
+    },
+    "E_reach_1_near": {
+      "handProtect": [
+        16,
+        0,
+        135,
+        51
+      ],
+      "source": "assets/hero-v7/actions/E_reach_1_near.png"
+    },
+    "E_reach_2_near": {
+      "handProtect": [
+        9,
+        1,
+        161,
+        48
+      ],
+      "source": "assets/hero-v7/actions/E_reach_2_near.png"
+    },
+    "NE_reach_0_near": {
+      "handProtect": [
+        36,
+        -1,
+        65,
+        33
+      ],
+      "source": "assets/hero-v7/actions/NE_reach_0_near.png"
+    },
+    "NE_reach_1_near": {
+      "handProtect": [
+        83,
+        -1,
+        132,
+        40
+      ],
+      "source": "assets/hero-v7/actions/NE_reach_1_near.png"
+    },
+    "NE_reach_2_near": {
+      "handProtect": [
+        103,
+        0,
+        156,
+        44
+      ],
+      "source": "assets/hero-v7/actions/NE_reach_2_near.png"
+    },
+    "N_reach_0_near": {
+      "handProtect": [
+        7,
+        -1,
+        37,
+        21
+      ],
+      "source": "assets/hero-v7/actions/N_reach_0_near.png"
+    },
+    "N_reach_1_near": {
+      "handProtect": [
+        13,
+        -2,
+        38,
+        24
+      ],
+      "source": "assets/hero-v7/actions/N_reach_1_near.png"
+    }
+  },
+  "matteNormalization": {
+    "threshold": 240,
+    "wavePixels": 292073,
+    "trunkPixels": 540653,
+    "RGB": "unchanged",
+    "edgeAlphaBelow240": "unchanged",
+    "originals": "retained"
+  },
+  "trunks": {
+    "S": {
+      "key": "rig_hero14_trunks",
+      "crop": [
+        74,
+        188,
+        326,
+        385
+      ],
+      "targetBox": [
+        72,
+        266,
+        171,
+        196
+      ],
+      "clip": [
+        [
+          72,
+          294
+        ],
+        [
+          73,
+          291
+        ],
+        [
+          84,
+          277
+        ],
+        [
+          88,
+          273
+        ],
+        [
+          99,
+          267
+        ],
+        [
+          101,
+          266
+        ],
+        [
+          105,
+          266
+        ],
+        [
+          216,
+          267
+        ],
+        [
+          225,
+          272
+        ],
+        [
+          231,
+          278
+        ],
+        [
+          240,
+          289
+        ],
+        [
+          241,
+          291
+        ],
+        [
+          242,
+          294
+        ],
+        [
+          238,
+          460
+        ],
+        [
+          234,
+          461
+        ],
+        [
+          212,
+          461
+        ],
+        [
+          76,
+          460
+        ],
+        [
+          72,
+          295
+        ]
+      ],
+      "role": "armless underlay only; approved torso stays above"
+    },
+    "SE": {
+      "key": "rig_hero14_trunks",
+      "crop": [
+        501,
+        187,
+        328,
+        387
+      ],
+      "targetBox": [
+        58,
+        256,
+        199,
+        203
+      ],
+      "clip": [
+        [
+          58,
+          315
+        ],
+        [
+          59,
+          312
+        ],
+        [
+          62,
+          306
+        ],
+        [
+          82,
+          272
+        ],
+        [
+          88,
+          266
+        ],
+        [
+          96,
+          260
+        ],
+        [
+          122,
+          256
+        ],
+        [
+          125,
+          256
+        ],
+        [
+          226,
+          265
+        ],
+        [
+          233,
+          268
+        ],
+        [
+          234,
+          269
+        ],
+        [
+          249,
+          287
+        ],
+        [
+          256,
+          299
+        ],
+        [
+          254,
+          406
+        ],
+        [
+          253,
+          422
+        ],
+        [
+          252,
+          432
+        ],
+        [
+          248,
+          457
+        ],
+        [
+          246,
+          458
+        ],
+        [
+          137,
+          458
+        ],
+        [
+          128,
+          456
+        ],
+        [
+          97,
+          449
+        ],
+        [
+          95,
+          448
+        ],
+        [
+          58,
+          316
+        ]
+      ],
+      "role": "armless underlay only; approved torso stays above"
+    },
+    "E": {
+      "key": "rig_hero14_trunks",
+      "crop": [
+        886,
+        189,
+        417,
+        384
+      ],
+      "targetBox": [
+        45,
+        260,
+        194,
+        195
+      ],
+      "clip": [
+        [
+          45,
+          373
+        ],
+        [
+          46,
+          362
+        ],
+        [
+          47,
+          358
+        ],
+        [
+          61,
+          314
+        ],
+        [
+          65,
+          306
+        ],
+        [
+          87,
+          264
+        ],
+        [
+          128,
+          260
+        ],
+        [
+          141,
+          261
+        ],
+        [
+          148,
+          262
+        ],
+        [
+          188,
+          272
+        ],
+        [
+          191,
+          273
+        ],
+        [
+          203,
+          279
+        ],
+        [
+          218,
+          299
+        ],
+        [
+          219,
+          301
+        ],
+        [
+          234,
+          369
+        ],
+        [
+          236,
+          379
+        ],
+        [
+          237,
+          385
+        ],
+        [
+          238,
+          395
+        ],
+        [
+          238,
+          415
+        ],
+        [
+          237,
+          430
+        ],
+        [
+          236,
+          440
+        ],
+        [
+          235,
+          442
+        ],
+        [
+          234,
+          443
+        ],
+        [
+          218,
+          454
+        ],
+        [
+          178,
+          454
+        ],
+        [
+          68,
+          428
+        ],
+        [
+          64,
+          427
+        ],
+        [
+          62,
+          426
+        ],
+        [
+          58,
+          422
+        ],
+        [
+          51,
+          414
+        ],
+        [
+          50,
+          412
+        ],
+        [
+          49,
+          408
+        ],
+        [
+          45,
+          381
+        ]
+      ],
+      "role": "armless underlay only; approved torso stays above"
+    },
+    "NE": {
+      "key": "rig_hero14_trunks",
+      "crop": [
+        1303,
+        189,
+        332,
+        384
+      ],
+      "targetBox": [
+        44,
+        259,
+        188,
+        197
+      ],
+      "clip": [
+        [
+          44,
+          362
+        ],
+        [
+          45,
+          349
+        ],
+        [
+          46,
+          341
+        ],
+        [
+          48,
+          331
+        ],
+        [
+          50,
+          323
+        ],
+        [
+          52,
+          317
+        ],
+        [
+          54,
+          312
+        ],
+        [
+          81,
+          262
+        ],
+        [
+          83,
+          261
+        ],
+        [
+          134,
+          259
+        ],
+        [
+          140,
+          259
+        ],
+        [
+          171,
+          261
+        ],
+        [
+          176,
+          262
+        ],
+        [
+          184,
+          264
+        ],
+        [
+          190,
+          266
+        ],
+        [
+          205,
+          272
+        ],
+        [
+          210,
+          275
+        ],
+        [
+          213,
+          278
+        ],
+        [
+          228,
+          295
+        ],
+        [
+          231,
+          301
+        ],
+        [
+          231,
+          304
+        ],
+        [
+          216,
+          454
+        ],
+        [
+          213,
+          455
+        ],
+        [
+          121,
+          455
+        ],
+        [
+          90,
+          453
+        ],
+        [
+          80,
+          452
+        ],
+        [
+          49,
+          416
+        ],
+        [
+          47,
+          412
+        ],
+        [
+          46,
+          409
+        ],
+        [
+          45,
+          405
+        ],
+        [
+          44,
+          366
+        ]
+      ],
+      "role": "armless underlay only; approved torso stays above"
+    },
+    "N": {
+      "key": "rig_hero14_trunks",
+      "crop": [
+        1759,
+        188,
+        342,
+        386
+      ],
+      "targetBox": [
+        71,
+        262,
+        169,
+        198
+      ],
+      "clip": [
+        [
+          71,
+          293
+        ],
+        [
+          73,
+          290
+        ],
+        [
+          93,
+          270
+        ],
+        [
+          101,
+          266
+        ],
+        [
+          104,
+          265
+        ],
+        [
+          111,
+          264
+        ],
+        [
+          129,
+          262
+        ],
+        [
+          182,
+          262
+        ],
+        [
+          202,
+          264
+        ],
+        [
+          207,
+          265
+        ],
+        [
+          210,
+          266
+        ],
+        [
+          212,
+          267
+        ],
+        [
+          217,
+          270
+        ],
+        [
+          220,
+          272
+        ],
+        [
+          221,
+          273
+        ],
+        [
+          239,
+          292
+        ],
+        [
+          239,
+          296
+        ],
+        [
+          233,
+          459
+        ],
+        [
+          77,
+          459
+        ],
+        [
+          71,
+          296
+        ]
+      ],
+      "role": "armless underlay only; approved torso stays above"
+    }
+  }
+}

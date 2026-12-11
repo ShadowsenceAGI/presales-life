@@ -1,0 +1,127 @@
+{
+  "source": "assets/hero-v12/registered-arms.png",
+  "sourceSize": [
+    1263,
+    1246
+  ],
+  "version": "hero12-independent-frontal-arms",
+  "coordinateSpace": "absolute source pixels",
+  "views": {
+    "S": {
+      "R": {
+        "crop": [
+          148,
+          98,
+          295,
+          438
+        ],
+        "pivot": [
+          296,
+          215
+        ],
+        "elbow": [
+          235,
+          390
+        ],
+        "end": [
+          331,
+          449
+        ],
+        "unit": 0.095,
+        "key": "rig_hero12_arms",
+        "authoredDirection": "S",
+        "anatomicalSide": "R",
+        "state": "bent",
+        "mirror": 1,
+        "rootOcclusion": 0.43,
+        "registration": "hero12-independent-frontal-arms"
+      },
+      "L": {
+        "crop": [
+          819,
+          98,
+          296,
+          438
+        ],
+        "pivot": [
+          964,
+          215
+        ],
+        "elbow": [
+          1027,
+          390
+        ],
+        "end": [
+          932,
+          449
+        ],
+        "unit": 0.095,
+        "key": "rig_hero12_arms",
+        "authoredDirection": "S",
+        "anatomicalSide": "L",
+        "state": "bent",
+        "mirror": 1,
+        "rootOcclusion": 0.43,
+        "registration": "hero12-independent-frontal-arms"
+      }
+    },
+    "N": {
+      "L": {
+        "crop": [
+          166,
+          713,
+          316,
+          430
+        ],
+        "pivot": [
+          301,
+          822
+        ],
+        "elbow": [
+          267,
+          1011
+        ],
+        "end": [
+          415,
+          1062
+        ],
+        "unit": 0.085,
+        "key": "rig_hero12_arms",
+        "authoredDirection": "N",
+        "anatomicalSide": "L",
+        "state": "bent",
+        "mirror": 1,
+        "rootOcclusion": 0.43,
+        "registration": "hero12-independent-frontal-arms"
+      },
+      "R": {
+        "crop": [
+          781,
+          713,
+          316,
+          430
+        ],
+        "pivot": [
+          961,
+          822
+        ],
+        "elbow": [
+          997,
+          1011
+        ],
+        "end": [
+          850,
+          1062
+        ],
+        "unit": 0.085,
+        "key": "rig_hero12_arms",
+        "authoredDirection": "N",
+        "anatomicalSide": "R",
+        "state": "bent",
+        "mirror": 1,
+        "rootOcclusion": 0.43,
+        "registration": "hero12-independent-frontal-arms"
+      }
+    }
+  }
+}

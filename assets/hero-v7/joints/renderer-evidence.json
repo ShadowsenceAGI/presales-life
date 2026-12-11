@@ -1,0 +1,11 @@
+{
+  "rendererSource": "source/hero-v7-renderer.js",
+  "rendererSHA256": "45bee91a74d0a7797d7a292ac5441db46ccef25e0c0cac3edf7a3c930515b9d0",
+  "runtimeModifiedOnly": true,
+  "changes": [
+    "near_leg",
+    "far_leg",
+    "pelvis alias to pelvis_cap"
+  ],
+  "caveat": "Underpaint and motion/occlusion logic remain exactly the current renderer; these previews isolate attachment substitution, not a completed renderer fix."
+}

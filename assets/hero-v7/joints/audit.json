@@ -1,0 +1,164 @@
+{
+  "S": {
+    "near": {
+      "originalVisiblePixels": 7169,
+      "originalRGBAExact": true,
+      "newRootOriginalPixels": 2701,
+      "newRootUnderpaintPixels": 76,
+      "originalLegRowsRGBAAndSilhouetteExact": true,
+      "newRootYRangeSource": [
+        585,
+        621
+      ],
+      "inferredRootAnatomy": true,
+      "hiddenFarLegNotInvented": false
+    },
+    "far": {
+      "originalVisiblePixels": 7003,
+      "originalRGBAExact": true,
+      "newRootOriginalPixels": 2804,
+      "newRootUnderpaintPixels": 74,
+      "originalLegRowsRGBAAndSilhouetteExact": true,
+      "newRootYRangeSource": [
+        585,
+        621
+      ],
+      "inferredRootAnatomy": true,
+      "hiddenFarLegNotInvented": false
+    },
+    "pelvis_cap": {
+      "maxColumnThickness": 8,
+      "lowerSourceYExclusive": 608,
+      "sourceRGBAExactWhereOriginal": true
+    }
+  },
+  "SE": {
+    "near": {
+      "originalVisiblePixels": 6544,
+      "originalRGBAExact": true,
+      "newRootOriginalPixels": 3638,
+      "newRootUnderpaintPixels": 240,
+      "originalLegRowsRGBAAndSilhouetteExact": true,
+      "newRootYRangeSource": [
+        584,
+        631
+      ],
+      "inferredRootAnatomy": true,
+      "hiddenFarLegNotInvented": false
+    },
+    "far": {
+      "originalVisiblePixels": 5479,
+      "originalRGBAExact": true,
+      "newRootOriginalPixels": 3166,
+      "newRootUnderpaintPixels": 111,
+      "originalLegRowsRGBAAndSilhouetteExact": true,
+      "newRootYRangeSource": [
+        580,
+        631
+      ],
+      "inferredRootAnatomy": true,
+      "hiddenFarLegNotInvented": false
+    },
+    "pelvis_cap": {
+      "maxColumnThickness": 8,
+      "lowerSourceYExclusive": 608,
+      "sourceRGBAExactWhereOriginal": true
+    }
+  },
+  "E": {
+    "near": {
+      "originalVisiblePixels": 7889,
+      "originalRGBAExact": true,
+      "newRootOriginalPixels": 2566,
+      "newRootUnderpaintPixels": 1630,
+      "originalLegRowsRGBAAndSilhouetteExact": true,
+      "newRootYRangeSource": [
+        590,
+        631
+      ],
+      "inferredRootAnatomy": true,
+      "hiddenFarLegNotInvented": false
+    },
+    "far": {
+      "originalVisiblePixels": 57,
+      "originalRGBAExact": true,
+      "newRootOriginalPixels": 0,
+      "newRootUnderpaintPixels": 0,
+      "originalLegRowsRGBAAndSilhouetteExact": true,
+      "newRootYRangeSource": null,
+      "inferredRootAnatomy": true,
+      "hiddenFarLegNotInvented": true
+    },
+    "pelvis_cap": {
+      "maxColumnThickness": 8,
+      "lowerSourceYExclusive": 607,
+      "sourceRGBAExactWhereOriginal": true
+    }
+  },
+  "NE": {
+    "near": {
+      "originalVisiblePixels": 6412,
+      "originalRGBAExact": true,
+      "newRootOriginalPixels": 3379,
+      "newRootUnderpaintPixels": 535,
+      "originalLegRowsRGBAAndSilhouetteExact": true,
+      "newRootYRangeSource": [
+        591,
+        638
+      ],
+      "inferredRootAnatomy": true,
+      "hiddenFarLegNotInvented": false
+    },
+    "far": {
+      "originalVisiblePixels": 5591,
+      "originalRGBAExact": true,
+      "newRootOriginalPixels": 3288,
+      "newRootUnderpaintPixels": 179,
+      "originalLegRowsRGBAAndSilhouetteExact": true,
+      "newRootYRangeSource": [
+        593,
+        637
+      ],
+      "inferredRootAnatomy": true,
+      "hiddenFarLegNotInvented": false
+    },
+    "pelvis_cap": {
+      "maxColumnThickness": 8,
+      "lowerSourceYExclusive": 614,
+      "sourceRGBAExactWhereOriginal": true
+    }
+  },
+  "N": {
+    "near": {
+      "originalVisiblePixels": 7600,
+      "originalRGBAExact": true,
+      "newRootOriginalPixels": 2166,
+      "newRootUnderpaintPixels": 81,
+      "originalLegRowsRGBAAndSilhouetteExact": true,
+      "newRootYRangeSource": [
+        593,
+        621
+      ],
+      "inferredRootAnatomy": true,
+      "hiddenFarLegNotInvented": false
+    },
+    "far": {
+      "originalVisiblePixels": 7576,
+      "originalRGBAExact": true,
+      "newRootOriginalPixels": 2181,
+      "newRootUnderpaintPixels": 50,
+      "originalLegRowsRGBAAndSilhouetteExact": true,
+      "newRootYRangeSource": [
+        593,
+        621
+      ],
+      "inferredRootAnatomy": true,
+      "hiddenFarLegNotInvented": false
+    },
+    "pelvis_cap": {
+      "maxColumnThickness": 8,
+      "lowerSourceYExclusive": 608,
+      "sourceRGBAExactWhereOriginal": true
+    }
+  }
+}
