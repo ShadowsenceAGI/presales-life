@@ -11,6 +11,7 @@
   const stationLabel = (station) => station?.title || station?.prop || station?.id || '工作台';
 
   window.SceneDialogue = window.SceneDialogue || {};
+  let activeDialogue;
   window.SceneDialogue.create = function create(stage, options = {}) {
     if (!stage || !(stage instanceof Element)) throw new TypeError('SceneDialogue.create requires a stage element.');
     const onAction = typeof options.onAction === 'function' ? options.onAction : () => {};
@@ -65,6 +66,8 @@
       root.dataset.station = model.station || '';
       root.dataset.status = status;
       root.dataset.lineIndex = String(model.lineIndex);
+      root.style.setProperty('--line-count',lines.length);
+      if (status!=='closed' && status!=='idle') next.title='继续对话（'+(model.lineIndex+1)+' / '+lines.length+'）';
       root.classList.toggle('is-speaking', status === 'typing');
       if (mood) mood.textContent = inferMoodLabel(currentLine(), model.npc);
     }
@@ -88,7 +91,6 @@
     }
     function showActions() {
       model.typing = false;
-      renderActionButtons();
       hint.textContent = actionsHost.childElementCount ? '请选择下一步操作' : '通讯结束';
       next.hidden = true;
       setDataset('actions');
@@ -101,7 +103,6 @@
         showActions();
         return;
       }
-      renderActionButtons();
       hint.textContent = '点击继续阅读，或直接选择下方操作';
       next.hidden = false;
       setDataset('ready');
@@ -117,6 +118,7 @@
         live.textContent = '';
         renderLine(false);
         setDataset('typing');
+        if(reducedMotion)completeLine();
       } else {
         showActions();
       }
@@ -136,6 +138,7 @@
       setDataset(model.typing ? 'typing' : actionsHost.childElementCount ? 'actions' : 'ready');
     }
     function close() {
+      if(activeDialogue===close) activeDialogue=null;
       model.open = false;
       model.typing = false;
       model.collapsed = false;
@@ -147,6 +150,10 @@
       setDataset('closed');
     }
     function open(payload = {}) {
+      root.classList.remove('is-new-stamp');
+      // A neighbour and the station share the same space and shortcuts.
+      if (activeDialogue && activeDialogue!==close) activeDialogue();
+      activeDialogue=close;
       const room = payload.room || {};
       const station = payload.station || {};
       lines = (Array.isArray(payload.lines) ? payload.lines : []).filter((line) => typeof line === 'string' && line.trim());
@@ -177,7 +184,8 @@
       portrait.alt = room.npcName ? `${room.npcName}的角色头像` : '';
       name.textContent = room.npcName || room.title || '星讯伙伴';
       role.textContent = room.npcRole || room.subtitle || stationLabel(station);
-      hint.textContent = '点击文字或按 Enter 继续';
+      hint.textContent = '点文字继续，也可直接操作';
+      root.querySelector('.scene-dialogue__channel').textContent = station.short || station.title?.split(' / ')[0] || '街区对话';
       root.dataset.room = room.id || '';
       renderLine(false);
       setDataset('typing');
@@ -193,7 +201,9 @@
     }
     function shouldHandleKey(event) {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || isEditable(event.target)) return false;
-      if (document.querySelector('dialog[open]')) return false;
+      if (document.querySelector('dialog[open],html.board-open,.cozy-action-wheel:not([hidden]),#cozy-ai-brief:not([hidden])')) return false;
+      if (event.key==='Escape')return !model.collapsed;
+      if (event.target?.closest?.('a,button,summary'))return false;
       const active = document.activeElement;
       return active === document.body || stage.contains(active);
     }

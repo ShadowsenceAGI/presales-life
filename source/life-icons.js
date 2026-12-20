@@ -33,5 +33,47 @@
     return food[id] || '<circle cx="32" cy="32" r="15" fill="#d9e8ff"/>';
   }
   function svg(id, size) { size = Number(size) || 64; return '<svg xmlns="http://www.w3.org/2000/svg" width="' + esc(size) + '" height="' + esc(size) + '" viewBox="0 0 64 64" role="img" aria-label="' + esc(id) + '"><ellipse cx="32" cy="52" rx="16" ry="4" fill="#433224" opacity=".15"/><g stroke="' + outline + '" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round">' + art(id) + '</g></svg>'; }
-  root.LifeIcons = { svg: svg };
+  // Both the canvas shelves and the DOM inventory use the same painted objects.
+  // Bounds are in source pixels, including padding for filtering at fractional zoom.
+  const sheets = {
+    cafe: [
+      ['riceball', 35, 35, 315, 307], ['soda', 440, 20, 208, 330],
+      ['milk', 798, 23, 216, 326], ['coffee', 1114, 53, 312, 284],
+      ['bento', 12, 383, 346, 321], ['ramen', 371, 375, 345, 319],
+      ['sandwich', 729, 385, 344, 306], ['pudding', 1091, 370, 345, 326],
+      ['croissant', 35, 775, 325, 282], ['juice', 427, 723, 224, 347],
+      ['water', 804, 721, 188, 354], ['icecream', 1146, 727, 221, 349],
+    ],
+    treasures: [
+      ['starbot', 44, 1, 308, 340], ['mooncat', 387, 14, 325, 329],
+      ['capsuleduck', 771, 12, 276, 325], ['bookfox', 1114, 16, 298, 321],
+      ['cloudtrain', 5, 421, 354, 244], ['streetlamp', 440, 349, 215, 351],
+      ['hologram', 756, 368, 279, 320], ['miniStreet', 1082, 337, 360, 360],
+      ['moleBadge', 21, 723, 321, 333], ['blockBadge', 384, 723, 315, 330],
+      ['soup', 723, 720, 335, 325], ['trophy', 1095, 709, 343, 356],
+    ],
+  };
+  const objects = new Map();
+  async function load(read) {
+    await Promise.all(Object.entries(sheets).map(async ([sheet, cells]) => {
+      const src = 'assets/v17/life/' + sheet + '-v110.png';
+      let image;
+      try { image = await read(src); }
+      catch { return; } // The inline SVG set also works offline without the large atlases.
+      for (const [id, x, y, w, h] of cells) objects.set(id, {image, src, x, y, w, h});
+    }));
+  }
+  function sticker(id, size = 64) {
+    if (!objects.has(id)) return svg(id, size);
+    const {src, x, y, w, h} = objects.get(id);
+    return `<svg aria-hidden="true" width="${Number(size)}" height="${Number(size)}" viewBox="${x} ${y} ${w} ${h}" overflow="hidden"><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}" overflow="hidden"><image href="${src}" width="1448" height="1086"/></svg></svg>`;
+  }
+  function draw(c, id, x, baseY, maxW, maxH) {
+    if(!objects.has(id)) return false;
+    const {image, x:sx, y:sy, w, h} = objects.get(id);
+    const scale = Math.min(maxW / w, maxH / h);
+    c.drawImage(image, sx, sy, w, h, x - w*scale/2, baseY - h*scale, w*scale, h*scale);
+    return true;
+  }
+  root.LifeIcons = { svg, load, draw, sticker, has: id => objects.has(id) };
 })(typeof window !== 'undefined' ? window : globalThis);

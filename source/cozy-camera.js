@@ -1,6 +1,7 @@
 (function (root) {
   'use strict';
 
+  const reduced = root.matchMedia?.('(prefers-reduced-motion: reduce)');
   var W = 1536, H = 1024;
   var ZOOM_KEY = 'xingxun-camera-mode-v17';
   var mode = 'comfort'; // 'comfort' (1.05x) | 'wide' (1.0x) | 'focus' (1.28x)
@@ -232,13 +233,20 @@
     }
   }
 
+  // Keep the floor under the player's feet above the touch controls. Only
+  // change the framing rectangle. Canvas resolution stays at full DPR.
+  function playableHeight(width,height) {
+    if (root.document?.documentElement?.classList.contains('exploring')) return height;
+    return height-(width<=960 && height>555 ? Math.min(90,height*.105) : 0);
+  }
+
   function panByScreenDelta(dsx, dsy) {
     var scale = cam.totalScale || 1;
     cam.panOffsetX += dsx / scale;
     cam.panOffsetY += dsy / scale;
     var vw = lastVw || Math.max(320, root.innerWidth || W);
     var vh = lastVh || Math.max(320, root.innerHeight || H);
-    clampPanBounds(vw, vh, scale);
+    clampPanBounds(vw,playableHeight(vw,vh),scale);
     cam.userPanned = Math.hypot(cam.panOffsetX, cam.panOffsetY) > 10;
     cam.targetX = cam.anchorX + cam.panOffsetX;
     cam.targetY = cam.anchorY + cam.panOffsetY;
@@ -268,25 +276,28 @@
     opts = opts || {};
     lastVw = vw;
     lastVh = vh;
+    vh = playableHeight(vw,vh);
 
     var coverScale = Math.max(vw / W, vh / H);
     var desiredZoom = desiredZoomForMode();
+    const framing = (opts.talking || opts.interacting) && !cam.userPanned;
+    if(!reduced?.matches && framing && mode==='comfort' && !cam.userZoomOffset) desiredZoom=vw<600?1.16:1.17;
 
     var hx = Number.isFinite(opts.x) ? opts.x : W * 0.5;
     var hy = Number.isFinite(opts.y) ? opts.y : H * 0.62;
     var yBias = opts.scene === 'home' ? 88 : 58;
     var focusX = hx;
-    var focusY = hy - yBias + (opts.talking ? 68 : 0);
+    var focusY = hy - yBias + (opts.talking ? 88 : 0);
 
     if (opts.focusPoint && (opts.interacting || opts.talking)) {
-      focusX = hx * 0.72 + opts.focusPoint[0] * 0.28;
-      focusY = (hy * 0.72 + opts.focusPoint[1] * 0.28) - 48 + (opts.talking ? 64 : 0);
+      focusX = hx * .68 + opts.focusPoint[0] * .32;
+      focusY = (hy * 0.72 + opts.focusPoint[1] * 0.28) - 40 + (opts.talking ? 92 : 0);
     }
 
     var stepDt = Math.max(0.004, Math.min(0.08, dt || 0.016));
     var curScale = coverScale * (cam.initialized ? cam.zoom : desiredZoom);
-    var deadzoneW = (vw / curScale) * 0.44;
-    var deadzoneH = (vh / curScale) * 0.40;
+    var deadzoneW = (vw / curScale) * (framing ? .04 : vw<600 ? .21 : .36);
+    var deadzoneH = (vh / curScale) * (framing ? .06 : .30);
     var halfDZ_W = deadzoneW * 0.5;
     var halfDZ_H = deadzoneH * 0.5;
 
@@ -343,6 +354,20 @@
       screenShake = Math.max(0, screenShake - stepDt * 3.8);
     }
 
+    // At the southern edge of a room the usual map clamp can put the
+    // speaker behind the conversation. Ease in a small apron under the map.
+    const nearY=Math.max(hy,opts.focusPoint?.[1]||0);
+    const reserve=vh<=555 ? Math.min(190,vh*.47) : vw<680?211:216;
+    const behind=ty+nearY*totalScale+reserve-lastVh;
+    const lift=opts.talking&&!cam.userPanned?Math.max(0,Math.min(reserve,behind)):0;
+    cam.lift=(cam.lift||0)+(lift-(cam.lift||0))*(1-Math.exp(-stepDt*9));
+    if(Math.abs(lift-cam.lift)<.05)cam.lift=lift;
+    ty-=cam.lift;
+    const shade=Math.max(0,Math.ceil(lastVh-scaledH-ty));
+    if(cam.shade!==shade) {
+      stageEl.style.setProperty('--floor-shade',shade?shade+'px':'0px');
+      cam.shade=shade;
+    }
     cam.totalScale = totalScale;
     cam.tx = tx;
     cam.ty = ty;
@@ -370,10 +395,12 @@
   }
 
   function shake(intensity) {
+    if(reduced?.matches)return;
     screenShake = Math.max(screenShake, intensity || 0.7);
   }
 
   function flyCoins(count, worldX, worldY) {
+    if(reduced?.matches)return;
     ensureFxLayer();
     var start = Number.isFinite(worldX)
       ? worldToScreen(worldX, worldY)
@@ -401,6 +428,7 @@
   }
 
   function confettiBurst() {
+    if(reduced?.matches)return;
     ensureFxLayer();
     var cx = root.innerWidth * 0.5, cy = root.innerHeight * 0.36;
     var colors = ['#00e5ff', '#8b5cf6', '#10b981', '#f59e0b', '#38bdf8', '#f472b6'];
@@ -499,6 +527,7 @@
   }
 
   function playTransition(text) {
+    if(reduced?.matches)return;
     if (typeof document === 'undefined') return;
     var el = document.querySelector('#cozy-iris-wipe');
     if (!el) {

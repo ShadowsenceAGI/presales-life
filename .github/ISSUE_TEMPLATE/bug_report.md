@@ -10,15 +10,15 @@ A clear and concise description of what went wrong.
 
 ## To Reproduce
 Steps to reproduce the behavior:
-1. Open `index.html#town` or `life.html#street`
-2. Click / press '...'
-3. Observe '...'
+1. Run `npm start` and include the page, scene and version you used.
+2. For character issues include the appearance, actor, action and direction.
+3. List your inputs and what appeared on screen.
 
 ## Expected Behavior
 What you expected to happen.
 
 ## Screenshots / Screen Recording
-If applicable, add screenshots to help explain the visual or UI issue.
+If applicable, include a screenshot or short recording. Remove any private customer data or file paths.
 
 ## Environment
 - OS: [e.g. macOS 15, Windows 11, Ubuntu 24.04]

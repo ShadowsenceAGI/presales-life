@@ -308,7 +308,100 @@
     try { return visiblePrepared(point(a), point(b), prepare(config)) } catch (error) { return false }
   }
 
+  // Sweep a continuous ray for keyboard and touch. Floor clicks use the
+  // full path planner, but held input may only follow a clear segment.
+  function steer(origin, vx, vy, config, reach = 320) {
+    const start = point(origin)
+    const nav = prepare(config)
+    const size = Math.hypot(vx, vy * .72)
+    if (!size || !Number.isFinite(size) || !walkablePrepared(start, nav)) return null
+    const dx = vx / size, dy = vy * .72 / size
+    function sweep(x, y) {
+      const at = d => ({ x: start.x + d * x, y: start.y + d * y })
+      let a = 0, b = reach
+      if (visiblePrepared(start, at(b), nav)) return at(b)
+      for (let k=0; k<13; k++) {
+        const mid = (a+b) / 2
+        if (visiblePrepared(start, at(mid), nav)) a = mid
+        else b = mid
+      }
+      return a > 1.2 ? at(a) : null
+    }
+    const target = sweep(dx,dy)
+    if (target && distance(start,target)>3) return target
+    // Near a counter or a diagonal wall slide along the closest tangent.
+    // Never guess an axis that points behind the held direction.
+    let best = target, alignment = .20
+    for (const polygon of [nav.boundary,...nav.obstacles]) {
+      for (let k=0; k<polygon.length; k++) {
+        const a=polygon[k], b=polygon[(k+1)%polygon.length], len=distance(a,b)
+        if (len<EPS) continue
+        const ux=(b.x-a.x)/len, uy=(b.y-a.y)/len
+        const along=Math.max(0,Math.min(len,(start.x-a.x)*ux+(start.y-a.y)*uy))
+        if (Math.hypot(a.x+along*ux-start.x,a.y+along*uy-start.y)>4) continue
+        const dot=dx*ux+dy*uy
+        if (Math.abs(dot)<alignment) continue
+        const slide=sweep(ux*Math.sign(dot),uy*Math.sign(dot))
+        if (slide && distance(start,slide)>2) { alignment=Math.abs(dot);best=slide }
+      }
+    }
+    return best
+  }
+
+  // A visit ends on a reachable piece of floor, facing the speaker. The
+  // actor may be standing inside a counter or just outside the walkable map.
+  function approach(origin, target, config, options = {}) {
+    const start = point(origin)
+    const goal = point(target)
+    const nav = prepare(config)
+    if (!walkablePrepared(start, nav)) return null
+    const range = options.spacing || 102
+    const preferred = options.preferred && point(options.preferred)
+    const choices = []
+    const add = (p, bias) => {
+      if (!walkablePrepared(p, nav)) return
+      const gap = distance(p, goal)
+      if (gap < range * .68 || gap > range * 2.25) return
+      // Leave horizontal space between silhouettes. Prefer the player's
+      // side of a counter to a path behind the person we want to speak to.
+      const score = bias + Math.abs(gap-range)*1.15 + Math.min(350,distance(start,p))*.18 +
+        Math.max(0,range*.64-Math.abs(goal.x-p.x))*.9
+      choices.push({p,score})
+    }
+    if (preferred) add(preferred, -48)
+    add(start, -24)
+    for (const factor of [1,.83,1.24,1.65,2.1]) {
+      for (let i=0;i<16;i++) {
+        const a=i*Math.PI/8, r=range*factor
+        add({x:goal.x+Math.cos(a)*r, y:goal.y+Math.sin(a)*r},0)
+      }
+    }
+    choices.sort((a,b)=>a.score-b.score)
+    for(const {p} of choices) {
+      const result=route(start,p,config)
+      if(result.points.length) return {target:p,route:result}
+    }
+    return null
+  }
+
+  // Floor taps near the edge of a prop snap to the nearest valid point.
+  function floorPoint(input,config,radius=60) {
+    const pos=point(input)
+    const nav=prepare(config)
+    if (walkablePrepared(pos,nav)) return pos
+    for(let r=8;r<=radius;r+=8) {
+      for(let i=0;i<16;i++) {
+        const a=i*Math.PI/8
+        const p={x:pos.x+Math.cos(a)*r,y:pos.y+Math.sin(a)*r}
+        if (walkablePrepared(p,nav)) return p
+      }
+    }
+    return null
+  }
+
   global.Navigation = Object.freeze({
+    approach, floorPoint,
+    steer: steer,
     route: route,
     inflatePolygon: inflatePolygon,
     isWalkable: isWalkable,

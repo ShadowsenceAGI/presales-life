@@ -1,21 +1,17 @@
 ## Summary
-Briefly describe what this PR changes and why.
 
-## Type of Change
-- [ ] Bug fix
-- [ ] New feature (presales workflow, UI, or scene)
-- [ ] Art / Animation / Sprite asset update
-- [ ] Performance / Rendering optimization
-- [ ] Documentation / Localization
+What changes for a player or contributor? Link the related issue when applicable.
 
-## Verification Checklist
-- [ ] Ran `npm run stamp:assets` (if any `source/*.js` or `source/*.css` changed)
-- [ ] `node source/stamp-assets.mjs --check` passes
-- [ ] `node source/build-hero-v16.mjs --check` passes
-- [ ] `npm run validate` passes
-- [ ] `npm run validate:life` passes
-- [ ] `node source/test-locomotion.mjs && node source/test-scene-locomotion.mjs && node source/test-patrol.mjs` pass
-- [ ] Verified in browser with zero console errors and zero 404s
+## How to verify
 
-## Screenshots (for visual changes)
-Attach before/after screenshots if applicable.
+Include the entry page, steps, expected result and any checks you could not run.
+
+- [ ] Refreshed entry page revisions with `npm run stamp:assets` after script or style changes
+- [ ] Ran `npm test` and `npm run test:server`
+- [ ] Ran `npm ci --ignore-scripts` and `npm run test:render` for rendering changes
+- [ ] Checked affected scenes on desktop and a narrow viewport, including reload and existing saves
+- [ ] Checked the browser console and requests for missing assets
+
+## Visual changes
+
+Attach screenshots or a short clip. For character issues, include the appearance, actor, action, direction and frame where possible. Remove customer data and private file paths.

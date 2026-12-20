@@ -6,7 +6,7 @@ function hull(points){const p=points.map(a=>a.slice()).sort((a,b)=>a[0]-b[0]||a[
 const furniture=(id,floor,mask)=>({id,floor:hull(floor),mask:mask||null});
 const layouts={
  intel:{
-  layout:'双工作岛 · 调研协作',entrance:[775,915],npcPos:[485,785],npcDir:'SE',
+  layout:'双工作岛 · 调研协作',entrance:[775,915],npcPos:[658,791],guest:{at:[900,835],talk:[808,844]},npcDir:'SE',
   boundary:[[100,370],[1370,370],[1500,820],[1030,960],[520,960],[75,825]],
   stations:[[[490,450],[550,720]],[[1045,510],[1050,770]],[[220,700],[435,850]],[[780,190],[800,435]],[[1150,230],[1290,475]],[[1360,685],[1130,840]],[[1285,320],[1305,565]]],
   furniture:[
@@ -22,7 +22,7 @@ const layouts={
   ]
  },
  tender:{
-  layout:'L形生产台 · 编辑与审校',entrance:[760,925],npcPos:[860,835],npcDir:'SW',
+  layout:'L形生产台 · 编辑与审校',entrance:[760,925],npcPos:[828,700],guest:{at:[504,887],talk:[608,882]},npcDir:'SW',
   boundary:[[250,340],[1300,340],[1490,750],[1070,970],[450,970],[85,755]],
   stations:[[[420,150],[615,415]],[[230,500],[665,625]],[[760,155],[845,430]],[[435,330],[650,515]],[[1190,525],[930,720]],[[750,285],[740,420]],[[450,635],[605,790]]],
   furniture:[
@@ -36,7 +36,7 @@ const layouts={
   ]
  },
  solution:{
-  layout:'中央讨论桌 · 围桌共创',entrance:[410,850],npcPos:[355,485],npcDir:'SE',
+  layout:'中央讨论桌 · 围桌共创',entrance:[410,850],npcPos:[475,416],guest:{at:[615,845],talk:[515,855]},npcDir:'SE',
   boundary:[[190,325],[1130,270],[1490,610],[1430,850],[930,950],[460,940],[145,755]],
   stations:[[[690,155],[660,330]],[[195,640],[385,750]],[[390,210],[360,550]],[[770,480],[800,820]],[[1340,300],[1200,560]]],
   furniture:[
@@ -52,7 +52,7 @@ const layouts={
   ]
  },
  demo:{
-  layout:'舞台 + 观众席 · 侧边控制台',entrance:[760,920],npcPos:[845,430],npcDir:'SE',
+  layout:'舞台 + 观众席 · 侧边控制台',entrance:[760,920],npcPos:[825,535],guest:{at:[925,685],talk:[827,719]},npcDir:'SE',
   boundary:[[140,340],[1330,340],[1450,790],[1080,965],[455,965],[90,790]],
   stations:[[[1245,240],[1295,570]],[[1120,350],[1130,660]],[[625,155],[575,405]],[[1415,315],[1285,690]],[[1420,665],[1285,800]]],
   furniture:[
@@ -65,7 +65,7 @@ const layouts={
   ]
  },
  handoff:{
-  layout:'服务柜台 · 内外分区',entrance:[350,895],npcPos:[795,570],npcDir:'SE',
+  layout:'服务柜台 · 内外分区',entrance:[350,895],npcPos:[854,565],guest:{at:[443,763],talk:[342,770]},npcDir:'SE',
   boundary:[[185,305],[1330,305],[1500,795],[1230,925],[210,925],[110,785]],
   stations:[[[470,355],[325,435]],[[850,545],[735,750]],[[1340,410],[1060,425]],[[550,545],[540,750]],[[1040,170],[1025,380]]],
   furniture:[
@@ -81,7 +81,7 @@ const layouts={
   ]
  },
  library:{
-  layout:'书架通道 · 窗边阅读',entrance:[755,940],npcPos:[865,720],npcDir:'SW',
+  layout:'书架通道 · 窗边阅读',entrance:[755,940],npcPos:[735,738],guest:{at:[1000,390],talk:[899,407]},npcDir:'SW',
   boundary:[[110,290],[1340,290],[1500,835],[1310,910],[210,910],[80,790]],
   stations:[[[1170,450],[950,600]],[[815,150],[860,410]],[[365,385],[410,665]],[[635,450],[810,535]],[[1205,765],[915,805]]],
   furniture:[
@@ -100,12 +100,15 @@ const layouts={
  }
 };
 for(const room of window.RoomData.rooms){
- const l=layouts[room.id];Object.assign(room,{image:'assets/rooms-v2/'+room.id+'.png',layout:l.layout,entrance:l.entrance,npcPos:l.npcPos,npcDir:l.npcDir,furniture:l.furniture});
+ const l=layouts[room.id];Object.assign(room,{image:'assets/rooms-v2/'+room.id+'.png',layout:l.layout,entrance:l.entrance,npcPos:l.npcPos,guest:l.guest,npcDir:l.npcDir,furniture:l.furniture});
  // Library doorway extends below the front wall; its floor boundary includes
  // the entrance, while front walls/planters remain independent blockers.
  if(room.id==='library')l.boundary=[[110,290],[1340,290],[1500,835],[1020,980],[510,980],[80,790]];
- const npcHull=Array.from({length:12},(_,i)=>[l.npcPos[0]+29*Math.cos(i*Math.PI/6),l.npcPos[1]+20*Math.sin(i*Math.PI/6)]);
- room.navigation={boundary:hull(l.boundary),obstacles:[...l.furniture.map(o=>o.floor),hull(npcHull)],radius:24};
+ // Both people occupy floor space, even when their art is still loading.
+ // Keep talking positions outside the small foot hulls, never on the bodies.
+ const marks=[l.npcPos,l.guest.at].map(([x,y])=>hull(Array.from({length:12},(_,i)=>
+   [x+29*Math.cos(i*Math.PI/6),y+20*Math.sin(i*Math.PI/6)])));
+ room.navigation={boundary:hull(l.boundary),obstacles:[...l.furniture.map(o=>o.floor),...marks],radius:24};
  room.stations.forEach((s,i)=>{s.pin=l.stations[i][0];s.spot=l.stations[i][1];});
 }
 window.RoomLayouts=layouts;

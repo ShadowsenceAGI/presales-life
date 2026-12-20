@@ -10,6 +10,12 @@
   }
 
   var ART = {
+    companions:
+      '<path d="M34 46v-4c0-8 4-13 10-13s14 8 14 15v3l-18 2" fill="#988afe" stroke-width="3"/>' +
+      '<circle cx="43" cy="22" r="9" fill="#bdacff" stroke-width="3"/>' +
+      '<path d="M6 50v-4c0-9 8-16 18-16s18 7 18 16v4c-9 5-29 5-36 0Z" fill="#27d5e5" stroke-width="3.5"/>' +
+      '<circle cx="24" cy="21" r="12" fill="#a1f7fa" stroke-width="3.5"/>' +
+      '<path d="M15 40q8-6 16-2" stroke="#e5ffff" fill="none" stroke-width="3"/>',
     // HUD & Mode Icons (NEXUS HUD)
     aiCore:
       '<circle cx="32" cy="32" r="24" fill="#8b5cf6" opacity=".26" stroke="none"/>' +

@@ -54,7 +54,7 @@
   var lightCacheKey = '';
 
   // Town Overview Hero & Strolling Partners
-  var TOWN_HERO_H = 136;
+  var TOWN_HERO_H = 160;
   var townMover = null;
   var townHero = { x: 560, y: 555, dir: 'SE', walking: false, gait: 'walk', phase: 0 };
   var townTarget = null;
@@ -182,8 +182,10 @@
     if (!m || !root.Navigation || !Number.isFinite(x) || !Number.isFinite(y)) return false;
     opts = opts || {};
     const target=townSnap(x,y); if(!target)return false;
-    const route=root.Navigation.route(townHero,target,TOWN_NAV); if(!route.points.length)return false;
-    townTarget = { ...target, points:route.points, born: lastTime, quiet: !!opts.quiet };
+    const route=opts.route || root.Navigation.route(townHero,target,TOWN_NAV); if(!route.points.length)return false;
+    root.CozyActing?.closeConversation?.();
+    if(opts.title)root.CozyCamera?.recenter?.();
+    townTarget = { ...target, points:route.points, born: lastTime, quiet: !!opts.quiet, title:opts.title||'' };
     townEnterCallback = typeof opts.onArrive === 'function' ? opts.onArrive : null;
     townHero = m.move(route.points, opts.gait || 'auto');
     if (!opts.quiet) spawnRipple(target.x, target.y, '#00e5ff');
@@ -195,7 +197,7 @@
     var m = ensureTownMover();
     if (!m || !root.Navigation || !Number.isFinite(vx+vy) || !Math.hypot(vx,vy)) return false;
     var dot = townMoveVec.x * vx + townMoveVec.y * vy;
-    if (townHero.walking && townTarget && townTarget.quiet && dot > 0.94 && (townHero.eta || 0) > 0.36) {
+    if (townHero.walking && townTarget && townTarget.quiet && townHero.gait===gait && dot > 0.94 && (townHero.eta || 0) > 0.36) {
       return true;
     }
     townMoveVec = { x: vx, y: vy };
@@ -480,6 +482,15 @@
       bubblePlates.set(key, plate);
     }
     const width = plate.width / density;
+    if(root.CozyCamera){
+      const p=root.CozyCamera.worldToScreen(x,by);
+      const hw=width*root.CozyCamera.state.totalScale/2;
+      if(p.x<hw+12 || p.x>root.innerWidth-hw-12 || p.y<108 || p.y>root.innerHeight-80)return;
+      if(root.document.documentElement.classList.contains('talking'))return;
+      const overview=root.document.body.dataset.overview==='true';
+      const h=overview?townHero:root.LifePreview?.state.hero || root.IndoorPreview?.state.hero;
+      if(h && Math.abs(h.x-x)<width/2+34 && by>h.y-(h.y>0&&root.LifePreview?.state.scene==='home'?290:207) && by<h.y+40)return;
+    }
     c.drawImage(plate, x - width / 2, by - 32, width, plate.height / density);
   }
 
@@ -595,15 +606,16 @@
       outbound, moving, phase: (leg * length + distance) / stridePx };
   }
 
-  const guyanPatrol = [[909, 501], [1073, 429]];
+  const guyanPatrol = [[909, 501], [996, 462]];
   function townPartners(t) {
-    const patrol = smoothPatrol(t, ...guyanPatrol);
+    const patrol = smoothPatrol(root.CozyActing?.patrolClock?.('town_guyan',t) ?? t, ...guyanPatrol);
+    const onDuty = !root.CozyActing?.waitingFor?.('town_guyan');
 
     return [
-      { kind: 'npc', actorKey: 'town_xiaolan', id: 'xiaolan', name: '小岚', x: 1050, y: 368, h: 132, dir: 'SW', action: (t % 9 < 2.2) ? 'wave' : 'tablet', bubble: '✦ 多智能体情报', accent: '#00e5ff' },
-      { kind: 'npc', actorKey: 'town_guyan', id: 'guyan', name: '顾言', x: patrol.x, y: patrol.y, h: 135, dir: patrol.outbound ? 'NE' : 'SW', action: patrol.moving ? 'walk' : 'idle', phase: patrol.phase, bubble: '📜 RAG 智能审校', accent: '#38bdf8' },
-      { kind: 'npc', actorKey: 'town_xiaomai', id: 'xiaomai', name: '小麦', x: 372, y: 817, h: 132, dir: 'SE', action: (t % 11 < 2.4) ? 'wave' : 'check', bubble: '📦 零信任交付', accent: '#f59e0b' },
-      { kind: 'npc', actorKey: 'town_ahe', id: 'ahe', name: '阿禾', x: 1060, y: 737, h: 130, dir: 'SW', action: 'read', bubble: '◈ 知识图谱蒸馏', accent: '#10b981' }
+      { kind: 'npc', actorKey: 'town_xiaolan', id: 'xiaolan', name: '小岚', x: 1050, y: 368, h: 150, dir: 'SW', action: (t % 9 < 2.2) ? 'wave' : 'tablet', bubble: '✦ 多智能体情报', accent: '#00e5ff' },
+      { kind: 'npc', actorKey: 'town_guyan', id: 'guyan', name: '顾言', x: patrol.x, y: patrol.y, h: 158, dir: patrol.outbound ? 'NE' : 'SW', action: patrol.moving && onDuty ? 'walk' : 'idle', phase: patrol.phase, bubble: '📜 RAG 智能审校', accent: '#38bdf8' },
+      { kind: 'npc', actorKey: 'town_xiaomai', id: 'xiaomai', name: '小麦', x: 372, y: 817, h: 151, dir: 'SE', action: (t % 11 < 2.4) ? 'wave' : 'check', bubble: '📦 零信任交付', accent: '#f59e0b' },
+      { kind: 'npc', actorKey: 'town_ahe', id: 'ahe', name: '阿禾', x: 1060, y: 737, h: 149, dir: 'SW', action: 'read', bubble: '◈ 知识图谱蒸馏', accent: '#10b981' }
     ];
   }
 
@@ -667,7 +679,7 @@
         if (townEnterCallback) {
           var cb = townEnterCallback;
           townEnterCallback = null;
-          setTimeout(cb, 30);
+          cb();
         }
       }
     }
@@ -726,7 +738,7 @@
       } else if (actor.kind === 'npc' && root.NPCMotion && A.npc_ahe_S) {
         var nAct = actor.action;
         var nDir = actor.dir;
-        if (root.CozyActing && actor.id !== 'guyan' && Math.hypot(townHero.x - actor.x, townHero.y - actor.y) < 165 && actor.action !== 'walk') {
+        if (root.CozyActing && Math.hypot(townHero.x - actor.x, townHero.y - actor.y) < 165 && actor.action !== 'walk') {
           nAct = 'wave';
           nDir = root.RoomScene ? root.RoomScene.direction(townHero.x - actor.x, townHero.y - actor.y) : actor.dir;
         }
@@ -747,7 +759,7 @@
           ? root.CozyActing.drawRiggedActor(c, actor.actorKey, t, actor.x, actor.y, drawPartner)
           : drawPartner();
         root.CozyActing?.drawFaceAndEmote(c, actor.actorKey, nPose, 'npc', t, nAct);
-        if (Math.floor(t * 0.5 + ci) % 3 !== 2) {
+        if (Math.floor(t * .33 + ci) % 5 === 0 || Math.hypot(townHero.x - actor.x,townHero.y - actor.y)<195) {
           drawSpeechBubble(c, actor.x, actor.y - actor.h - 8, actor.bubble, actor.accent, t * 2.2 + ci * 1.4);
         }
       }
@@ -921,6 +933,7 @@
   root.CozyWorld = {
     get ambience() { return ambience; },
     get townHero() { return townHero; },
+    get tripTitle() { return townTarget?.title; },
     townDoors: TOWN_DOORS,
     townPartners,
     smoothPatrol,
@@ -936,6 +949,13 @@
     moveTownHero: moveTownHero,
     stepTownHero: stepTownHero,
     stopTownHero: stopTownHero,
+    cancelTownWalk: function () {
+      if (!townMover || !townHero.walking) return false;
+      root.CozyActing?.closeConversation?.();
+      townTarget=null;townEnterCallback=null;townMoveVec={x:0,y:0};
+      townHero=townMover.halt();
+      return true;
+    },
     drawTownMap: drawTownMap,
     drawGroundFX: drawGroundFX,
     drawBreadcrumbs: drawBreadcrumbs,

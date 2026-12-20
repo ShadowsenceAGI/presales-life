@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v1.0.0)'
+        description: 'Release tag (e.g. v1.1.0)'
         required: true
-        default: 'v1.0.0'
+        default: 'v1.1.0'
 
 permissions:
   contents: write
@@ -23,67 +23,54 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Determine version tag
-        id: meta
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TAG="${{ github.event.inputs.tag }}"
-          else
-            TAG="${GITHUB_REF_NAME}"
-          fi
-          VERSION="${TAG#v}"
-          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
-          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Run full 7-suite verification before release
-        run: npm test
-
-      - name: Package portable static release archive (.zip)
+      - name: Match the requested release to this checkout
+        id: meta
+        env:
+          REQUESTED_TAG: ${{ inputs.tag }}
         run: |
-          TAG="${{ steps.meta.outputs.tag }}"
-          OUT="presales-life-${TAG}.zip"
-          zip -r -q "$OUT" \
-            index.html life.html hero-lab.html cast-b-lab.html character-lab.html npc-lab.html 步态校准.html \
-            assets source tools package.json LICENSE README.md README.en.md README.ja.md CHANGELOG.md \
-            -x "*/__pycache__/*" "*.pyc" "**/.DS_Store"
-          ls -lh "$OUT"
-          echo "zip_file=${OUT}" >> "$GITHUB_OUTPUT"
-        id: pkg
+          TAG="${REQUESTED_TAG:-$GITHUB_REF_NAME}"
+          VERSION="$(node -p "require('./package.json').version")"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && [[ "$TAG" == "v$VERSION" ]] || exit 1
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Verify and package the same files as a local build
+        run: |
+          npm test
+          npm run test:server
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run test:render
+          npm run package:local
+          cd dist
+          sha256sum -c *.zip.sha256
+          unzip -tq *.zip
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           name: "售前人生 · 星讯未来街 ${{ steps.meta.outputs.tag }}"
           draft: false
           prerelease: false
-          files: ${{ steps.pkg.outputs.zip_file }}
+          fail_on_unmatched_files: true
+          files: |
+            dist/*.zip
+            dist/*.zip.sha256
           body: |
-            ## ✨ 售前人生 · 星讯未来街 `${{ steps.meta.outputs.tag }}`
+            在星讯未来街完成一单客服升级项目，整理自己的售前手记。
 
-            **像玩游戏一样，轻松玩转 AI 售前全流程！**
+            - 在设置中切换两套 Q 版星澈，用动作坊查看伙伴们的走跑与互动。
+            - 从工作街右下角继续项目。六站演练、34 个工位和生活区均可在本机体验。
+            - 完整解压下载的 ZIP，准备 Node.js 22 或更新版本，在解压目录运行 `npm start`。无需安装 npm 依赖。
+            - Windows 可以双击「启动游戏.cmd」，macOS 可以双击「启动游戏.command」。
 
-            ### 🚀 核心亮点
-            - **六大 AI 售前全流程实战空间**：01 情报站 → 02 标书室（RAG 审校）→ 03 方案工坊 → 04 XR 演示剧场 → 05 零信任交付港 → 06 复盘书屋，内置 **34 处互动工位** 与 **专业沙盘台账**。
-            - **NOVA-AI 售前智脑（`Q` 键）**：全息扫描波、智能下一站推荐、一键自动导航与全流程辅助研判。
-            - **原生 2× Retina 60.0 FPS 零依赖画质引擎**：8 帧零变形漫步、13 位未来街区角色、异步自然眨眼微表情、Y 轴防穿模前景遮挡、桌面与移动端自适应。
-            - **劳逸结合充能闭环**：下班生活街与云端智慧小家，所有工位草稿与进度纯本地持久化。
-
-            ### 📦 快速运行
-            - **方式一 · Docker 一键启动（GitHub Packages）**：
-              ```bash
-              docker run -d -p 8080:80 ghcr.io/shadowsenceagi/presales-life:${{ steps.meta.outputs.version }}
-              # 浏览器打开 http://127.0.0.1:8080/index.html#town
-              ```
-            - **方式二 · 下载本页附件 `presales-life-${{ steps.meta.outputs.tag }}.zip`**：
-              解压后直接运行 `npm start`（仅需 Node.js >= 18，无需 `npm install`）。
-
-            详细变更见 [CHANGELOG.md](https://github.com/ShadowsenceAGI/presales-life/blob/main/CHANGELOG.md)。
+            详见 [运行说明](https://github.com/ShadowsenceAGI/presales-life/blob/${{ steps.meta.outputs.tag }}/README.md) 和 [更新日志](https://github.com/ShadowsenceAGI/presales-life/blob/${{ steps.meta.outputs.tag }}/CHANGELOG.md)。
 
       - name: Log in to GitHub Container Registry (GHCR)
         uses: docker/login-action@v3

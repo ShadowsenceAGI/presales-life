@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -9,7 +10,10 @@ const box={window:{},console};vm.createContext(box);
 for(const f of ['assets/manifest.js','source/rig-v32-reference.js','source/rig.js','source/npc-rig.js','source/motion.js','source/locomotion.js','source/navigation.js','source/room-scene.js','source/life-layouts.js','source/life-scene.js']){if(f==='source/rig.js')box.window.PreviousRig=box.window.HeroRig;vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),box,{filename:f});}
 const {HeroRig:R,Locomotion:L,Navigation:N,LifeLayouts:Layouts,RoomScene:S}=box.window,h=Layouts.home.heroHeight,home=Layouts.home;
 assert.equal(h,270);assert.equal(Layouts.street.heroHeight||150,150);assert.equal(home.navigation.radius,39);
-const previous={window:{}};vm.createContext(previous);vm.runInContext(fs.readFileSync(path.join(out,'home-before/life-layouts.js'),'utf8'),previous);assert.equal(JSON.stringify(Layouts.street),JSON.stringify(previous.window.LifeLayouts.street),'street geometry and positions must remain unchanged');
+// Fingerprint of the street geometry in the V4.2 reference layout.
+assert.equal(createHash('sha256').update(JSON.stringify(Layouts.street)).digest('hex'),
+  '94e9dc732e8dac942abe0556c19bc5345825d602f403c6e5cf0da5aa6d3c0e13',
+  'street geometry and positions must remain unchanged');
 const live=fs.readFileSync(path.join(root,'source/life.js'),'utf8');assert(live.includes('height:layout.heroHeight||150,x:layout.entrance[0]'),'scene entry uses the render height in locomotion');
 const nodes=[{id:'entrance',spot:home.entrance},...home.points],reports=[];let frames=0,maxSlip=0;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),renderSamples=[];

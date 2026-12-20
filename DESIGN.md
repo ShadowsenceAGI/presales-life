@@ -1,41 +1,69 @@
 ---
-version: alpha
-name: 星讯未来街 · 生活街与室内工位
-description: 街区导览、六室委托、生活街与主角动作工作台共用街铺招牌和纸本手账的视觉语言
+version: 1.1.0
+name: 星讯未来街 · 工作街、生活街与小家
+description: 星澈与十二位伙伴共用五向原画、八方向表演和按路程推进的步态
 colors:
-  primary: "#254B40"
-  secondary: "#347562"
-  tertiary: "#B44832"
-  neutral: "#EBE6D6"
-  surface: "#FAF5E6"
-  on-surface: "#243C33"
+  primary: "#16314F"
+  secondary: "#087380"
+  tertiary: "#FFD076"
+  neutral: "#617692"
+  surface: "#1B324D"
+  on-surface: "#F2F7FA"
   on-primary: "#FFFFFF"
-  border: "#B7B09C"
+  border: "#B1E2FB"
 typography:
   headline-lg:
     fontFamily: sans-serif
-    fontSize: 28px
+    fontSize: 23px
     fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: 0em
+    lineHeight: 1.25
+    letterSpacing: 0.04em
   body-md:
     fontFamily: sans-serif
-    fontSize: 20px
+    fontSize: 15px
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.45
     letterSpacing: 0em
 rounded:
-  sm: 4px
-  md: 8px
-  lg: 14px
+  sm: 10px
+  md: 14px
+  lg: 22px
 spacing:
   sm: 8px
   md: 16px
   lg: 24px
 ---
 
-> [!IMPORTANT]
-> 本文件是星讯未来街的视觉规范。主角衣物和手部采用 V16 条目，游戏与动作台版面沿用 V15 条目。
+# 星讯未来街的角色与场景
+
+## 形象
+
+星澈保留蓝黑头发、青色挑染、短外套、橙色工牌和旅行背包。轻盈 Q 版的躯干和小腿较长，跑动时肩带和手腕的摆动更明显。经典 Q 版使用较大头身比、短小腿、宽鞋底和较快步频。两套原画在 `assets/v17/chars/xingche-*.png`，以相同脚底基线绘制。
+
+伙伴们两人共用一张 `team-*.png`。每行依次为正面、右前、右侧、右后和背面。左侧三个方向镜像取景。更换原画时，先更新 `source/team-art.js` 的头顶、下巴、肩、胯、膝、脚踝、鞋底和眼睛位置，再检查近侧与远侧手臂的遮挡。图鉴、伙伴菜单和对话使用同一组头像坐标。
+
+## 运动与检查方法
+
+- `source/star-rig.js` 以 305 为角色高度基准。腿从髋关节解到脚踝，手臂从肩解到腕。检查跑步时躯干前倾、摆臂与对侧腿的关系。静止和坐下时，观察手掌与腿、沙发和道具的接触。
+- `source/actor-motion.js` 保存每名演员的转向、步态过渡、收步和动作进度。`source/locomotion.js` 依据实际位移推进步相。过弯、换挡、反向和短距离重复点按都要看。
+- `source/consultant.js` 和 `source/team-art.js` 负责绘制。脚跟抬起时检查前脚掌，读手账和搬物时检查手指、手腕与袖口。发梢、肩带和背包跟随身体转动。
+- 在 [动作坊](http://127.0.0.1:18796/motion-preview.html?mode=duo) 同时比较两套比例。橙色虚线是分段权重计算的重心投影，绿点是触地位置。运动中的重心可以短暂离开支撑面，腾空时没有支撑脚。再进入工作街、房间和小家，检查实际地面上的滑步、遮挡和动作中断。
+
+## 房间与操作
+
+工作街、六个房间、生活街和小家共用深蓝操作栏。青色表示当前选择，金色突出下一步操作。进入窄屏时，保证人物与当前交互目标可见。弹窗要有明确退出入口，打开期间暂停方向键移动。切换房间时收起过期的提示和交互状态。
+
+工位物件、站立位置、对话伙伴以及前景遮挡面分别标注。`source/layouts.js` 定义房间几何，`source/navigation.js` 与 `room-scene.js` 计算可达路线和遮挡。更改家具位置后要从入口和其他工位分别寻路，查看到达朝向、近处的腿脚和远处的躯干。
+
+六站练习围绕同一笔虚构业务。工位草稿可以独立保存。项目手记汇总已保存的内容和通关所得，导出时应保留玩家原文。任务结算与保存结果保持一致，失败时保留输入与重试入口。
+
+详细命令见 [贡献指南](CONTRIBUTING.md)。
+
+---
+
+# 历史设计记录
+
+以下内容保留早期主角、街区和房间的设计决策。V16 等编号指当时的美术研究轮次。当前游戏以本页上方的 v1.1.0 说明和运行代码为准。
 
 ## 主角 V16 · 袖口、外套与鞋帮
 

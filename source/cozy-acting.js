@@ -288,7 +288,9 @@
   function extractHeadWorld(pose, rigKind, bounce) {
     if (!pose) return null;
     var hx, hy, headH, view, effFlip;
-    if (pose.kind === 'painted-cast') {
+    if (pose.consultantHead) {
+      ({ x:hx, y:hy, h:headH, view, flip:effFlip } = pose.consultantHead);
+    } else if (pose.kind === 'painted-cast') {
       hx = pose.x;
       hy = pose.y - pose.h * .72;
       headH = pose.h * .37;
@@ -511,7 +513,7 @@
 
     // Draw cheek blush ONLY on front/oblique/side views (never rear views NE / N!)
     if (blush > 0.05 && (head.view === 'S' || head.view === 'SE' || head.view === 'E')) {
-      var cheekY = head.y - head.h * 0.26;
+      var cheekY = head.y + head.h * (pose.consultantHead ? .34 : -.26);
       var rx = head.h * 0.095, ry = head.h * 0.055;
       if (head.view === 'S') {
         drawCheekBlush(c, head.x - head.h * 0.19, cheekY, rx, ry, blush);
@@ -527,7 +529,7 @@
     // Floating cheek sparkle when joyful
     if (blush > 0.55 && head.view !== 'N' && head.view !== 'NE') {
       var spX = head.x + head.flip * head.h * 0.34;
-      var spY = head.y - head.h * 0.42 + Math.sin(t * 4.5) * 3;
+      var spY = head.y + head.h * (pose.consultantHead ? .22 : -.42) + Math.sin(t * 4.5) * 3;
       if (root.CozyScenes) root.CozyScenes.drawStarTwinkle(c, spX, spY, 5.5 * headScale, t * 3.8, '#00e5ff');
     }
 
@@ -554,9 +556,16 @@
 
     // Floating NOVA-AI Mini-Drone companion beside the hand-painted Hero
     if (actorKey === 'hero') {
-      var side = (head.view === 'W' || head.view === 'NW' || head.view === 'SW') ? 1 : -1;
-      var dx = head.x + side * head.h * 0.62 + Math.sin(t * 2.1) * 3.5;
-      var dy = head.y - head.h * 0.48 + Math.sin(t * 3.4) * 4.2;
+      // Fly over the crown on a change of side. The drone keeps its own
+      // clock, so reversing mid-turn cannot teleport it across the face.
+      var targetSide = head.flip < 0 ? 1 : -1;
+      var dt = t - s.droneAt;
+      if (!(dt >= 0 && dt < .4)) s.droneSide = targetSide;
+      else s.droneSide += (targetSide - s.droneSide) * (1 - Math.exp(-dt * 7));
+      s.droneAt = t;
+      var arc = 1 - s.droneSide * s.droneSide;
+      var dx = head.x + s.droneSide * head.h * .72 + Math.sin(t * 2.1) * 3.5;
+      var dy = head.y - head.h * (.48 + .39 * arc) + Math.sin(t * 3.4) * 4.2;
       var ds = headScale * 0.86;
       c.save();
       c.translate(dx, dy);
@@ -603,17 +612,16 @@
   var HERO_ACTIONS = [
     { id: 'wave', icon: '👋', label: '热情招手', rigMode: 'wave', emote: 'music', dur: 2.6, hop: 14, msg: '👋 嗨！今天也请多关照 ♪' },
     { id: 'cheer', icon: '🎉', label: '雀跃欢呼', rigMode: 'wave', emote: 'joy', dur: 2.8, hop: 19, msg: '🎉 太棒啦！干劲满满 ✦' },
-    { id: 'read', icon: '📖', label: '翻阅手账', rigMode: 'read', emote: 'idea', dur: 3.4, hop: 8, msg: '📖 翻看手账，梳理关键线索…' },
+    { id: 'read', icon: '📖', label: '翻阅手账', rigMode: 'read', emote: 'idea', dur: 3.4, hop: 0, msg: '📖 翻看手账，梳理关键线索…' },
     { id: 'reach', icon: '✨', label: '灵感展示', rigMode: 'reach', emote: 'spark', dur: 2.8, hop: 11, msg: '💡 有了！这个方案切入点超赞！' },
-    { id: 'carry', icon: '📁', label: '抱起案卷', rigMode: 'carry', emote: 'fire', dur: 3.2, hop: 9, msg: '📁 资料齐备，随时准备上场！' },
-    { id: 'relax', icon: '☕', label: '深呼吸小憩', rigMode: 'idle', emote: 'love', dur: 2.6, hop: 10, msg: '☕ 深呼吸一口，心情舒畅 ♥' }
+    { id: 'carry', icon: '📁', label: '抱起案卷', rigMode: 'carry', emote: 'fire', dur: 3.2, hop: 0, msg: '📁 资料齐备，随时准备上场！' },
+    { id: 'relax', icon: '☕', label: '深呼吸小憩', rigMode: 'idle', emote: 'love', dur: 2.6, hop: 0, msg: '☕ 深呼吸一口，心情舒畅 ♥' }
   ];
 
   var heroPerf = null; // { actionId, rigMode, born, dur, dirOverride }
   var lastRelaxStatAt = -30;
   var wheelEl = null;
   var wheelOpen = false;
-  var quickCycleIdx = 0;
 
   function currentSceneId() {
     if (typeof document === 'undefined') return 'town';
@@ -693,21 +701,27 @@
         }
       }
 
-      if (spec.id === 'relax' && clockNow - lastRelaxStatAt > 12) {
-        lastRelaxStatAt = clockNow;
-        grantCareBoost(4, 6, 'breath');
+      if (spec.id === 'relax') {
+        const wait = Math.ceil(12 - (clockNow - lastRelaxStatAt));
+        if (wait > 0) {
+          root.CozyWorld?.spawnPopup?.('再等 ' + wait + ' 秒就能恢复状态', h.x, h.y - 178, '#ffe699');
+        } else if (grantCareBoost(4, 6, 'breath')) {
+          lastRelaxStatAt = clockNow;
+        }
       }
     }
     root.CozyAudio?.sparkle?.();
   }
 
   function quickGreet() {
-    var pick = HERO_ACTIONS[quickCycleIdx % HERO_ACTIONS.length];
-    quickCycleIdx += 1;
-    performHeroAction(pick.id);
+    performHeroAction('wave');
   }
 
   function applyHeroPose(hero, opts, t, A) {
+    if (conversationTarget() && hero && !hero.walking) {
+      opts.direction = dirBetween(speaker.x - hero.x, speaker.y - hero.y);
+      opts.route = undefined;
+    }
     if (!heroPerf) return t;
     if (hero && hero.walking) {
       heroPerf = null;
@@ -723,16 +737,28 @@
     opts.route = undefined;
     opts.walk = false;
     opts.direction = effDir;
+    if (!heroPerf.dirOverride && /^(N|NE|NW|E|W)$/.test(effDir)) {
+      effDir = /W/.test(effDir) ? 'SW' : 'SE';
+      opts.direction = effDir;
+    }
+    if (heroPerf.id === 'relax') {
+      opts.paintedAction = 'relax';
+      opts.envelope=1;
+      opts.actionElapsed=elapsed;
+      return t;
+    }
     if (heroPerf.rigMode === 'idle') return t;
     // Never fall through to distorted legacy fallback if V16 acting plates are still streaming
     if (A && root.CozyLoader && !root.CozyLoader.isTaskReady(A, effDir, heroPerf.rigMode)) {
       root.CozyLoader.prioritizeTask(effDir, heroPerf.rigMode);
       return t;
     }
+    if (heroPerf.id === 'cheer') opts.paintedAction = 'celebrate';
     if (root.RoomScene && root.HeroRig) {
       return root.RoomScene.perform(opts, heroPerf.rigMode, elapsed, heroPerf.dur);
     }
     opts.mode = heroPerf.rigMode;
+    opts.actionElapsed = elapsed;
     opts.envelope = Math.sin(Math.min(1, elapsed / heroPerf.dur) * Math.PI);
     return t;
   }
@@ -813,6 +839,11 @@
   // =========================================================================
   // 5. Cast-B Neighbor Placements, Patrols & Rich Interactive Dialogues
   // =========================================================================
+  function roomGuest(id) {
+    const guest=root.RoomData?.rooms.find(r=>r.id===id)?.guest;
+    if(!guest)return {};
+    return {x:guest.at[0], y:guest.at[1], talkSpot:guest.talk};
+  }
   var SCENE_NEIGHBORS = {
     home: [
       {
@@ -833,7 +864,7 @@
     ],
     street: [
       {
-        id: 'luo', name: '罗叔', role: '晚风便利店长',
+        id: 'luo', name: '罗叔', role: '便利店补给员',
         x: 705, y: 412, h: 184, dir: 'SE',
         talkSpot: [755, 485],
         bubble: '🍙 热乎饭团刚补货', accent: '#159e8a',
@@ -895,7 +926,7 @@
     town: [
       {
         id: 'linche', name: '林澈', role: '未来街社区巡警',
-        patrol: [[550, 535], [696, 466]], speed: 78, h: 134,
+        patrol: [[674, 536], [820, 467]], speed: 78, h: 154,
         bubble: '🛡️ 街区平安执勤', accent: '#3b73c9',
         lines: [
           '早安！今天未来街六大工坊秩序井然，客户访客络绎不绝呢。',
@@ -903,13 +934,13 @@
         ],
         actions: [
           { id: 'enter:intel', label: '📡 进入 01 情报站' },
-          { id: 'care:linche_cheer', label: '🫡 击掌互相鼓劲（心情+10）' },
+          { id: 'care:linche_cheer', label: '🫡 击掌鼓劲（精神+4 · 心情+10）' },
           { id: 'close', label: '👋 巡逻辛苦啦' }
         ]
       },
       {
         id: 'granny', name: '叶婆婆', role: '街心花园园丁',
-        x: 577, y: 740, h: 130, dir: 'SW',
+        x: 577, y: 740, h: 141, dir: 'SW',
         bubble: '✿ 喷泉边桂花香', accent: '#6a9e48',
         lines: [
           '孩子慢点走，好项目就像婆婆种的四季桂，根扎得实，花自然开得满街香。',
@@ -925,7 +956,7 @@
     intel: [
       {
         id: 'linche', name: '林澈', role: '外勤线索联络官',
-        x: 900, y: 835, h: 186, dir: 'NW', talkSpot: [815, 855],
+        ...roomGuest('intel'), h: 186, dir: 'NW',
         bubble: '✦ 园区一线动态', accent: '#2889b8',
         lines: [
           '刚从客户产业园巡访回来，顺路给小岚和你们捎条热乎情报！',
@@ -933,7 +964,7 @@
         ],
         actions: [
           { id: 'challenge', label: '🎮 开启情报雷达闯关' },
-          { id: 'care:linche_cheer', label: '🤝 感谢林澈的一线情报（心情+8）' },
+          { id: 'care:linche_info', label: '🤝 感谢林澈的一线情报（心情+8）' },
           { id: 'close', label: '✦ 记在手账上啦' }
         ]
       }
@@ -941,7 +972,7 @@
     tender: [
       {
         id: 'luo', name: '罗叔', role: '暖心后勤店长',
-        x: 545, y: 885, h: 186, dir: 'NE', talkSpot: [635, 885],
+        ...roomGuest('tender'), h: 186, dir: 'NE',
         bubble: '🍙 审标能量饭团', accent: '#3568cf',
         lines: [
           '听说你们在逐条核对标书红线条款，最费眼力啦，罗叔特意送来热豆浆！',
@@ -949,7 +980,7 @@
         ],
         actions: [
           { id: 'challenge', label: '📜 开启标书审校闯关' },
-          { id: 'care:luo_tea', label: '🥛 喝口热豆浆提提神（精神+12 · 心情+8）' },
+          { id: 'care:luo_soy', label: '🥛 喝口热豆浆提提神（精神+12 · 心情+8）' },
           { id: 'close', label: '🙌 谢谢罗叔惦记' }
         ]
       }
@@ -957,7 +988,7 @@
     solution: [
       {
         id: 'suke', name: '苏珂', role: '驻场特调咖啡师',
-        x: 615, y: 845, h: 184, dir: 'NW', talkSpot: [515, 855],
+        ...roomGuest('solution'), h: 184, dir: 'NW',
         bubble: '☕ 灵感手冲补给', accent: '#d97a38',
         lines: [
           '顾言邀我带手冲壶过来驻场，给你们的架构共创添一点耶加雪菲的茉莉花香！',
@@ -965,7 +996,7 @@
         ],
         actions: [
           { id: 'challenge', label: '📐 开启方案蓝图配卡' },
-          { id: 'care:suke_coffee', label: '☕ 喝杯耶加雪菲开脑洞（精神+14 · 心情+8）' },
+          { id: 'care:suke_beans', label: '☕ 喝杯耶加雪菲开脑洞（精神+14 · 心情+8）' },
           { id: 'close', label: '💡 灵感来啦！' }
         ]
       }
@@ -973,7 +1004,7 @@
     demo: [
       {
         id: 'tang', name: '老唐', role: '舞台声光老师傅',
-        x: 925, y: 685, h: 186, dir: 'NW', talkSpot: [845, 725],
+        ...roomGuest('demo'), h: 186, dir: 'NW',
         bubble: '🔧 追光音响满格', accent: '#7a5cc7',
         lines: [
           '五盏顶棚追光灯、领夹麦和控台推子，老唐我都给你校得妥妥帖帖！',
@@ -989,7 +1020,7 @@
     handoff: [
       {
         id: 'atuo', name: '阿拓', role: '来取件的街坊店主',
-        x: 385, y: 768, h: 186, dir: 'NE', talkSpot: [465, 795],
+        ...roomGuest('handoff'), h: 186, dir: 'NE',
         bubble: '📦 诚实交付最靠谱', accent: '#c88d28',
         lines: [
           '我来驿站取新订的街机摇杆零件，顺便看小麦给客户打包交付箱！',
@@ -1004,7 +1035,7 @@
     library: [
       {
         id: 'xuan', name: '许安', role: '静心阅读的邻居医生',
-        x: 885, y: 490, h: 186, dir: 'SW', talkSpot: [825, 535],
+        ...roomGuest('library'), h: 186, dir: 'SW',
         bubble: '🌿 慢下来沉淀经验', accent: '#388e76',
         lines: [
           '我最喜欢午后阳光斜照进复盘书屋的样子，茶香混着纸页味特别让人安心。',
@@ -1012,7 +1043,7 @@
         ],
         actions: [
           { id: 'challenge', label: '🍵 品茗开启复盘洞察' },
-          { id: 'care:xuan_stretch', label: '🌿 闭目养神片刻（精神+10 · 心情+12）' },
+          { id: 'care:xuan_rest', label: '🌿 闭目养神片刻（精神+10 · 心情+12）' },
           { id: 'close', label: '📖 一起静心阅读' }
         ]
       }
@@ -1112,11 +1143,12 @@
     var x = def.x, y = def.y, dir = def.dir || 'SE', walking = false, phase = 0;
     if (def.patrol) {
       var a = def.patrol[0], b = def.patrol[1];
-      const patrol = root.CozyWorld.smoothPatrol(t, a, b, { speed: def.speed, cadence: 1.52 });
+      const key = 'castb_' + sceneId + '_' + def.id;
+      const patrol = root.CozyWorld.smoothPatrol(patrolClock(key,t), a, b, { speed: def.speed, cadence: 1.52 });
       x = patrol.x;
       y = patrol.y;
       phase = patrol.phase;
-      walking = patrol.moving;
+      walking = patrol.moving && !waitingFor(key);
       dir = patrol.outbound ? dirBetween(b[0] - a[0], b[1] - a[1]) : dirBetween(a[0] - b[0], a[1] - b[1]);
     }
 
@@ -1129,14 +1161,14 @@
       st.greetUntil = t + 2.5;
       triggerEmote(actorKey, def.id === 'mom' ? 'love' : 'notice', 2.0, true, def.id === 'mom' ? 16 : 12);
       root.CozyAudio?.hover?.();
-    } else if (dist > 225) {
+    } else if (hero && dist > 225) {
       st.wasNearHero = false;
     }
 
     var mode = 'idle';
     if (!walking && (st.celebrateUntil > t || st.greetUntil > t)) {
       mode = 'wave';
-      if (hero && !def.patrol) dir = dirBetween(hero.x - x, hero.y - y);
+      if (hero && (!def.patrol || waitingFor(actorKey))) dir = dirBetween(hero.x - x, hero.y - y);
     } else if (!walking && ((t + def.id.length * 1.9) % 10.5 < 2.3)) {
       mode = 'wave';
     }
@@ -1204,7 +1236,7 @@
 
     var st = getActorState(actor.actorKey);
     var showOverride = st.speechOverride && st.speechOverride.until > t;
-    if (actor.bubble && (showOverride || (Math.floor(t * 0.42 + (idx || 0) * 1.3) % 3 !== 2))) {
+    if (actor.bubble && (showOverride || st.wasNearHero || Math.floor(t * .30 + (idx || 0) * 1.3) % 4 === 0)) {
       root.CozyWorld?.drawSpeechBubble?.(
         c,
         actor.x,
@@ -1250,8 +1282,9 @@
     if (sceneId === 'town') {
       for (const actor of root.CozyWorld.townPartners(t)) out.push({ ...actor, kind: 'partner' });
     } else if (sceneId === 'street' && root.LifeLayouts && root.LifeLayouts.street) {
+      const moving = root.LifePreview?.actors;
       root.LifeLayouts.street.npcs.forEach(function (n) {
-        out.push({ id: n.id, actorKey: 'street_' + n.id, x: n.at[0], y: n.at[1], h: 184, accent: '#53a392', kind: 'partner' });
+        out.push({ id: n.id, actorKey: 'street_' + n.id, x: moving?.[n.id]?.x ?? n.at[0], y: moving?.[n.id]?.y ?? n.at[1], h: 184, accent: '#53a392', kind: 'partner' });
       });
     } else if (root.RoomData && root.RoomData.rooms) {
       var rm = root.RoomData.rooms.find(function (r) { return r.id === sceneId; });
@@ -1266,6 +1299,34 @@
   // 6. Interactive Care Rewards, Sofa Rest & Neighbor Click-to-Talk Dialogue
   // =========================================================================
   var neighborDialogue = null;
+  let speaker=null;
+  let approaching=null;
+  function conversationTarget() {
+    const state=neighborDialogue?.state;
+    return speaker && state?.open && !state.collapsed ? [speaker.x,speaker.y] : null;
+  }
+  function waitingFor(key) {
+    return approaching===key || (speaker?.actorKey===key && !!neighborDialogue?.state.open);
+  }
+  // Pause the patrol, including its stride phase, from the instant of a
+  // greeting request. Restart at the same place when the visitor leaves.
+  function patrolClock(key,t) {
+    const actor=getActorState(key);
+    if(waitingFor(key)) {
+      if(actor.stopTime==null) actor.stopTime=t;
+    } else if(actor.stopTime!=null) {
+      actor.held=(actor.held||0)+Math.max(0,t-actor.stopTime);
+      actor.stopTime=null;
+    }
+    return (actor.stopTime ?? t)-(actor.held||0);
+  }
+  function closeConversation(){
+    if(neighborDialogue?.state.open)neighborDialogue.close();
+    approaching=null;
+    speaker=null;
+    heroPerf=null;
+  }
+
 
   function ensureNeighborDialogue() {
     if (neighborDialogue || typeof document === 'undefined' || !root.SceneDialogue) return neighborDialogue;
@@ -1288,36 +1349,38 @@
     return neighborDialogue;
   }
 
-  function grantCareBoost(energy, mood, tagId, popupText) {
-    var store = (root.LifePreview && root.LifePreview.store)
-      || (root.LifeStore ? root.LifeStore.create({ preserveActiveGame: true }) : null);
-    if (store && typeof store.rest === 'function') {
-      store.rest({ energy: energy, mood: mood, id: tagId || 'care' });
+  function grantCareBoost(energy, mood, tagId, title='深呼吸') {
+    const store = root.LifePreview?.store || root.LifeStore?.create({ preserveActiveGame: true });
+    const before = store?.refresh();
+    const result = before?.ok && store.rest({energy,mood,id:tagId || 'care'});
+    const h = currentHeroPos();
+    const sid = currentSceneId();
+    const lift = sid==='home' ? 255 : sid==='town' ? 145 : 188;
+    if(!result?.ok) {
+      if (h) root.CozyWorld?.spawnPopup?.('保存失败，状态未改变',h.x,h.y-lift,'#ffb5a6');
+      return false;
     }
+    const plusEnergy=result.energy-before.state.energy, plusMood=result.mood-before.state.mood;
+    const label = [plusEnergy && '精神 +'+plusEnergy,plusMood && '心情 +'+plusMood].filter(Boolean).join('  ') || '状态已满';
     root.LifePreview?.refreshHud?.();
-    if (typeof CustomEvent !== 'undefined') {
-      root.dispatchEvent(new CustomEvent('cozy:economy-updated'));
-    }
-    var h = currentHeroPos();
-    var sid = currentSceneId();
-    if (h && popupText) {
-      var lift = sid === 'home' ? 255 : sid === 'town' ? 145 : 188;
-      root.CozyWorld?.spawnPopup?.(popupText, h.x, h.y - lift, '#ffe699');
-    }
-    triggerEmote('hero', 'love', 2.4, true, 14);
+    root.dispatchEvent?.(new CustomEvent('cozy:economy-updated',{detail:{source:'care'}}));
+    if(h) root.CozyWorld?.spawnPopup?.(title+' · '+label,h.x,h.y-lift,'#ffe699');
+    triggerEmote('hero', 'love', 2.4, true, 0);
     root.CozyAudio?.sparkle?.();
+    return true;
   }
 
   function performSofaRest() {
-    neighborDialogue?.close?.();
-    if (root.LifePreview && currentSceneId() === 'home') {
-      root.LifePreview.walkTo(620, 765);
-      setTimeout(function () {
-        heroPerf = { id: 'relax', rigMode: 'read', born: clockNow, dur: 3.4, dirOverride: 'NW' };
-        triggerEmote('hero', 'sleep', 2.8, true, 10);
-        grantCareBoost(12, 12, 'home_sofa', '🛋️ 窝在橙色沙发小憩 · 精神+12 ♥+12');
-      }, 650);
-    }
+    if(currentSceneId()!=='home' || root.LifePreview?.state.effect==='sofa')return false;
+    return root.LifePreview.walkTo(356,732,{
+      title:'沙发小憩',
+      onArrive() {
+        if(currentSceneId()!=='home')return;
+        root.LifePreview.restOnSofa();
+        grantCareBoost(12,12,'home_sofa','沙发小憩');
+        triggerEmote('hero','sleep',2.8,false,0);
+      }
+    });
   }
 
   function handleNeighborAction(actId) {
@@ -1327,6 +1390,11 @@
       return;
     }
     root.CozyAudio?.click?.();
+    if(actId.startsWith('station:')) {
+      closeConversation();
+      root.IndoorPreview?.choose(actId.slice(8));
+      return;
+    }
     if (actId === 'challenge') {
       neighborDialogue?.close?.();
       var rm = root.IndoorPreview && root.IndoorPreview.currentRoom;
@@ -1353,18 +1421,25 @@
       return;
     }
     var careEffects = {
-      'care:mom_soup': [15, 15, '🍲 妈妈的冰糖银耳羹 · 精神+15 ♥+15'],
-      'care:luo_tea': [10, 8, '🍵 暖乎乎大麦茶 · 精神+10 ♥+8'],
-      'care:suke_coffee': [12, 10, '☕ 桂花柑橘手冲 · 精神+12 ♥+10'],
-      'care:xuan_stretch': [12, 12, '🌿 肩颈舒展操 · 精神+12 ♥+12'],
-      'care:linche_cheer': [4, 10, '🫡 击掌鼓劲 · 心情+10'],
-      'care:granny_flower': [6, 12, '✿ 金桂小枝清香 · 心情+12 ⚡+6'],
-      'care:tang_check': [6, 10, '🔧 舞台声光就绪 · 心情+10 ⚡+6']
+      'care:mom_soup': [15,15,'银耳羹'],
+      'care:luo_tea': [10,8,'大麦茶'],
+      'care:luo_soy': [12,8,'热豆浆'],
+      'care:suke_coffee': [12,10,'手冲咖啡'],
+      'care:suke_beans': [14,8,'耶加雪菲'],
+      'care:xuan_stretch': [12,12,'肩颈舒展'],
+      'care:xuan_rest': [10,12,'闭目养神'],
+      'care:linche_cheer': [4,10,'击掌鼓劲'],
+      'care:linche_info': [0,8,'一线情报'],
+      'care:granny_flower': [6,12,'金桂小枝'],
+      'care:tang_check': [6,10,'声光就绪']
     };
     var fx = careEffects[actId];
     if (fx) {
       neighborDialogue?.close?.();
-      grantCareBoost(fx[0], fx[1], actId, fx[2]);
+      if(grantCareBoost(fx[0], fx[1], actId, fx[2])){
+        const item={'care:mom_soup':'soup','care:luo_soy':'milk','care:suke_coffee':'coffee'}[actId];
+        if(item)root.LifePreview?.receiveSnack(item);
+      }
     }
   }
 
@@ -1378,7 +1453,8 @@
     st.blushUntil = clockNow + 4.5;
     root.CozyAudio?.sparkle?.();
 
-    var spec = npcEntry.def || TOWN_PARTNER_DIALOGUES[npcEntry.id];
+    speaker=npcEntry;
+    var spec = npcEntry.def || partnerDialog(npcEntry,sceneId);
     if (!spec) return;
     dlg.open({
       room: {
@@ -1394,78 +1470,82 @@
     });
   }
 
+  function partnerDialog(npc,sceneId) {
+    if(sceneId==='town') return TOWN_PARTNER_DIALOGUES[npc.id];
+    if(sceneId==='street') {
+      const points=root.LifeLayouts.street.points.filter(p=>p.npc===npc.id&&p.id!=='home');
+      if(!points.length)return;
+      const p=points[0];
+      return {id:npc.id,name:p.name,role:p.role,lines:[p.lines[0]],
+        actions:[...points.map(item=>({id:'goto:'+item.id,label:'去'+item.short})),{id:'close',label:'再逛逛'}]};
+    }
+    const room=root.IndoorPreview.currentRoom;
+    const todo=room.stations.filter(st=>!root.CozyQuest?.hasStamp(st.id));
+    const next=todo[0] || room.stations[0];
+    const title=next.title.split(' / ')[0];
+    return {id:npc.id,name:room.npcName,role:room.npcRole,
+      lines:[room.greeting,todo.length?'还剩 '+todo.length+' 个工位可以探索。我们先去「'+title+'」，'+next.dialogue:
+        '这里的工位你都体验过了。现在可以试试项目实战，或者回到工位整理草稿。'],
+      actions:[{id:'station:'+next.id,label:'去'+title},{id:'challenge',label:'本馆闯关'},{id:'close',label:'自己逛逛'}]};
+  }
+
+  function greet(npc,sid) {
+    const game=root.LifePreview || root.IndoorPreview;
+    const hero=currentHeroPos();
+    const pos=root.Navigation.approach(hero,npc,game.navigation,{
+      preferred:npc.def?.talkSpot,spacing:sid==='home'?130:sid==='town'?86:100
+    });
+    if(!pos) {
+      root.CozyWorld?.spawnPopup?.('这里暂时过不去',hero.x,hero.y-174,'#ffedb6');
+      return false;
+    }
+    const title=npc.def?.name || partnerDialog(npc,sid)?.name;
+    const started=game.walkTo(pos.target.x,pos.target.y,{
+      title,route:pos.route,
+      onArrive(){
+        approaching=null;
+        if(currentSceneId()===sid)openNeighborChat(npc,sid);
+      }
+    });
+    if(started && currentHeroPos()?.walking)approaching=npc.actorKey;
+    return started;
+  }
+  // A listing contains stable IDs, never a patrol's temporary position.
+  // Resolve the current position again when the player starts walking.
+  function people() {
+    const scene=currentSceneId();
+    return collectSceneNpcPositions(scene,clockNow).flatMap(npc=>{
+      const spec=npc.def||partnerDialog(npc,scene);
+      return spec?[{key:npc.actorKey,id:npc.id,name:spec.name,role:spec.role,host:npc.kind==='partner'}]:[];
+    }).sort((a,b)=>Number(b.host)-Number(a.host));
+  }
+  function meet(key) {
+    const sid=currentSceneId();
+    const target=collectSceneNpcPositions(sid,clockNow).find(npc=>npc.actorKey===key);
+    return !!target && greet(target,sid);
+  }
   function handleWorldClick(worldX, worldY) {
-    var sid = currentSceneId();
-
-    // 1. Check Cozy Orange Sofa click in Home ([150..565, 535..865] or rug [575..665, 725..805])
-    if (sid === 'home') {
-      var onSofa = (worldX >= 155 && worldX <= 560 && worldY >= 535 && worldY <= 860)
-        || Math.hypot(worldX - 620, worldY - 765) < 48;
-      if (onSofa) {
-        performSofaRest();
-        return true;
-      }
-    }
-
-    // 2. Check click on any Cast-B Neighbor (all scenes) or Town Partner (on Town Overview)
-    var candidates = collectSceneNpcPositions(sid, clockNow).filter(function (n) {
-      return n.kind === 'castb' || sid === 'town';
-    });
-
-    var hit = null, bestD = Infinity;
-    candidates.forEach(function (n) {
-      var centerY = n.y - n.h * 0.48;
-      var rx = Math.max(46, n.h * 0.34);
-      var ry = Math.max(66, n.h * 0.56);
-      var norm = Math.hypot((worldX - n.x) / rx, (worldY - centerY) / ry);
-      if (norm <= 1.08 && norm < bestD) {
-        bestD = norm;
-        hit = n;
-      }
-    });
-
-    if (!hit) return false;
-
-    var talkTarget = (hit.def && hit.def.talkSpot)
-      ? { x: hit.def.talkSpot[0], y: hit.def.talkSpot[1] }
-      : { x: hit.x + (worldX >= hit.x ? 78 : -78), y: Math.min(940, hit.y + 42) };
-
-    if (sid === 'town' && root.CozyWorld) {
-      var th = root.CozyWorld.townHero;
-      if (th && Math.hypot(th.x - talkTarget.x, th.y - talkTarget.y) > 95) {
-        root.CozyWorld.moveTownHero(talkTarget.x, talkTarget.y, {
-          onArrive: function () { openNeighborChat(hit, sid); }
-        });
-      } else {
-        openNeighborChat(hit, sid);
-      }
+    const sid = currentSceneId();
+    if(sid==='home' && Math.hypot((worldX-217)/155,(worldY-697)/130)<=1) {
+      performSofaRest();
       return true;
     }
-
-    if (sid === 'street' || sid === 'home') {
-      var lh = root.LifePreview && root.LifePreview.state && root.LifePreview.state.hero;
-      if (lh && Math.hypot(lh.x - talkTarget.x, lh.y - talkTarget.y) > 105) {
-        root.LifePreview.walkTo(talkTarget.x, talkTarget.y);
-        setTimeout(function () { openNeighborChat(hit, sid); }, 680);
-      } else {
-        openNeighborChat(hit, sid);
-      }
-      return true;
+    const candidates=collectSceneNpcPositions(sid,clockNow);
+    let hit=null,best=1.04;
+    for(const n of candidates){
+      const centerY=n.y-n.h*.49;
+      const norm=Math.hypot((worldX-n.x)/Math.max(35,n.h*.25),(worldY-centerY)/(n.h*.54));
+      if(norm<best){best=norm;hit=n;}
     }
-
-    var ih = root.IndoorPreview && root.IndoorPreview.state && root.IndoorPreview.state.hero;
-    if (ih && Math.hypot(ih.x - talkTarget.x, ih.y - talkTarget.y) > 105) {
-      root.IndoorPreview.walkTo(talkTarget.x, talkTarget.y);
-      setTimeout(function () { openNeighborChat(hit, sid); }, 680);
-    } else {
-      openNeighborChat(hit, sid);
-    }
+    if(!hit)return false;
+    greet(hit,sid);
     return true;
   }
 
   // Celebrate together when winning a mini-game or quest!
   if (typeof root.addEventListener === 'function') {
-    root.addEventListener('cozy:economy-updated', function () {
+    root.addEventListener('cozy:economy-updated', function (event) {
+      if(event.detail?.source==='care')return;
       var sid = currentSceneId();
       triggerEmote('hero', 'joy', 2.8, true, 16);
       collectSceneNpcPositions(sid, clockNow).forEach(function (n) {
@@ -1496,6 +1576,7 @@
     getSceneNeighbors: getSceneNeighbors,
     drawCastNeighbor: drawCastNeighbor,
     stepSocialPairs: stepSocialPairs,
-    handleWorldClick: handleWorldClick
+    handleWorldClick, people, meet, performSofaRest, closeConversation, patrolClock, waitingFor,
+    get talkTarget(){return conversationTarget();}
   };
 })(typeof window !== 'undefined' ? window : globalThis);

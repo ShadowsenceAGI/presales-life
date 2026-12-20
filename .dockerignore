@@ -11,3 +11,14 @@ tools
 *.txt
 .DS_Store
 **/__pycache__
+
+dist
+build
+tmp
+.tmp
+*.command
+.env
+.env.*
+assets/cast-b-v*/
+assets/character-study
+assets/home-design

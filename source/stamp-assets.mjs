@@ -15,7 +15,7 @@ const characterManifest='assets/v17/chars/manifest.json';
 const hasCharacters=fs.existsSync(path.join(root,characterManifest));
 for(const f of files){
  const file=path.join(root,f),old=fs.readFileSync(file,'utf8');
- const marker=hasCharacters&&['index.html','life.html'].includes(f)?` data-v17-char-manifest="${characterManifest}"`:'';
+ const marker=hasCharacters&&['index.html','life.html','motion-preview.html'].includes(f)?` data-v17-char-manifest="${characterManifest}"`:'';
  const next=old.replace(/(src|href)="([^"?]+\.(?:js|css))(?:\?[^\"]*)?"/g,(_,attr,src)=>`${attr}="${src}?v=${revision}"`)
   .replace(/<body\b([^>]*)>/,(_,attrs)=>`<body${attrs.replace(/\s+data-(?:preview-build|v17-char-manifest)="[^"]*"/g,'')} data-preview-build="${revision}"${marker}>`);
  if(check&&old!==next)throw new Error(`Stale script revision in ${f}; run node source/stamp-assets.mjs`);

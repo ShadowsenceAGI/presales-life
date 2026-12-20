@@ -22,8 +22,9 @@ function geometry(points){
  return {segments,length,screenLength,at};
 }
 function create(options={}){
- const pace=options.pace||1;
+ const requestedPace=options.pace||1;
  const height=options.height||150,scale=height/185,character=options.character||options.npc||'hero',profile=window.HeroRig.getProfile(character);
+ const pace=character==='hero' && requestedPace>1 ? requestedPace*(window.Consultant?.travelScale ?? 1) : requestedPace;
  const GAITS=window.HeroRig.gaitsFor?.(character)||window.HeroRig.gaits;
  let state={x:options.x||0,y:options.y||0,character,dir:options.dir||'NW',walking:false,gait:'walk',phase:0,speed:0,speedGround:0,distance:0,stopAge:1},plan=null,time=0,halted=null,pendingTurn=null;
  function capturePose(actor){
@@ -50,7 +51,7 @@ function create(options={}){
   const spec=GAITS[gait]||GAITS.walk,stride=spec.stride*scale,cap=stride*spec.cycles*pace,accel=cap/(pace>1?.16:.28),brake=cap/(pace>1?.18:.30);
   const phase=previous.phase||0,offset=phase*stride;
   const same=previous.walking&&previous.gait===gait;
-  const v0=same?previous.speedGround*Math.max(0,Math.cos((previous.heading||0)-g.segments[0].heading)):0;
+  const v0=(same || (window.Consultant && character==='hero' && previous.walking))?previous.speedGround*Math.max(0,Math.cos((previous.heading||0)-g.segments[0].heading)):0;
   const speeds=[Math.min(cap,v0)];
   for(let i=1;i<g.segments.length;i++){
    const dot=Math.cos(g.segments[i].heading-g.segments[i-1].heading);
@@ -76,7 +77,8 @@ function create(options={}){
    }
   }}
   const transition=oldPose?{same,phase,heading:profile.heroV7?oldPose.gait3d.heading:undefined,feet:oldPose.contacts.map((f,i)=>({x:f.x,y:f.y,lift:oldPose.gait3d.legs[i].ankle.z-oldPose.gait3d.ankleHeight,planted:f.planted,...(oldPose.npc11?{artHeading:oldPose.npc11.chains[i].artHeading}:{})}))}:null;
-  plan={...g,gait,stride,offset,phase,cap,accel,brake,duration,anchors,previous:!!oldPose,transition};halted=null;time=0;state=sample(0);return state;
+  const entryWeight=character==='hero' ? window.Consultant?.motionWeight(previous.route,previous.walking) : undefined;
+  plan={...g,gait,stride,offset,phase,cap,accel,brake,duration,anchors,entryWeight,previous:!!oldPose,transition};halted=null;time=0;state=sample(0);return state;
  }
  function sample(t){
   const p=plan,done=t>=p.duration,clipped=Math.min(t,p.duration),s=p.segments.find(s=>clipped<s.begin+s.duration)||p.segments.at(-1),u=clamp(clipped-s.begin,0,s.duration);
@@ -107,7 +109,7 @@ function create(options={}){
   // Redirects can cross north repeatedly. Pass a principal angle to all
   // eight-view renderers, including the pose captured for the next redirect.
   const heading=Math.atan2(Math.sin(blended),Math.cos(blended));
-  const route={character,pace,distance,anatomicalDistance:p.offset+distance,phaseOffset:0,startAnatomicalDistance:p.offset,startAge:p.previous?Infinity:t,stopAge,
+  const route={character,pace,distance,entryWeight:p.entryWeight,motionAge:clipped,anatomicalDistance:p.offset+distance,phaseOffset:0,startAnatomicalDistance:p.offset,startAge:p.previous?Infinity:t,stopAge,
    atAnatomical:q=>p.at(q-p.offset),headingAtAnatomical:q=>p.at(q-p.offset).heading,
    heading,vx:Math.sin(heading),vy:Math.cos(heading)*G,
    contactOverride:(index,cycle)=>p.anchors[index]?.cycle===cycle?p.anchors[index]:null,transition:p.transition?{...p.transition,age:t}:null};

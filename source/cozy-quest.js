@@ -159,8 +159,15 @@
 
   function saveState() {
     try {
-      if (root.localStorage) root.localStorage.setItem(KEY, JSON.stringify(state));
-    } catch (_) {}
+      root.localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (_) {
+      state=readState();
+      return false;
+    }
+    notify();
+    return true;
+  }
+  function notify() {
     var snap = summary();
     listeners.slice().forEach(function (fn) {
       try { fn(snap); } catch (_) {}
@@ -186,6 +193,20 @@
     return { level: cur.level, title: cur.title, xp: xp, nextXp: cur.next, pct: pct };
   }
 
+  function destination(q) {
+    const paired={q_intel_tender:['intel','tender'],q_solution_demo:['solution','demo'],q_handoff_library:['handoff','library']};
+    const pair=paired[q.id];
+    if(!pair)return q.go;
+    const target=pair.find(id=>!hasRoomStamp(state,id));
+    if(!target)return q.go;
+    const [name,station]={
+      intel:['情报站','research'],tender:['标书工坊','project'],
+      solution:['方案工坊','goal'],demo:['演示剧场','stage'],
+      handoff:['交付驿站','archive'],library:['复盘书屋','daily']
+    }[target];
+    return {page:'work',hash:'#'+target+'/'+target+'-'+station,label:'去'+name};
+  }
+
   function summary() {
     state = readState();
     var xp = computeXp(state);
@@ -207,7 +228,7 @@
         done: done,
         claimed: isClaimed,
         claimable: done && !isClaimed,
-        go: q.go
+        go: destination(q)
       };
     });
     var claimableCount = quests.filter(function (q) { return q.claimable; }).length;
@@ -228,8 +249,8 @@
     state = readState();
     var isNew = !state.stamps[stationId];
     state.stamps[stationId] = (state.stamps[stationId] || 0) + 1;
-    saveState();
-    return { newlyStamped: isNew, summary: summary() };
+    const ok=saveState();
+    return { ok, newlyStamped: ok&&isNew, summary: summary() };
   }
 
   function recordDraft(stationId, kind) {
@@ -237,9 +258,8 @@
     state = readState();
     var isNew = !state.drafts[stationId];
     state.drafts[stationId] = kind || 'save';
-    if (!state.stamps[stationId]) state.stamps[stationId] = 1;
-    saveState();
-    return { newlyDrafted: isNew, summary: summary() };
+    const ok=saveState();
+    return { ok, newlyDrafted: ok&&isNew, summary: summary() };
   }
 
   function recordLifeAction() {
@@ -256,13 +276,22 @@
     if (state.claimed[questId]) return { ok: false, error: 'already_claimed' };
     if (q.progress(state) < q.target) return { ok: false, error: 'not_complete' };
 
-    var store = lifeStore || (root.LifeStore ? root.LifeStore.create() : null);
-    if (store && typeof store.earn === 'function') {
-      var res = store.earn(q.coins, { id: q.id, mood: q.mood, energy: q.energy });
-      if (!res.ok) return res;
+    // Reserve the stamp before crediting the wallet. If either storage
+    // write fails we must not invite a duplicate claim on the next visit.
+    const store=lifeStore || root.LifeStore?.create({preserveActiveGame:true});
+    if(!store?.earn)return {ok:false,error:'no_wallet'};
+    const before=JSON.stringify(state);
+    state.claimed[questId]=Date.now();
+    try{
+      root.localStorage.setItem(KEY,JSON.stringify(state));
+      const result=store.earn(q.coins,{id:q.id,mood:q.mood,energy:q.energy});
+      if(!result.ok)throw new Error('save_failed');
+    }catch(_){
+      try{root.localStorage.setItem(KEY,before)}catch(_){}
+      state=readState();
+      return {ok:false,error:'save_failed'};
     }
-    state.claimed[questId] = Date.now();
-    saveState();
+    notify();
     return { ok: true, quest: q, coins: q.coins, mood: q.mood, energy: q.energy, summary: summary() };
   }
 

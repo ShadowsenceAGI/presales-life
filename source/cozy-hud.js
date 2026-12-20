@@ -176,7 +176,7 @@
         title: room.title + ' · ' + station.title.split(' / ')[0],
         go: function () {
           if (room !== current) indoor.enter(room.id, station.id);
-          indoor.choose(station.id);
+          else indoor.choose(station.id);
         }
       };
     }
@@ -206,6 +206,8 @@
   }
   function activateCopilot() {
     if (!PG || !(isWork ? window.IndoorPreview?.state.ready : window.LifePreview?.state.ready)) return;
+    htmlRoot.classList.remove('tools-open');
+    document.querySelector('#cozy-tools-btn')?.setAttribute('aria-expanded','false');
     var hero = isWork ? (window.IndoorPreview.state.map ? W?.townHero : window.IndoorPreview.state.hero) : window.LifePreview.state.hero;
     window.CozyScenes?.triggerAiScan(hero?.x, hero?.y);
     syncUntil = PG.activateAiBoost(60);
@@ -250,7 +252,9 @@
   // Subtle Auto-Fading Control Guide Pill + Campaign Ribbon
   var ctrlHint = document.createElement('div');
   ctrlHint.className = 'cozy-ctrl-whisper';
-  ctrlHint.textContent = 'WASD / 点击地面漫步 · 拖拽画布自由平移 · 滚轮缩放 · 按 Q 启动 AI 智脑 · 按 C 回中';
+  ctrlHint.textContent = matchMedia('(pointer:coarse)').matches
+    ? '点地面行走，拖动左下角控制方向，点目标互动'
+    : '点地面或 WASD 移动　按住 Shift 慢走　E 互动　G 动作';
   document.body.appendChild(ctrlHint);
   setTimeout(function () { ctrlHint.classList.add('is-faded'); }, 7500);
 
@@ -259,17 +263,7 @@
     campaignPill = document.createElement('button');
     campaignPill.type = 'button';
     campaignPill.className = 'cozy-campaign-pill';
-    campaignPill.onclick = function () {
-      A?.click();
-      var st = PG.campaignStatus();
-      var order = ['intel', 'solution', 'tender', 'demo', 'handoff', 'library'];
-      var nextRoom = order.find(function (id) { return !st.doneMap[id]; });
-      if (document.body.dataset.overview === 'true' && nextRoom && window.IndoorPreview) {
-        window.IndoorPreview.enter(nextRoom);
-      } else {
-        openBoard('challenge');
-      }
-    };
+    campaignPill.onclick = continueCampaign;
     document.body.appendChild(campaignPill);
   }
 
@@ -279,11 +273,12 @@
     townBarWrap.className = 'cozy-town-hotbar-wrap';
     townBarWrap.innerHTML = '<div id="town-hotbar" class="cozy-town-hotbar" aria-label="街区六大建筑快捷栏"></div>';
     document.body.appendChild(townBarWrap);
-    if (document.body.dataset.overview === 'true' && window.RoomData) {
+    if (window.RoomData) {
       var th = townBarWrap.querySelector('#town-hotbar');
       window.RoomData.rooms.forEach(function (r, idx) {
         var hb = document.createElement('button');
         hb.innerHTML = '<span class="slot-num">' + (idx + 1) + '</span>' + S.svg(r.id, 28) + '<b>' + r.title + '</b>';
+        hb.dataset.room = r.id;
         hb.title = '进入' + r.title;
         hb.onclick = function () { A?.click(); window.IndoorPreview?.enter(r.id); };
         th.appendChild(hb);
@@ -309,10 +304,12 @@
 
   var challengeHost = null;
   var boardTabs = null;
+  var notesHost=null;
   var boardMode = 'challenge'; // 'challenge' | 'workbench'
 
   if (notebook && spine) {
     document.body.appendChild(notebook);
+    notebook.setAttribute('inert','');
     var bookSpan = spine.querySelector('span');
     if (bookSpan) {
       var labelNode = bookSpan.querySelector('b');
@@ -333,13 +330,18 @@
       boardTabs = document.createElement('div');
       boardTabs.className = 'cozy-board-tabs';
       boardTabs.innerHTML =
-        '<button type="button" data-tab="challenge" class="is-active">🎮 售前实战闯关（赢星币！）</button>' +
-        '<button type="button" data-tab="workbench">📋 专业沙盘台账</button>';
+        '<button type="button" data-tab="challenge" class="is-active">项目闯关</button>' +
+        '<button type="button" data-tab="workbench">工位草稿</button>' +
+        '<button type="button" data-tab="notes">项目手记</button>';
       spine.insertAdjacentElement('afterend', boardTabs);
 
       challengeHost = document.createElement('div');
       challengeHost.className = 'cozy-challenge-host';
       boardTabs.insertAdjacentElement('afterend', challengeHost);
+      notesHost=document.createElement('div');
+      notesHost.className='project-book';
+      notesHost.hidden=true;
+      challengeHost.insertAdjacentElement('afterend',notesHost);
 
       var dlg = document.querySelector('.game-column > .dialogue');
       var rsw = document.querySelector('.game-column > .room-switch');
@@ -351,8 +353,18 @@
         if (!b) return;
         A?.click();
         setBoardTab(b.dataset.tab);
+        notebook.scrollTop=0;
       });
     }
+  }
+
+  function continueCampaign() {
+    var status = PG.campaignStatus();
+    var target = status.next?.id || 'library';
+    if (window.IndoorPreview.state.map || window.IndoorPreview.currentRoom.id !== target) {
+      window.IndoorPreview.enter(target);
+    }
+    openBoard('challenge');
   }
 
   function setBoardTab(tab) {
@@ -360,13 +372,22 @@
     if (notebook) notebook.dataset.boardMode = tab;
     if (!isWork || !challengeHost || !workbenchEl) return;
     var isOverview = document.body.dataset.overview === 'true';
+    if(isOverview && tab==='challenge'){continueCampaign();return;}
     if (boardTabs) {
-      boardTabs.style.display = isOverview ? 'none' : 'flex';
+      boardTabs.querySelector('[data-tab=workbench]').textContent=isOverview?'街区地图':'工位草稿';
+      boardTabs.style.display='flex';
+      notebook.dataset.overview = String(isOverview);
       boardTabs.querySelectorAll('button').forEach(function (b) {
         b.classList.toggle('is-active', b.dataset.tab === tab);
+        b.setAttribute('aria-pressed',b.dataset.tab===tab);
       });
     }
-    if (isOverview) {
+    notesHost.hidden=tab!=='notes';
+    if(tab==='notes') {
+      challengeHost.hidden=true;
+      workbenchEl.hidden=true;
+      window.ProjectNotes.render(notesHost);
+    } else if (isOverview) {
       challengeHost.hidden = true;
       workbenchEl.hidden = false;
     } else if (tab === 'challenge') {
@@ -375,7 +396,8 @@
       var rm = window.IndoorPreview?.currentRoom;
       var st = window.IndoorPreview?.currentStation;
       var hero = window.IndoorPreview?.state?.hero;
-      if (PG && rm) {
+      if (PG && rm && challengeHost.dataset.room !== rm.id) {
+        challengeHost.dataset.room = rm.id;
         PG.mount(challengeHost, rm, st, { heroX: hero?.x, heroY: hero?.y });
       }
     } else {
@@ -384,26 +406,45 @@
     }
   }
 
+  var focusBeforeBoard;
   function openBoard(preferredTab) {
+    window.CozyActing?.closeConversation?.();
+    if (!htmlRoot.classList.contains('board-open')) focusBeforeBoard = document.activeElement;
+    htmlRoot.classList.remove('tools-open');
+    document.querySelector('#cozy-tools-btn')?.setAttribute('aria-expanded','false');
+    window.CozyActing?.closeActionWheel?.();
     A?.click();
     if (isWork) {
       setBoardTab(preferredTab || (document.body.dataset.overview === 'true' ? 'workbench' : 'challenge'));
     }
     closeBrief();
     htmlRoot.classList.add('board-open');
+    notebook.setAttribute('role','dialog');
+    notebook.setAttribute('aria-modal','true');
+    notebook.removeAttribute('inert');
+    notebook.scrollTop=0;
+    const content=notebook.querySelector('.life-panel,.cozy-challenge-host:not([hidden]),.project-book:not([hidden]),#workbench:not([hidden])');
+    if(content)content.scrollTop=0;
+    closeBoardBtn.focus({preventScroll:true});
   }
 
+  function closeBoardIfOpen(){
+    if(htmlRoot.classList.contains('board-open'))closeBoard();
+  }
   function closeBoard() {
     A?.click();
     htmlRoot.classList.remove('board-open');
+    notebook?.setAttribute('inert','');
+    if (focusBeforeBoard?.isConnected) focusBeforeBoard.focus({preventScroll:true});
   }
 
   boardBackdrop.onclick = closeBoard;
-  document.querySelector('#cozy-open-board-btn')?.addEventListener('click', function () { openBoard(); });
+  window.addEventListener('cozy:close-board',closeBoard);
+  document.querySelector('#cozy-open-board-btn')?.addEventListener('click', function () { openBoard('workbench'); });
   document.querySelector('#cozy-play-slot')?.addEventListener('click', function () {
     if (isWork && document.body.dataset.overview === 'true') {
-      // On Town Overview, clicking 闯关 enters the first uncompleted building or opens fast-travel board!
-      openBoard('workbench');
+      if (PG) continueCampaign();
+      else openBoard('workbench');
     } else {
       openBoard('challenge');
     }
@@ -412,11 +453,12 @@
   // Close Town fast-travel board automatically when clicking a building inside it!
   notebook?.addEventListener('click', function (e) {
     if (e.target.closest('.map-room')) {
-      htmlRoot.classList.remove('board-open');
+      closeBoard();
     }
   });
 
   window.addEventListener('cozy:open-caseboard', function (e) {
+    if(e.detail?.reset && challengeHost)delete challengeHost.dataset.room;
     openBoard(e.detail?.mode || 'challenge');
   });
   window.addEventListener('cozy:open-lifepanel', function () {
@@ -489,6 +531,12 @@
         window.LifePreview?.refreshHud?.();
         syncEconomyHud();
         renderQuestModal();
+      }else {
+        const msg=document.createElement('p');
+        msg.setAttribute('role','alert');
+        msg.textContent=res.error==='already_claimed'?'已在其他页面领取。':'本次未入账，请检查浏览器存储后重试。';
+        renderQuestModal();
+        questModal.querySelector('.cozy-quest-body').prepend(msg);
       }
       return;
     }
@@ -499,10 +547,17 @@
       A?.click();
       questModal.close();
       if (q.go.page === 'work') {
-        if (isWork) location.hash = q.go.hash;
+        if (isWork) {
+          closeBoardIfOpen();
+          const [id,station]=q.go.hash.slice(1).split('/');
+          if(id==='town')window.IndoorPreview.town();
+          else if(!window.IndoorPreview.state.map&&window.IndoorPreview.currentRoom.id===id)
+            window.IndoorPreview.choose(station);
+          else window.IndoorPreview.enter(id,station);
+        }
         else location.href = 'index.html' + q.go.hash;
       } else {
-        if (isLife) location.hash = q.go.hash;
+        if (isLife) {closeBoardIfOpen();window.LifePreview.enter(q.go.hash.slice(1))}
         else location.href = 'life.html' + q.go.hash;
       }
     }
@@ -556,12 +611,18 @@
     }
     if (campaignPill && PG) {
       var cs = PG.campaignStatus();
-      if (cs.allDone && !cs.jackpotClaimed) {
-        campaignPill.innerHTML = '🏆 <b>六馆全通关！点击签单领 +120✦</b>';
-        campaignPill.classList.add('is-jackpot');
-      } else {
-        campaignPill.classList.remove('is-jackpot');
-        campaignPill.innerHTML = '📜 客户签单主线 <b>' + cs.doneCount + ' / ' + cs.total + '</b>' + (cs.jackpotClaimed ? ' · 🏆已签单' : '');
+      const step = cs.next;
+      const tasks = {intel:'核实客户线索',tender:'核对投标红线',solution:'设计试点方案',demo:'演练客户答辩',handoff:'确认交付边界',library:'整理项目复盘'};
+      const title = step ? tasks[step.id] : cs.jackpotClaimed ? '查看项目复盘' : '签单领取 120 星币';
+      const stages = window.RoomData.rooms.map(r=>'<i class="'+(cs.doneMap[r.id]?'done':r.id===step?.id?'next':'')+'"></i>').join('');
+      campaignPill.classList.toggle('is-jackpot',cs.allDone && !cs.jackpotClaimed);
+      campaignPill.innerHTML = '<img alt="" data-star-portrait src="'+(window.V17SpriteRig?.portraitUrl?.('hero')||'assets/v17/portraits/hero-v110.png')+'"><span class="mission-copy">' +
+        '<small>星桥科技 <em>'+cs.doneCount+' / '+cs.total+'</em></small><b>'+title+' <span>›</span></b>' +
+        '<span class="mission-progress" aria-hidden="true">'+stages+'</span></span>';
+      campaignPill.title = step ? '继续项目 · '+step.title : title;
+      for(const hb of document.querySelectorAll('#town-hotbar [data-room]')){
+        hb.classList.toggle('is-stamped',!!cs.doneMap[hb.dataset.room]);
+        hb.classList.toggle('is-next',step?.id===hb.dataset.room);
       }
     }
   }
@@ -585,14 +646,14 @@
   document.querySelector('#cozy-cam-btn')?.addEventListener('click', function () { A?.click(); Cam?.toggleMode(); syncCamBtn(); });
   document.querySelector('#cozy-tools-btn')?.addEventListener('click', function () {
     A?.click();
+    closeBrief();
     htmlRoot.classList.toggle('tools-open');
-    htmlRoot.classList.toggle('show-all-labels', htmlRoot.classList.contains('tools-open'));
   });
 
   // Mouse wheel smooth camera zoom!
   window.addEventListener('wheel', function (e) {
     if (htmlRoot.classList.contains('board-open') || document.querySelector('dialog[open]')) return;
-    if (!Cam) return;
+    if (!Cam || e.target.closest?.('.scene-dialogue,.cozy-action-wheel,.station-section,.cozy-town-hotbar-wrap,.street-locations,#cozy-ai-brief,.map-caption')) return;
     Cam.adjustZoom(e.deltaY < 0 ? 0.08 : -0.08);
     syncCamBtn();
   }, { passive: true });
@@ -648,8 +709,8 @@
         touchStick.moved = true;
         stickRing.hidden = false;
         var clamped = Math.min(36, dist);
-        touchStick.vx = dx / dist;
-        touchStick.vy = dy / dist;
+        touchStick.vx = dx / dist * clamped / 36;
+        touchStick.vy = dy / dist * clamped / 36;
         stickRing.querySelector('i').style.transform = 'translate(' + ((dx / dist) * clamped).toFixed(1) + 'px,' + ((dy / dist) * clamped).toFixed(1) + 'px)';
       }
     }, { passive: true });
@@ -704,6 +765,7 @@
 
   // 8. Real-Time 60fps Continuous WASD / Arrow Controller + [E] Interact + 1-9 Hotbar!
   var heldKeys = new Set();
+  var slowWalk = false;
   var MOVE_CODES = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 
   function isTypingTarget(t) {
@@ -711,17 +773,34 @@
   }
 
   document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || document.querySelector('dialog[open]')) return;
+    if (e.key === 'Tab' && htmlRoot.classList.contains('board-open')) {
+      const controls=Array.from(notebook.querySelectorAll('a[href],button:not(:disabled),input:not(:disabled),textarea,select,summary'))
+        .filter(n=>n.getClientRects().length && !n.closest('[hidden]'));
+      const first=controls[0],last=controls.at(-1);
+      if (first && (e.shiftKey && document.activeElement===first || !e.shiftKey && document.activeElement===last)) {
+        e.preventDefault(); (e.shiftKey?last:first).focus();
+      }
+      return;
+    }
     if (e.key === 'Escape' && !brief.hidden) {
       closeBrief();
       return;
     }
     if (e.key === 'Escape') {
-      window.CozyActing?.closeActionWheel?.();
+      if (document.querySelector('.cozy-action-wheel:not([hidden])')) {
+        window.CozyActing?.closeActionWheel?.();return;
+      }
+      if (htmlRoot.classList.contains('tools-open')) {
+        document.querySelector('#cozy-tools-btn').click();return;
+      }
       if (htmlRoot.classList.contains('board-open')) {
         e.preventDefault();
         closeBoard();
         return;
       }
+      const runtime = isWork ? window.IndoorPreview : window.LifePreview;
+      if (runtime?.cancelWalk?.()) e.preventDefault();
     }
     if (e.altKey || e.ctrlKey || e.metaKey || isTypingTarget(e.target)) return;
     if (htmlRoot.classList.contains('board-open') || document.querySelector('dialog[open]')) return;
@@ -736,12 +815,15 @@
       }
       return;
     }
+    if (e.key==='Shift') slowWalk=true;
     if (MOVE_CODES.has(e.code)) {
+      slowWalk=e.shiftKey;
       e.preventDefault();
       heldKeys.add(e.code);
       return;
     }
 
+    if (e.repeat) return;
     if (e.code === 'KeyF') {
       e.preventDefault();
       if (window.CozyActing) window.CozyActing.quickGreet();
@@ -765,7 +847,7 @@
       return;
     }
 
-    if (e.code === 'Tab') {
+    if (e.code === 'KeyV') {
       e.preventDefault();
       Cam?.toggleMode();
       syncCamBtn();
@@ -785,8 +867,8 @@
     }
   });
 
-  document.addEventListener('keyup', function (e) { heldKeys.delete(e.code); });
-  window.addEventListener('blur', function () { heldKeys.clear(); });
+  document.addEventListener('keyup', function (e) { heldKeys.delete(e.code); if(e.key==='Shift')slowWalk=false; });
+  window.addEventListener('blur', function () { heldKeys.clear();slowWalk=false; });
 
   var lastMovePush = 0;
   var wasDrivingMove = false;
@@ -804,14 +886,19 @@
         if (heldKeys.has('KeyD') || heldKeys.has('ArrowRight')) vx += 1;
         if (heldKeys.has('KeyW') || heldKeys.has('ArrowUp')) vy -= 1;
         if (heldKeys.has('KeyS') || heldKeys.has('ArrowDown')) vy += 1;
+        if (!vx && !vy && wasDrivingMove) {
+          wasDrivingMove=false;
+          (isWork?window.IndoorPreview:window.LifePreview)?.stopStepMove?.();
+        }
         if (vx || vy) {
           var len = Math.hypot(vx, vy);
           vx /= len;
           vy /= len;
           lastMovePush = now;
           wasDrivingMove = true;
-          if (isWork) window.IndoorPreview?.stepMove?.(vx, vy, 'run');
-          else window.LifePreview?.stepMove?.(vx, vy, 'run');
+          const gait = slowWalk || (touchStick.active && len < .66) ? 'walk' : 'run';
+          if (isWork) window.IndoorPreview?.stepMove?.(vx, vy, gait);
+          else window.LifePreview?.stepMove?.(vx, vy, gait);
         }
       }
     } else if (wasDrivingMove) {
@@ -835,10 +922,16 @@
   Q?.subscribe(syncEconomyHud);
   W?.onAmbience(syncAmbienceBtn);
   window.addEventListener('hashchange', function () {
+    syncEconomyHud();
     var homeSlot = document.querySelector('[data-cozy-home]');
     if (homeSlot) homeSlot.classList.toggle('is-active', isLife && location.hash === '#home');
   });
-  window.addEventListener('storage', syncEconomyHud);
+  window.addEventListener('storage', function (e) {
+    syncEconomyHud();
+    if (challengeHost && (!e.key || e.key.startsWith('xingxun-presales-'))) {
+      delete challengeHost.dataset.room;
+    }
+  });
 
   upgradeSatchel();
   syncAudioBtn();

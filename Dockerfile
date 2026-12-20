@@ -4,7 +4,7 @@ FROM nginx:alpine
 RUN rm -rf /usr/share/nginx/html/*
 
 # Copy static presales workbench runtime & assets
-COPY index.html life.html hero-lab.html cast-b-lab.html character-lab.html npc-lab.html /usr/share/nginx/html/
+COPY index.html life.html motion-preview.html hero-lab.html cast-b-lab.html character-lab.html npc-lab.html /usr/share/nginx/html/
 COPY 步态校准.html /usr/share/nginx/html/
 COPY assets /usr/share/nginx/html/assets
 COPY source /usr/share/nginx/html/source

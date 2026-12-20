@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var PIECES = {
     I: { color: '#69d8ff', cells: [[0,1],[1,1],[2,1],[3,1]] },
     J: { color: '#5e8dff', cells: [[0,0],[0,1],[1,1],[2,1]] },

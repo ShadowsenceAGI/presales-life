@@ -97,7 +97,33 @@ function draw(c,room,t,interaction){
  if(room.id==='intel'){c.save();c.globalAlpha=.17;plane(c,[[444,151],[487,143],[444,192]],()=>screen(c,t*.35,.4,'radar',false));c.restore();}
  if(room.id==='demo'){c.save();const active=interaction?.station==='demo-stage'&&interaction.phase!=='walking';c.globalAlpha=active?.09:.025;for(const x of [280,430,610,800]){const dx=Math.sin(t*.32+x)*50;const g=c.createLinearGradient(x,48,x+dx,340);g.addColorStop(0,'#ffe6a0');g.addColorStop(1,'#ffe6a000');poly(c,[[x-3,48],[x+3,48],[x+100+dx,340],[x-80+dx,340]],g);}c.restore();}
 }
-function overlay(c,room,t,interaction){if(!interaction?.station||!['operating','feedback'].includes(interaction.phase))return;const s=room.stations.find(s=>s.id===interaction.station),cfg=C[s.id];if(!s||!cfg)return;const age=interaction.elapsed;if(age>4.2)return;const isFeedback=interaction.phase==='feedback',label=isFeedback?({save:'演练草稿已保存',example:'示例已展开',export:'演练记录已导出'}[interaction.feedback]||'已更新'):cfg.verb;
- const x=clamp((cfg.plane[0][0]+cfg.plane[1][0])/2,160,1376),y=Math.max(65,Math.min(cfg.plane[0][1],cfg.plane[1][1])-30);c.save();c.globalAlpha=Math.min(1,age*4,Math.max(0,(4.2-age)*3));c.font='bold 19px "PingFang SC","Microsoft YaHei",sans-serif';const w=c.measureText(label).width+46;box(c,x-w/2,y-25,w,40,'rgba(67,50,36,0.28)',18);c.lineWidth=2.6;box(c,x-w/2,y-29,w,40,'#fbf4e2',18,'#433224');c.fillStyle='#433224';c.textAlign='center';c.fillText('✦ '+label,x,y-4);if(!isFeedback){box(c,x-w/2+12,y+3,w-24,5,'#e5dac0',3);box(c,x-w/2+12,y+3,(w-24)*clamp(age/4.2),5,room.color||'#e06d53',3);}c.restore();}
+// Trace the four corners on the working surface. Keep all text in the
+// dialogue so it cannot cover a face or a neighbouring desk.
+function overlay(c,room,t,interaction){
+ if(!interaction?.station || !['operating','feedback'].includes(interaction.phase))return;
+ const cfg=C[interaction.station];
+ if(!cfg || !room.stations.some(s=>s.id===interaction.station))return;
+ const age=interaction.elapsed;
+ const [a,b,d]=cfg.plane;
+ const points=[a,b,[b[0]+d[0]-a[0],b[1]+d[1]-a[1]],d];
+ c.save();
+ c.globalAlpha=.88*Math.min(1,age*4,Math.max(0,(4.2-age)*3));
+ c.lineWidth=2.6;c.lineCap=c.lineJoin='round';
+ c.shadowBlur=7;c.shadowColor='#194760';
+ c.strokeStyle=interaction.phase==='operating'?'#99fff0':'#ffdc99';
+ const inset=4+2*Math.cos(age*4);
+ for(const [i,corner] of points.entries()){
+    const [x,y]=corner;
+    c.beginPath();
+    for(const adjacent of [points[(i+1)%4],points[(i+3)%4]]){
+      const u=adjacent[0]-x,v=adjacent[1]-y;
+      const length=Math.hypot(u,v);
+      const scale=Math.min(.27,(12+inset)/length);
+      c.moveTo(x,y);c.lineTo(x+u*scale,y+v*scale);
+    }
+    c.stroke();
+ }
+ c.restore();
+}
 window.PropInteractions={catalog:C,draw,overlay,renderers,plane};
 })();

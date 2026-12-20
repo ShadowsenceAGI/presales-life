@@ -3,11 +3,12 @@
   'use strict';
 
   var TIPS = [
-    '◈ 导航：WASD / 方向键或点击地面漫步，拖拽画面自由平移，空格 / C 一键回中',
-    '◈ 智脑：按 Q 或点击右上角「AI 智脑」，触发全场景扫描与 60s +25% 算力协同增益',
-    '◈ 动作：点击主角或按 G 打开动作轮盘，按 F 快速招手问好，邻里伙伴会即时交互',
-    '◈ 闯关：进入 6 座 AI 售前工坊完成实战演练，集满 6 节点领取 120 星币签单大奖',
-    '◈ 栖息：回到「我的小家」与妈妈交谈或沙发小憩，快速恢复精神与心情状态'
+    '点击地面移动，点人物交谈。按 C 让镜头回到星澈身边。',
+    '到「设置」里给星澈换一套 Q 版形象，或在动作坊同时查看两版。',
+    '按 Q 查看下一站提示。接下来 60 秒内，闯关奖励增加 25%。',
+    '按 G 打开动作轮盘。试试朝附近的伙伴挥手，看看谁会回应你。',
+    '完成星桥科技的六站演练后，可以领取一次 120 星币的签约奖励。',
+    '去小家找妈妈聊聊，或在沙发上小憩，恢复精神和心情。'
   ];
 
   var queue = [];
@@ -101,9 +102,9 @@
             '<circle cx="44" cy="44" r="5.5" fill="#0f172a" stroke="#00e5ff" stroke-width="2.2"/>' +
           '</svg>' +
         '</div>' +
-        '<h2 class="cozy-loader-title">' + (title || 'NEXUS V17 · 正在接入星讯未来街…') + '</h2>' +
+        '<h2 class="cozy-loader-title">' + (title || '星讯未来街') + '</h2>' +
         '<div class="cozy-loader-track"><div class="cozy-loader-fill" style="width:4%"></div></div>' +
-        '<div class="cozy-loader-meta"><span class="cozy-loader-stage">初始化全息街区与神经节点</span><b class="cozy-loader-pct">4%</b></div>' +
+        '<div class="cozy-loader-meta"><span class="cozy-loader-stage">正在准备场景</span><b class="cozy-loader-pct">4%</b></div>' +
         '<p class="cozy-loader-tip">' + TIPS[tipIndex] + '</p>' +
       '</div>';
 
@@ -131,7 +132,7 @@
         clearInterval(tipTimer);
         if (fill) fill.style.width = '100%';
         if (pctEl) pctEl.textContent = '100%';
-        if (stage) stage.textContent = '全息矩阵就绪 · 欢迎来到星讯未来街！';
+        if (stage) stage.textContent = '欢迎来到星讯未来街';
         el.classList.add('done');
         el.setAttribute('aria-hidden', 'true');
         if (el.id === 'life-loading') {
@@ -184,7 +185,7 @@
     var total = critical.length;
     var done = 0;
     var onProgress = typeof opts.onProgress === 'function' ? opts.onProgress : function () {};
-    onProgress(0, total, '正在连接未来街区量子矩阵…');
+    onProgress(0, total, '正在读取街区地图…');
 
     var idx = 0;
     function worker() {
@@ -193,10 +194,10 @@
       return decodeOne(item.key, item.srcs).then(function () {
         done++;
         var stageMsg = done < total * 0.35
-          ? '正在构建全息街区渲染层…'
+          ? '正在绘制街区和房间…'
           : done < total * 0.78
-            ? '正在唤醒主角与 AI 伙伴节点…'
-            : '正在校准环境光影与 HUD 接口…';
+            ? '正在准备星澈和伙伴们的动作…'
+            : '正在布置场景…';
         onProgress(done, total, stageMsg);
         return worker();
       });
@@ -235,14 +236,14 @@
   }
 
   function isTaskReady(A, view, action) {
-    if (!A || !view || !action || action === 'idle') return true;
+    if (root.V17SpriteRig?.isConsultantReady?.() || !A || !view || !action || action === 'idle') return true;
     var v = { SW: 'SE', W: 'E', NW: 'NE' }[view] || view;
     var stem = 'rig_hero16_task_' + v + '_' + action;
     return Boolean(A[stem + '_base'] && A[stem + '_frames']);
   }
 
   function prioritizeTask(dir, action) {
-    if (!dir || !action || action === 'idle') return Promise.resolve();
+    if (root.V17SpriteRig?.isConsultantReady?.() || !dir || !action || action === 'idle') return Promise.resolve();
     var v = { SW: 'SE', W: 'E', NW: 'NE' }[dir] || dir;
     var stem = 'rig_hero16_task_' + v + '_' + action;
     return prioritize([stem + '_base', stem + '_frames', stem + '_entry']);

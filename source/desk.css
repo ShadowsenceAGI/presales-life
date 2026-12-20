@@ -1,0 +1,901 @@
+/* Project notes, individual workstations and the quick-travel map share a
+   book. Keep a single scrollable content area below the header and tabs. */
+.district-game .notebook {
+  --paper: #10233c;
+  --line: #9ec8f837;
+  --secondary: #b9cde3;
+  --copy: #eff6ff;
+  width: min(800px, calc(100vw - 24px));
+  max-height: min(92dvh, 920px);
+  background: var(--paper);
+  border-radius: 22px;
+  box-shadow: 0 24px 95px #02091355;
+  color: var(--copy);
+  font: 500 14px/1.55 var(--cozy-font);
+}
+.district-game .notebook-spine {
+  height: 54px;
+  padding-inline: 20px;
+  background: linear-gradient(128deg, #174760, #163550 65%, #192d47);
+}
+.district-game .notebook-spine > span {
+  font: 700 16px/1.3 var(--cozy-font);
+  text-shadow: none;
+}
+.notebook .cozy-board-tabs {
+  gap: 18px;
+  flex: none;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--line);
+  background: #0e2036;
+}
+.notebook .cozy-board-tabs button {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--secondary);
+  padding: 13px 8px 11px;
+  font: 600 14px/1.25 var(--cozy-font);
+}
+.notebook .cozy-board-tabs button.is-active {
+  transform: none;
+  color: #a3fff3;
+  border-color: #7de8d4;
+  background: transparent;
+}
+.district-game .notebook :is(.dialogue, .room-switch) {
+  display: none;
+}
+.district-game .notebook :is(.project-book, .wb, #workbench, .cozy-challenge-host) {
+  scrollbar-width: thin;
+  scrollbar-color: #82a9c740 transparent;
+  overscroll-behavior: contain;
+  min-height: 0;
+  scroll-padding: 16px 0 80px;
+}
+.district-game #workbench.wb {
+  border: none;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--copy);
+}
+.district-game .wb .wb__head {
+  padding: 20px 24px 12px;
+  border: 0;
+  color: var(--copy);
+  background: var(--paper);
+}
+.district-game .wb .wb__eyebrow,
+.wb__save-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: #a1c9e0;
+}
+.wb__save-state {
+  color: #9ae6d4;
+  text-align: right;
+}
+.district-game .wb .wb__title {
+  color: var(--copy);
+  font: 750 24px/1.32 var(--cozy-font);
+  text-shadow: none;
+}
+.district-game .wb .wb__intro {
+  font-size: 14px;
+  color: var(--secondary);
+}
+.district-game .wb .wb__flow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  margin: 0 24px;
+  border: 1px solid var(--line);
+  padding: 12px 0;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #183852, #1c304a);
+}
+.district-game .wb .wb__flow div {
+  display: block;
+  padding: 0 16px;
+}
+.district-game .wb .wb__flow div + div {
+  border-left: 1px solid var(--line);
+}
+.district-game .wb .wb__flow small {
+  color: #8ee9db;
+  font-weight: 650;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.district-game .wb .wb__flow b {
+  display: block;
+  color: var(--copy);
+  font: 500 13px/1.5 var(--cozy-font);
+  margin-top: 5px;
+}
+.district-game .wb .wb__body {
+  display: block;
+  background: transparent;
+  padding: 18px 24px 0;
+}
+.district-game .wb .wb__field {
+  display: block;
+  color: #c5d9ef;
+  font: 600 13px/1.5 var(--cozy-font);
+  margin: 0 0 14px;
+}
+.district-game .wb .wb__field:has([name='memo']) {
+  margin-top: 14px;
+}
+.district-game #workbench.wb :is(input:not([type='checkbox']), textarea) {
+  display: block;
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: #0b1c31;
+  margin-top: 6px;
+  font: 500 14px/1.6 var(--cozy-font);
+  color: var(--copy);
+  border: 1px solid #43617d;
+  box-shadow: inset 0 2px 4px #0001;
+}
+.district-game #workbench.wb textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+.district-game #workbench.wb textarea[name='article'] {
+  min-height: 185px;
+}
+.district-game #workbench.wb textarea[name='memo'] {
+  min-height: 70px;
+}
+.district-game #workbench.wb :is(input, textarea)::placeholder {
+  color: #8aa5bf;
+  opacity: 1;
+}
+.district-game #workbench.wb :is(input, textarea):focus {
+  outline: 2px solid #87eada;
+  outline-offset: 1px;
+}
+.district-game #workbench.wb .wb__filter {
+  margin: 0;
+}
+.wb__count,
+.wb__review-count {
+  display: block;
+  margin: 7px 0;
+  color: #9adcd6;
+  font-weight: 550;
+}
+.district-game .wb .wb__table-wrap {
+  background: #11273f;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: auto;
+}
+.district-game #workbench.wb table {
+  margin: 0;
+  color: #edf5ff;
+  min-width: 100%;
+  width: auto;
+  table-layout: auto;
+}
+.district-game .wb table :is(td, th) {
+  padding: 11px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: #dceafb;
+  text-align: left;
+}
+.district-game .wb table th {
+  background: #1c3b56;
+  color: white;
+  font-weight: 650;
+}
+.district-game .wb table td {
+  background: transparent;
+}
+.district-game .wb table tbody tr:last-child > * {
+  border-bottom: none;
+}
+.district-game .wb table tbody tr:hover {
+  background: #234560;
+}
+.district-game .wb .wb__node {
+  padding: 6px 9px;
+  background: #1e405d;
+  color: #c2e6ff;
+  border-radius: 8px;
+  min-height: 36px;
+}
+.district-game .wb .wb__node.is-active {
+  background: #92ecda;
+  color: #10334a;
+}
+.district-game .wb .wb__checks,
+.district-game .wb .wb__timeline {
+  display: grid;
+  gap: 8px;
+}
+.district-game .wb .wb__check,
+.district-game .wb .wb__step {
+  background: #182f4a;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #dceafb;
+  cursor: pointer;
+  margin: 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+}
+.district-game .wb .wb__check input {
+  width: 18px;
+  height: 18px;
+  accent-color: #8debd9;
+  flex: none;
+}
+.district-game .wb .wb__step {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.district-game .wb .wb__step small {
+  display: block;
+  font-size: 13px;
+  color: var(--secondary);
+  margin-top: 6px;
+}
+.district-game .wb :is(.wb__step.is-open, .wb__check:has(:checked)) {
+  color: #a0efdb;
+  border-color: #80e9ce9e;
+  background: #144053;
+}
+.district-game .wb .wb__example,
+.district-game .wb .wb__feedback,
+.district-game .wb .wb__detail {
+  color: #d8eaff;
+  border: 1px solid var(--line);
+  background: #1b3854;
+  border-radius: 12px;
+  font: 500 14px/1.6 var(--cozy-font);
+  padding: 12px 16px;
+  margin: 8px 0;
+}
+.district-game .wb .wb__example b {
+  color: #ffd590;
+}
+.district-game .wb .wb__example p {
+  margin: 6px 0 0;
+}
+.district-game .wb .wb__feedback[data-kind='failure'] {
+  color: #ffc3ac;
+}
+.district-game .wb .wb__actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  gap: 9px;
+  padding: 12px 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.district-game .wb .wb__button,
+.project-book :is(.book-visit, .book-export, .book-link) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--copy);
+  font: 650 14px/1.3 var(--cozy-font);
+  padding: 11px 16px;
+  min-height: 42px;
+  background: #1d3856;
+  border: 1px solid #3a5670;
+  border-radius: 12px;
+}
+.district-game .wb .wb__button--primary,
+.project-book .book-export {
+  background: #92ecda;
+  color: #0f3248;
+  border-color: #96f4e1;
+}
+.district-game .wb .wb__button:hover,
+.project-book button:hover {
+  filter: brightness(1.12);
+}
+.district-game .wb .wb__notes {
+  padding: 8px 24px 20px;
+  margin: 0;
+  color: #b5cadf;
+  font-size: 12px;
+  background: none;
+  border: 0;
+}
+.project-book {
+  padding: 18px 22px 22px;
+  overflow: auto;
+}
+.project-book-head {
+  position: relative;
+  padding: 20px;
+  border-radius: 14px;
+  background: linear-gradient(118deg, #134860, #1a3c58 60%, #25385a);
+  border: 1px solid #a3def627;
+}
+.project-book-head small {
+  color: #8be6d8;
+  letter-spacing: 0.07em;
+}
+.project-book-head h2 {
+  margin: 4px 0 0;
+  font: 750 24px/1.4 var(--cozy-font);
+}
+.project-book-head p,
+.book-card p {
+  line-height: 1.65;
+  font-size: 14px;
+  color: #d4e3f4;
+  margin: 8px 0;
+}
+.project-book-head p {
+  margin-bottom: 0;
+}
+.project-book-head button {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.project-book .book-hint {
+  color: var(--secondary);
+  margin: 14px 0;
+  font-size: 13px;
+}
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.book-card {
+  padding: 16px;
+  background: #18304b;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.book-card header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.book-card h3 {
+  font: 700 16px/1.42 var(--cozy-font);
+  margin: 0;
+}
+.book-number {
+  color: #8aefdf;
+  background: #13455b;
+  padding: 4px 7px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.book-status {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.is-complete .book-status {
+  color: #86edcb;
+}
+.project-book .book-visit {
+  margin-top: 8px;
+  min-height: 35px;
+  font-size: 13px;
+  padding: 7px 12px;
+}
+.project-book .book-entry {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.project-book .book-entry summary {
+  cursor: pointer;
+  color: #9febef;
+  font-weight: 600;
+}
+.project-book .book-entry b {
+  display: block;
+  margin-top: 9px;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.project-book .book-entry p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .district-game .notebook {
+    width: calc(100vw - 14px);
+    border-radius: 16px;
+    max-height: 94dvh;
+  }
+  .notebook .cozy-board-tabs {
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .notebook .cozy-board-tabs button {
+    font-size: 13px;
+    flex: 1;
+    padding: 12px 0 10px;
+  }
+  .district-game .notebook-spine {
+    padding-inline: 14px;
+    height: 48px;
+  }
+  .district-game .wb .wb__head {
+    padding: 14px;
+  }
+  .district-game .wb .wb__flow {
+    grid-template-columns: 1fr 1fr;
+    margin: 0 14px;
+    row-gap: 8px;
+  }
+  .district-game .wb .wb__flow div {
+    padding-inline: 10px;
+  }
+  .district-game .wb .wb__flow div:last-child {
+    grid-column: 1/-1;
+    border: 0;
+  }
+  .district-game .wb .wb__flow b {
+    margin-top: 1px;
+  }
+  .district-game .wb .wb__body {
+    padding: 14px 14px 0;
+  }
+  .district-game .wb .wb__button {
+    flex: 1;
+    padding: 9px 2px;
+    font-size: 13px;
+  }
+  .district-game .wb .wb__notes {
+    padding-inline: 14px;
+  }
+  .district-game #workbench.wb :is(input:not([type='checkbox']), textarea) {
+    font-size: 16px;
+  }
+  .project-book {
+    padding: 12px;
+  }
+  .project-book-head button {
+    position: static;
+    transform: none;
+    margin-top: 13px;
+    width: 100%;
+  }
+  .book-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Shop, inventory and home */
+.district-game .life-notebook {
+  width: min(755px, calc(100vw - 18px));
+}
+.district-game .life-notebook #life-panel {
+  background: var(--paper);
+  color: var(--copy);
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #43617d transparent;
+  overscroll-behavior: contain;
+}
+.district-game #life-panel .panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 20px 22px 15px;
+  border: 0;
+}
+.district-game #life-panel .panel-head h2,
+.district-game .life-modal > header h2 {
+  color: #effaff;
+  font: 730 22px/1.32 var(--cozy-font);
+}
+.district-game #life-panel .panel-head p {
+  color: #abc4dc;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.life-balance {
+  display: flex;
+  gap: 14px;
+  color: #c4dbed;
+  font-size: 12px;
+  padding: 10px 14px;
+  border: 1px solid #69afe52e;
+  border-radius: 13px;
+  background: #0c1f37;
+  align-items: center;
+}
+.life-balance b {
+  color: #85ead9;
+  font-weight: 650;
+  font-size: 16px;
+  padding-left: 4px;
+}
+.life-balance span:first-child b {
+  color: #ffdb88;
+}
+.district-game #life-panel .panel-body {
+  padding: 0 22px 18px;
+}
+.district-game #life-panel .panel-body p,
+.district-game .life-modal .bag-item p {
+  color: #c0d2e5;
+  line-height: 1.65;
+}
+.district-game #life-panel .panel-body .small-note {
+  font-size: 13px;
+}
+.district-game #life-panel :is(.filter-strip, .stock-tabs),
+.district-game .life-modal .bag-tabs {
+  display: flex;
+  gap: 7px;
+  margin: 0 0 14px;
+  background: none;
+}
+.district-game #life-panel .panel-body button,
+.district-game .life-modal :is(.bag-item, .stock-empty) button {
+  border-radius: 12px;
+  min-height: 40px;
+  font-weight: 650;
+  font-size: 14px;
+  padding: 10px 14px;
+}
+.district-game #life-panel :is(.filter-strip, .stock-tabs) button,
+.district-game .life-modal .bag-tabs button {
+  border: 1px solid #799aba60;
+  background: #192e49;
+  color: #bcd0e3;
+  padding: 10px 16px;
+  margin: 0;
+  font: 600 14px/1.3 var(--cozy-font);
+  border-radius: 12px;
+}
+.district-game #life-panel :is(.filter-strip, .stock-tabs) button.active,
+.district-game .life-modal .bag-tabs button.active {
+  background: #174654;
+  border-color: #5ad2be;
+  color: #a1efdf;
+}
+.district-game #life-panel .product-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.district-game #life-panel .product-card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  text-align: center;
+  min-width: 0;
+}
+.district-game #life-panel .product-card .item-art {
+  height: 100px !important;
+  display: grid;
+  place-items: center;
+}
+.product-card .on-hand {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: inline-block;
+  padding: 3px 6px;
+  border-radius: 8px;
+  font-size: 11px;
+  background: #10253de0;
+  color: #d4ecff;
+}
+.district-game #life-panel .product-card > b {
+  color: #eef6ff;
+  margin: 10px 0 5px;
+  font-size: 15px;
+}
+.district-game #life-panel .product-card small {
+  color: #b5cde7;
+  font-size: 12px;
+  white-space: normal;
+}
+.district-game #life-panel .product-card button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  color: #98f2e2;
+  text-shadow: none;
+}
+.district-game #life-panel .product-card button span {
+  color: #ffda88;
+  font-size: 15px;
+}
+.district-game #life-panel .product-card button b {
+  color: #9befda !important;
+  font-size: 13px !important;
+}
+.district-game #life-panel .panel-body button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.district-game #life-panel .panel-body button.gold,
+.district-game #life-panel .panel-body button.primary {
+  font-size: 15px;
+  color: #103247;
+  background: #91ead9;
+  border: 0;
+  box-shadow: none;
+  min-height: 46px;
+}
+.district-game #life-panel .panel-body button.gold {
+  color: #503304;
+  background: linear-gradient(125deg, #ffe39e, #ffcb70);
+}
+.district-game #life-panel .earn-more a {
+  color: #a9eee6;
+}
+.shopping-foot {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  justify-content: center;
+}
+.district-game #life-panel .shopping-foot button {
+  flex: 1;
+}
+.life-return {
+  margin-top: 14px;
+  text-align: center;
+}
+.district-game #life-panel .life-return button {
+  background: transparent;
+  color: #aed4f1;
+  border: none;
+}
+.district-game #life-panel .gacha-hero {
+  height: 164px;
+  background: radial-gradient(ellipse at center, #286087 0%, #1d3c57 48%, #142d47);
+  border: 1px solid #5c86a655;
+  border-radius: 14px;
+}
+.district-game #life-panel :is(.gacha-name, .gacha-rarity) {
+  text-align: center;
+  color: #ffe3aa;
+}
+.district-game #life-panel :is(.odds, .reward-rule) {
+  display: flex;
+  gap: 9px;
+  margin-block: 14px;
+}
+.district-game #life-panel :is(.odds > span, .reward-rule > div) {
+  padding: 14px 6px;
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+}
+.district-game #life-panel :is(.odds > span, .reward-rule > div) b {
+  display: block;
+  color: #94eee1;
+  font-size: 16px;
+}
+.district-game #life-panel .stock-empty,
+.district-game .life-modal .stock-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 22px 10px;
+}
+.district-game #life-panel .park-stop {
+  text-align: center;
+  padding: 16px;
+}
+.district-game #life-panel .park-stop h3 {
+  font-size: 19px;
+}
+.district-game #life-panel .park-stop button {
+  margin-top: 10px;
+}
+.district-game #life-panel :is(.panel-mini, .storage-summary) {
+  padding: 13px 15px;
+  color: #c7e6ff;
+  border-radius: 13px;
+  font-size: 14px;
+}
+.district-game #life-panel .stock-info small {
+  color: #afc7e2;
+}
+.district-game :is(.stock-row, .stock-empty, .bag-item, .guide-step, .bag-summary) {
+  border-radius: 14px;
+}
+.district-game .life-modal {
+  background: #10233c;
+  max-height: 92dvh;
+  border-radius: 21px;
+}
+.district-game .life-modal:not(.arcade-modal) {
+  width: min(750px, calc(100vw - 16px));
+  padding: 0;
+}
+.district-game .life-modal:not(.arcade-modal)[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.district-game .life-modal:not(.arcade-modal) > header {
+  padding: 15px 20px;
+  flex: none;
+}
+.district-game .life-modal:not(.arcade-modal) > header h2 {
+  font-size: 18px;
+}
+.district-game .life-modal .bag-tabs {
+  padding: 15px 16px 0;
+  gap: 5px;
+  flex: none;
+}
+.district-game .life-modal .bag-tabs button {
+  flex: 1;
+  white-space: nowrap;
+}
+.district-game .life-modal :is(#bag-content, #journal-content) {
+  min-height: 0;
+  overflow: auto;
+  padding: 0 16px 18px;
+  overscroll-behavior: contain;
+}
+.district-game .life-modal .bag-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.district-game .life-modal .bag-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px;
+  gap: 6px;
+}
+.district-game .life-modal .bag-item b {
+  color: white;
+  font-size: 14px;
+}
+.district-game .life-modal .bag-item p {
+  margin: 0;
+  font-size: 12px;
+}
+.district-game .life-modal .bag-item button {
+  width: 100%;
+  font-size: 13px;
+  margin-top: auto;
+}
+.district-game .life-modal .bag-item button[data-act='use'] {
+  background: #96edde;
+  color: #143751;
+}
+.district-game .life-modal .value-note {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #c0d5e7;
+}
+.district-game .life-modal .journal-row {
+  font-size: 14px;
+  border-bottom: 1px solid #42648062;
+}
+.district-game .life-modal .journal-row small {
+  color: #bed4e6;
+}
+.district-game .life-modal .journal-row > span {
+  white-space: nowrap;
+  color: #ffdb88;
+}
+.district-game :is(.life-notebook, .life-modal) #life-toast {
+  position: absolute;
+  top: 6px;
+  bottom: auto;
+  width: max-content;
+  max-width: calc(100% - 22px);
+  padding: 9px 16px;
+  font-size: 13px;
+  background: #143954;
+  color: #b8ffea;
+  border: 1px solid #70c8b5;
+  pointer-events: none;
+  text-align: center;
+}
+@media (max-width: 610px) {
+  .district-game .life-notebook {
+    max-height: 94dvh;
+  }
+  .district-game #life-panel .panel-head {
+    padding: 14px;
+  }
+  .district-game #life-panel .panel-head h2 {
+    font-size: 20px;
+  }
+  .district-game #life-panel .panel-body {
+    padding-inline: 12px;
+  }
+  .life-balance {
+    width: 100%;
+    justify-content: space-between;
+    padding: 8px 12px;
+  }
+  .district-game #life-panel .product-grid,
+  .district-game .life-modal .bag-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .district-game #life-panel .product-card {
+    padding: 8px !important;
+  }
+  .district-game #life-panel .product-card button {
+    padding: 8px 6px !important;
+  }
+  .district-game #life-panel .product-card .item-art {
+    height: 89px !important;
+  }
+  .district-game #life-panel .product-card .on-hand {
+    top: 9px;
+    right: 9px;
+  }
+  .district-game #life-panel .product-card small {
+    font-size: 11px;
+  }
+  .district-game #life-panel .stock-row {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 6px;
+  }
+  .district-game #life-panel .stock-actions {
+    display: flex;
+    gap: 6px;
+    grid-column: 1/-1;
+  }
+  .district-game #life-panel .stock-actions button {
+    flex: 1;
+  }
+  .district-game .life-modal .bag-tabs {
+    padding: 10px 8px 0;
+  }
+  .district-game .life-modal .bag-tabs button {
+    padding: 9px 2px;
+    font-size: 12px;
+  }
+  .district-game .life-modal :is(#bag-content, #journal-content) {
+    padding: 0 10px 12px;
+  }
+  .district-game .life-modal .bag-item {
+    padding: 10px;
+  }
+  .district-game .life-modal .bag-item p {
+    font-size: 11px;
+  }
+  .district-game #life-panel .reward-rule > div b {
+    font-size: 14px;
+  }
+  .district-game :is(.life-notebook, .life-modal) #life-toast {
+    font-size: 12px;
+    padding: 9px 10px;
+    max-width: calc(100% - 72px);
+  }
+}
