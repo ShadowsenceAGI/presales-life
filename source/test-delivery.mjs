@@ -45,7 +45,17 @@ for (const entry of pages) {
 }
 for (const file of ['README.md', 'README.en.md', 'README.ja.md', 'CONTRIBUTING.md', 'DESIGN.md']) {
   const md = text(file);
-  if (file.startsWith('README')) assert(md.includes('v' + pkg.version), 'Version in ' + file);
+  if (file.startsWith('README')) {
+    const tag = 'v' + pkg.version;
+    const download = pkg.homepage.split('#')[0] + '/releases/download/' + tag + '/';
+    for (const asset of [
+      'presales-life-' + tag + '.zip',
+      'presales-life-' + tag + '.zip.sha256',
+      'presales-life-tour.mp4',
+    ])
+      assert(md.includes('](' + download + asset + ')'), file + ' should link to ' + asset);
+    assert(md.includes('/releases/tag/' + tag + ')'), 'Release notes in ' + file);
+  }
   for (const [, link] of md.matchAll(/(?:\]\(|<img\b[^>]*?src=")([^)"\s]+)/gi)) {
     if (/^(?:https?:|mailto:|#)/.test(link)) continue;
     local(decodeURIComponent(link.split(/[?#]/)[0]));

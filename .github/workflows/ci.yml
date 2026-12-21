@@ -20,6 +20,7 @@ jobs:
           node-version: 22
       - name: Check the portable game before installing development tools
         run: |
+          test -s docs/demo/presales-life-tour.mp4
           npm test
           npm run test:server
       - name: Check the painted cast and home scene
@@ -32,3 +33,11 @@ jobs:
           cd dist
           sha256sum -c *.zip.sha256
           unzip -tq *.zip
+      - name: Smoke test the image before release
+        run: |
+          set -euo pipefail
+          docker build -t presales-life:check .
+          container=$(docker run --rm -d -p 127.0.0.1:18796:80 presales-life:check)
+          trap 'docker stop "$container" >/dev/null' EXIT
+          curl --retry 6 --retry-connrefused --fail --silent --show-error http://127.0.0.1:18796/ -o "$RUNNER_TEMP/home"
+          cmp "$RUNNER_TEMP/home" index.html

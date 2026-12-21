@@ -2,56 +2,69 @@
 
 # 售前人生 · 星讯未来街
 
-**大促要来了，客户说「客服太慢，想上 AI」。第一次拜访，你会带上哪三条证据？**
+**在未来街区，体验 AI 售前全流程。**
 
 简体中文 · [English](README.en.md) · [日本語](README.ja.md)
 
-[马上开玩](#马上开玩) · [第一单怎么玩](#第一单怎么玩) · [人物和操作](#人物和操作) · [存档与排错](#存档与排错) · [参与开发](CONTRIBUTING.md)
+**[下载 v1.1.0](https://github.com/ShadowsenceAGI/presales-life/releases/download/v1.1.0/presales-life-v1.1.0.zip)** · [▶ 实机 32 秒](https://github.com/ShadowsenceAGI/presales-life/releases/download/v1.1.0/presales-life-tour.mp4) · [版本说明](https://github.com/ShadowsenceAGI/presales-life/releases/tag/v1.1.0)
 
-<img src="docs/images/v110-city.jpg" width="100%" alt="星讯未来街实机画面。星澈站在工作街中央，左上角显示项目目标，底栏通往六个房间。">
+<a href="https://github.com/ShadowsenceAGI/presales-life/releases/download/v1.1.0/presales-life-tour.mp4"><img src="docs/images/v110-stage.jpg" width="100%" alt="经典 Q 版星澈在演示剧场向观众挥手。点击下载 32 秒实机演示。"></a>
 
-**v1.1.0 本地预览**　·　浏览器游戏　·　单人游玩　·　[更新日志](CHANGELOG.md)　·　[MIT](LICENSE)
+[启动](#马上开玩) · [首单攻略](#第一单怎么玩) · [操作](#人物和操作) · [存档](#存档与排错) · [贡献](CONTRIBUTING.md)
 
 </div>
 
-你是售前工程师星澈。走进街边的六个房间，和同事一起做完一单虚构的客服升级项目。可以直接闯关，也可以坐下来写一份需求清单、准备演示，最后把自己的项目手记带走。
+大促在即，星桥科技想用 AI 缩短客服排队时间。工单数据、客户反馈、同事转述摆在面前，**第一次拜访，你会带上哪三条证据？**
+
+你扮演售前工程师星澈，在 **6 个房间**里找同事、核对标书、上台应对追问。想动手做一份方案，可以在 **34 个工位**边练边写，最后把草稿和通关要点导出为 Markdown 手记。下班后还能去生活街逛逛，或回家布置收藏柜。
 
 ## 马上开玩
 
-准备好 [Node.js](https://nodejs.org/)（建议 22 或更高版本）和现代浏览器。**游玩无需安装 npm 依赖、注册账号或配置模型密钥。**
+1. 准备现代浏览器和 [Node.js](https://nodejs.org/)（推荐 22 或更高版本）。无需注册、配置模型密钥或运行 `npm install`。
+2. [下载完整游戏 ZIP](https://github.com/ShadowsenceAGI/presales-life/releases/download/v1.1.0/presales-life-v1.1.0.zip)（约 310 MiB），**全部解压到新目录**。打开能看到 `package.json` 的文件夹。
+3. 按系统启动游戏。浏览器打开后，点工作街右下角的 **继续项目**。
 
-| 手上的文件 | 启动方式 |
+| 系统 | 启动方式 |
 | --- | --- |
-| Windows 压缩包 | 完整解压，双击 `启动游戏.cmd` |
-| macOS 压缩包 | 完整解压，双击 `启动游戏.command`。若系统未直接打开，可用下面的终端命令 |
-| 已有源码，或使用 Linux | 在含 `package.json` 的目录打开终端，运行 `npm start` |
+| Windows | 双击 `启动游戏.cmd` |
+| macOS | 双击 `启动游戏.command`，也可在该目录的终端运行 `npm start` |
+| Linux | 在该目录打开终端，运行 `npm start` |
 
-```sh
-npm start
-```
+**游玩时保留启动窗口。** 若浏览器没有自动打开，请用窗口里的地址，通常是 [本机工作街](http://127.0.0.1:18796/index.html#town)。端口占用时地址会变。下面的本机链接需在游戏启动后使用。退出时按 `Ctrl+C`。
 
-浏览器通常会自动打开 [工作街](http://127.0.0.1:18796/index.html#town)。启动窗口会显示实际地址，默认端口占用时会顺延。**游玩时保留窗口**，退出时按 `Ctrl+C`。本地链接要在启动游戏后才能用。
-
-> 这里介绍的是当前分支的 v1.1.0。下载公开版本前，先在 [GitHub Releases](https://github.com/ShadowsenceAGI/presales-life/releases) 核对版本号。旧版压缩包的菜单和人物会有差异。
+> **从 v1.0.0 升级**　先关闭旧版启动窗口，再启动新目录里的游戏。用原来的浏览器、地址和端口，就能接续项目进度和背包。新玩家默认使用经典 Q 版，已选过其他形象的玩家可以在 **设置 → 星澈的形象** 里切换。
 
 <details>
-<summary>从源码启动、指定端口或使用 Docker</summary>
+<summary>查看开场画面和任务入口</summary>
 
-获取公开主分支，或直接进入你已有的工程目录。公开主分支的版本取决于当前发布进度。
+![工作街实机画面。左上角显示下一步，右下角的「继续项目」打开当前关卡，底栏通往六个房间。](docs/images/v110-city.jpg)
+
+左上角是当前任务，右下角可以继续项目。想先自由探索，点底栏任一房间即可。
+
+</details>
+
+<details>
+<summary>校验下载、从源码启动或使用 Docker</summary>
+
+把 [SHA-256 校验文件](https://github.com/ShadowsenceAGI/presales-life/releases/download/v1.1.0/presales-life-v1.1.0.zip.sha256) 与 ZIP 放在同一目录。macOS 可执行 `shasum -a 256 -c presales-life-v1.1.0.zip.sha256`。Windows PowerShell 可用 `Get-FileHash .\presales-life-v1.1.0.zip -Algorithm SHA256` 与校验文件对照。
+
+**从源码运行 v1.1.0**
 
 ```sh
-git clone https://github.com/ShadowsenceAGI/presales-life.git
+git clone --depth 1 --branch v1.1.0 https://github.com/ShadowsenceAGI/presales-life.git
 cd presales-life
 npm start
 ```
 
-无需弹出浏览器时，可以指定本机端口。若要自动分配可用端口，使用 `--port 0`。
+无需自动打开浏览器时，运行 `node tools/serve.mjs --no-open --port 18796`。用 `--port 0` 可自动选择空闲端口。
+
+**Docker 启动**
 
 ```sh
-node tools/serve.mjs --no-open --port 18796
+docker run --rm -p 127.0.0.1:8080:80 ghcr.io/shadowsenceagi/presales-life:1.1.0
 ```
 
-也可以在当前源码目录构建本地镜像，随后打开 [容器内的工作街](http://127.0.0.1:8080/index.html#town)。
+在浏览器打开 [容器内的工作街](http://127.0.0.1:8080/index.html#town)。如果镜像仓库要求登录，也可在解压目录直接构建。
 
 ```sh
 docker build -t presales-life:local .
@@ -64,13 +77,15 @@ docker run --rm -p 127.0.0.1:8080:80 presales-life:local
 
 1. 在工作街点击右下角 **继续项目**，或点左上角的星桥科技任务卡。先读客户目标。
 2. 在情报站点选三张线索卡，点击 **锁定研判结果**。判断时看信息来自哪里、发生在什么时候、能不能复查。卡住了可以点 **NOVA-AI 辅助研判**。
-3. 看每张卡的理由，按结果页的 **继续** 去下一站。六站都完成后，记得领取一次性的 **120 星币**签约奖励。
+3. 看每张卡的理由，按结果页的 **继续** 去下一站。六站都完成后，记得领取一次性的 **120 星币** 签约奖励。
 
 | 第一站 · 选证据 | 第四站 · 客户当场追问 |
 | --- | --- |
 | ![首关的六张线索卡，已选一张](docs/images/v110-clue.jpg) | ![演示剧场中的客户追问和可选应答](docs/images/v110-demo.jpg) |
 
-| 地点 | 这次要做的判断 | 第一次通过 |
+### 六站任务与奖励
+
+| 地点 | 这次要做的判断 | 首次通关基础奖励 |
 | --- | --- | ---: |
 | 情报站 | 哪些线索值得带去拜访？ | 30 星币 |
 | 标书工坊 | 哪些要求需要澄清或确认授权？ | 35 星币 |
@@ -79,7 +94,11 @@ docker run --rm -p 127.0.0.1:8080:80 presales-life:local
 | 交付驿站 | 材料、风险、责任人和复测安排齐了吗？ | 30 星币 |
 | 复盘书屋 | 哪些经验能带到下一个项目？ | 25 星币 |
 
-**想自己写方案？** 关掉手册，点房间底部的工位。星澈会走到对应的桌子旁。等伙伴开口，点 **打开工作台 → 工位草稿**，查看示例，改写自己的内容，点 **保存草稿**。在 **项目手记** 里可以回到原工位，或把已保存的文字和通关要点一起导出为 Markdown。34 个工位的印章和六站的通关进度分别记录。
+### 留下一份自己的方案
+
+1. 关掉手册，点房间底部的工位。星澈会走到桌旁，和负责这项工作的伙伴交谈。
+2. 点 **打开工作台 → 工位草稿 → 查看示例**，写下自己的判断，再点 **保存草稿**。比如在情报站记下「复查近七天排队时长，按渠道拆分高峰时段」。
+3. 打开 **项目手记**，可以回到原工位继续写，也可以导出已保存的文字和通关要点。工位印章与六站通关进度分别记录。
 
 | 房间里的互动 | 休息一下 |
 | --- | --- |
@@ -91,7 +110,7 @@ docker run --rm -p 127.0.0.1:8080:80 presales-life:local
 
 ![新骨架实机演示。星澈沿海滨步道起步、加速、收步、挥手、折返和翻阅手账。](docs/images/v110-motion.webp)
 
-星澈首次登场使用圆脸、大头的 **经典 Q 版**。在 **设置 → 星澈的形象** 可以换成身形较修长的「轻盈 Q 版」。游戏会记住你的选择。要换回默认形象，启动后点 [用经典 Q 版进入工作街](http://127.0.0.1:18796/index.html?look=classic#town)，保留原有进度。
+星澈有两套身形和各自的步幅。喜欢圆脸、大头，选 **经典 Q 版**。偏好修长比例，选 **轻盈 Q 版**。启动后也可以直接点 [用经典 Q 版进入工作街](http://127.0.0.1:18796/index.html?look=classic#town)，保留原有进度。
 
 在 [人物图鉴](http://127.0.0.1:18796/character-lab.html) 中可以放大五向原画。打开 [动作坊](http://127.0.0.1:18796/motion-preview.html) 可切换 13 位人物、查看八个朝向，或在 [两版同屏](http://127.0.0.1:18796/motion-preview.html?mode=duo) 下放慢速度，用左右键逐帧比较。橙色虚线估算重心投影，绿色标出脚底接触位置。
 
@@ -116,4 +135,4 @@ docker run --rm -p 127.0.0.1:8080:80 presales-life:local
 
 运行 `npm test` 可验证项目、房间路线、人物动作和生活区。需要像素检查时再运行 `npm ci` 和 `npm run test:render`。修改脚本和样式后，用 `npm run stamp:assets` 更新入口文件。
 
-[贡献指南](CONTRIBUTING.md) · [反馈问题](https://github.com/ShadowsenceAGI/presales-life/issues/new/choose) · [安全反馈](SECURITY.md) · [行为准则](CODE_OF_CONDUCT.md)
+[贡献指南](CONTRIBUTING.md) · [反馈问题](https://github.com/ShadowsenceAGI/presales-life/issues/new/choose) · [安全反馈](SECURITY.md) · [行为准则](CODE_OF_CONDUCT.md) · [更新日志](CHANGELOG.md) · [MIT 许可](LICENSE)

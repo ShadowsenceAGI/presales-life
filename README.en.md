@@ -2,50 +2,69 @@
 
 # Presales Life · Xingxun Future Street
 
-**A customer wants AI to shorten support queues before a sales event. Which three pieces of evidence would you bring to the first meeting?**
+**Pitch an AI support upgrade, from the first meeting to handoff.**
 
 [简体中文](README.md) · English · [日本語](README.ja.md)
 
-[Play locally](#play-locally) · [Your first deal](#your-first-deal) · [Controls](#controls) · [Saves and help](#saves-and-help) · [Contribute](CONTRIBUTING.md)
+**[Download v1.1.0](https://github.com/ShadowsenceAGI/presales-life/releases/download/v1.1.0/presales-life-v1.1.0.zip)** · [▶ 32s demo](https://github.com/ShadowsenceAGI/presales-life/releases/download/v1.1.0/presales-life-tour.mp4) · [Notes](https://github.com/ShadowsenceAGI/presales-life/releases/tag/v1.1.0)
 
-<img src="docs/images/v110-city.jpg" width="100%" alt="Work Street in the browser. The project card is at the top left and the six destinations are along the bottom.">
+<a href="https://github.com/ShadowsenceAGI/presales-life/releases/download/v1.1.0/presales-life-tour.mp4"><img src="docs/images/v110-stage.jpg" width="100%" alt="Xingche waves from the demo stage. Download a 32-second gameplay recording."></a>
 
-**v1.1.0 local preview** · Single player · Chinese interface · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
+[Play](#play-locally) · [First deal](#your-first-deal) · [Controls](#controls) · [Saves](#saves-and-help) · [Dev](CONTRIBUTING.md)
 
 </div>
 
-Play as Xingche, a presales engineer preparing a customer support upgrade for the fictional company Starbridge. Meet your colleagues, answer live questions and check what the implementation team needs. You can also use the 34 workstations to draft and export your own project notes.
+A major sale is coming up. Starbridge wants to use AI to shorten its customer support queues. **Which three pieces of evidence would you bring to the first meeting?**
+
+Play as Xingche, a presales engineer. Visit six rooms, check requirements, give a demo and handle follow-up questions. Use 34 workstations to draft your proposal and take your notes home as Markdown. After work, explore the shops or decorate your apartment. **The game interface is in Simplified Chinese.**
 
 ## Play locally
 
-Use a modern browser and [Node.js](https://nodejs.org/) (22 or newer recommended). The game runs without an account, an API key or an npm install.
+1. Get a modern browser and [Node.js](https://nodejs.org/) (22 or newer recommended). You can play without an account, a model API key or `npm install`.
+2. [Download the game ZIP](https://github.com/ShadowsenceAGI/presales-life/releases/download/v1.1.0/presales-life-v1.1.0.zip) (about 310 MiB). Extract the entire archive into a new folder. Open the directory containing `package.json`.
+3. Start the game using the table below, then click **继续项目** (Continue project) at the bottom right of Work Street.
 
-- **Windows** — Extract the whole ZIP and double-click `启动游戏.cmd`.
-- **macOS** — Extract the whole ZIP and double-click `启动游戏.command`. The terminal command below also works.
-- **Linux or a source checkout** — Open a terminal in the folder containing `package.json` and run
+| System | Start the game |
+| --- | --- |
+| Windows | Double-click `启动游戏.cmd` |
+| macOS | Double-click `启动游戏.command` or run `npm start` in Terminal from this folder |
+| Linux | Run `npm start` in this folder |
 
-```sh
-npm start
-```
+Keep the terminal open. If the browser doesn't open automatically, use the address shown in the terminal, usually [Work Street](http://127.0.0.1:18796/index.html#town). The port may change if it is busy. The local links in this guide require the game to be running. Press `Ctrl+C` to stop it.
 
-Keep the terminal open. Visit [Work Street](http://127.0.0.1:18796/index.html#town) if the browser doesn't open automatically. If the default port is busy, use the address printed in the terminal instead. Stop the server with `Ctrl+C`.
-
-> This guide covers the v1.1.0 preview in this checkout. Check the tag on [GitHub Releases](https://github.com/ShadowsenceAGI/presales-life/releases) before downloading a public build. Earlier builds have different artwork and menus.
+> **Upgrading from v1.0.0?** Stop the old server first. Start the new copy using the same browser, address and port to keep your progress and inventory. New players start with the classic chibi design. Existing players can switch under **设置 → 星澈的形象**.
 
 <details>
-<summary>Public source, custom ports and Docker</summary>
+<summary>Where to find the first mission</summary>
 
-Clone the public branch or use a local checkout. The latest public branch can differ from this preview.
+![Work Street, with the project card at the top left and Continue project at the bottom right](docs/images/v110-city.jpg)
+
+The card shows your next objective. Use the bottom bar to explore any room at your own pace.
+
+</details>
+
+<details>
+<summary>Verify your download, run from source or use Docker</summary>
+
+Keep the [checksum file](https://github.com/ShadowsenceAGI/presales-life/releases/download/v1.1.0/presales-life-v1.1.0.zip.sha256) beside the ZIP. On macOS, run `shasum -a 256 -c presales-life-v1.1.0.zip.sha256`. In Windows PowerShell, compare the output of `Get-FileHash .\presales-life-v1.1.0.zip -Algorithm SHA256` with the file.
+
+**Run v1.1.0 from source**
 
 ```sh
-git clone https://github.com/ShadowsenceAGI/presales-life.git
+git clone --depth 1 --branch v1.1.0 https://github.com/ShadowsenceAGI/presales-life.git
 cd presales-life
 npm start
 ```
 
 To suppress automatic browser launch, run `node tools/serve.mjs --no-open --port 18796`. Use `--port 0` to request a free port.
 
-To build from the files on disk, run these commands and visit [the local container](http://127.0.0.1:8080/index.html#town).
+**Docker**
+
+```sh
+docker run --rm -p 127.0.0.1:8080:80 ghcr.io/shadowsenceagi/presales-life:1.1.0
+```
+
+Visit [Work Street on port 8080](http://127.0.0.1:8080/index.html#town). If the registry requires a login, you can also build from the extracted files.
 
 ```sh
 docker build -t presales-life:local .
@@ -64,7 +83,9 @@ docker run --rm -p 127.0.0.1:8080:80 presales-life:local
 | --- | --- |
 | ![Clues with one selected](docs/images/v110-clue.jpg) | ![A live demo question with three possible responses](docs/images/v110-demo.jpg) |
 
-| Stage | Decision | First win |
+### Six stages and rewards
+
+| Stage | Decision | Base coins on first win |
 | --- | --- | ---: |
 | 情报站 · Discovery | Which signals can you verify before the visit? | 30 |
 | 标书工坊 · Tender review | What needs clarification or formal approval? | 35 |
@@ -73,7 +94,9 @@ docker run --rm -p 127.0.0.1:8080:80 presales-life:local
 | 交付驿站 · Handoff | Who owns each risk and when will they retest? | 30 |
 | 复盘书屋 · Retrospective | What can the next team reuse? | 25 |
 
-**Write your own plan.** Close the manual, enter a room and select a workstation along the bottom. Once Xingche arrives, click **打开工作台 → 工位草稿**. Try **查看示例**, add a next step and use **保存草稿** to save. Open **项目手记** to revisit a station or download your saved notes and completed stage summaries as Markdown. Workstation visits and challenge wins count separately.
+### Draft your own proposal
+
+Close the manual, enter a room and select a workstation along the bottom. Once Xingche arrives, click **打开工作台 → 工位草稿**. Try **查看示例**, add a next step and use **保存草稿** to save. Open **项目手记** to revisit a station or download your saved notes and completed stage summaries as Markdown. Workstation visits and challenge wins count separately.
 
 | Demo room | Home |
 | --- | --- |
@@ -110,4 +133,4 @@ NOVA uses local rules and game progress for hints. Its 60-second bonus adds 25% 
 
 Run `npm test` for the core suite. For pixel checks, run `npm ci` and then `npm run test:render`. Refresh the HTML asset stamps with `npm run stamp:assets` after script or style changes.
 
-[Developer guide](CONTRIBUTING.md) · [Issues](https://github.com/ShadowsenceAGI/presales-life/issues/new/choose) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+[Developer guide](CONTRIBUTING.md) · [Issues](https://github.com/ShadowsenceAGI/presales-life/issues/new/choose) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)

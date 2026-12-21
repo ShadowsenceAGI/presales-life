@@ -43,6 +43,7 @@ jobs:
         run: |
           npm test
           npm run test:server
+          test -s docs/demo/presales-life-tour.mp4
           npm ci --ignore-scripts --no-audit --no-fund
           npm run test:render
           npm run package:local
@@ -62,15 +63,25 @@ jobs:
           files: |
             dist/*.zip
             dist/*.zip.sha256
+            docs/demo/presales-life-tour.mp4
           body: |
-            在星讯未来街完成一单客服升级项目，整理自己的售前手记。
+            **[下载完整游戏 ZIP](https://github.com/${{ github.repository }}/releases/download/${{ steps.meta.outputs.tag }}/presales-life-${{ steps.meta.outputs.tag }}.zip)** · [32 秒实机演示](https://github.com/${{ github.repository }}/releases/download/${{ steps.meta.outputs.tag }}/presales-life-tour.mp4) · [SHA-256](https://github.com/${{ github.repository }}/releases/download/${{ steps.meta.outputs.tag }}/presales-life-${{ steps.meta.outputs.tag }}.zip.sha256)
 
-            - 在设置中切换两套 Q 版星澈，用动作坊查看伙伴们的走跑与互动。
-            - 从工作街右下角继续项目。六站演练、34 个工位和生活区均可在本机体验。
-            - 完整解压下载的 ZIP，准备 Node.js 22 或更新版本，在解压目录运行 `npm start`。无需安装 npm 依赖。
-            - Windows 可以双击「启动游戏.cmd」，macOS 可以双击「启动游戏.command」。
+            大促在即，星桥科技想用 AI 缩短排队时间。扮演售前工程师星澈，从核实线索到登台演示，再把自己的提案和复盘带走。
 
-            详见 [运行说明](https://github.com/ShadowsenceAGI/presales-life/blob/${{ steps.meta.outputs.tag }}/README.md) 和 [更新日志](https://github.com/ShadowsenceAGI/presales-life/blob/${{ steps.meta.outputs.tag }}/CHANGELOG.md)。
+            ### 这次有什么变化
+            - 星澈默认使用经典 Q 版。两套身形分别计算步幅和重心，12 位伙伴也换上了新原画。
+            - 走近伙伴时可以对话，点击工位会自动寻路。支持触控走跑、挥手回应和回家坐下休息。
+            - 六站练习串成同一个项目。34 个工位支持保存草稿，项目手记可导出为 Markdown。
+
+            ### 第一次玩
+            1. 安装 [Node.js](https://nodejs.org/)（建议 22 或更高版本），完整解压上方游戏包。
+            2. Windows 双击 `启动游戏.cmd`，macOS 双击 `启动游戏.command`，也可在解压目录运行 `npm start`。无需安装 npm 依赖。
+            3. 保留启动窗口，在工作街右下角点 **继续项目**。
+
+            **从旧版升级**　先关闭旧版启动窗口，再启动新目录中的游戏。使用同一浏览器、地址和端口，保留进度与背包。
+
+            [中文指南](https://github.com/${{ github.repository }}/blob/${{ steps.meta.outputs.tag }}/README.md) · [English](https://github.com/${{ github.repository }}/blob/${{ steps.meta.outputs.tag }}/README.en.md) · [日本語](https://github.com/${{ github.repository }}/blob/${{ steps.meta.outputs.tag }}/README.ja.md) · [更新日志](https://github.com/${{ github.repository }}/blob/${{ steps.meta.outputs.tag }}/CHANGELOG.md)
 
       - name: Log in to GitHub Container Registry (GHCR)
         uses: docker/login-action@v3
@@ -83,6 +94,7 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       - name: Build and push Docker image to GitHub Packages
+        id: image
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -90,5 +102,29 @@ jobs:
           tags: |
             ghcr.io/shadowsenceagi/presales-life:${{ steps.meta.outputs.version }}
             ghcr.io/shadowsenceagi/presales-life:latest
+          labels: |
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.meta.outputs.version }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Verify both published tags and serve the released game
+        env:
+          IMAGE: ghcr.io/shadowsenceagi/presales-life
+          VERSION: ${{ steps.meta.outputs.version }}
+          DIGEST: ${{ steps.image.outputs.digest }}
+        run: |
+          set -euo pipefail
+          for tag in "$VERSION" latest; do
+            docker pull "$IMAGE:$tag"
+            revision=$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$IMAGE:$tag")
+            test "$revision" = "$GITHUB_SHA"
+          done
+          test "$(docker image inspect --format '{{.Id}}' "$IMAGE:$VERSION")" = "$(docker image inspect --format '{{.Id}}' "$IMAGE:latest")"
+          container=$(docker run --rm -d -p 127.0.0.1:18796:80 "$IMAGE:$VERSION")
+          trap 'docker stop "$container" >/dev/null' EXIT
+          for file in index.html life.html source/star-rig.js assets/v17/chars/xingche-classic.png; do
+            curl --retry 6 --retry-connrefused --fail --silent --show-error "http://127.0.0.1:18796/$file" -o "$RUNNER_TEMP/check-file"
+            cmp "$RUNNER_TEMP/check-file" "$file"
+          done
+          echo "Verified $IMAGE:$VERSION and latest at $GITHUB_SHA ($DIGEST)" >> "$GITHUB_STEP_SUMMARY"

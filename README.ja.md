@@ -2,50 +2,69 @@
 
 # 售前人生 · 星訊未来街
 
-**セールを前に、顧客から「AI でサポートの待ち時間を短くしたい」と相談が来た。初回の打ち合わせに、どの三つの資料を持っていきますか？**
+**街を歩きながら、AI を活用した顧客サポートの提案から引き継ぎ、振り返りまでを体験。**
 
 [简体中文](README.md) · [English](README.en.md) · 日本語
 
-[起動方法](#起動方法) · [初めての案件](#初めての案件) · [操作方法](#操作方法) · [保存とトラブル対処](#保存とトラブル対処) · [開発に参加](CONTRIBUTING.md)
+**[v1.1.0 を入手](https://github.com/ShadowsenceAGI/presales-life/releases/download/v1.1.0/presales-life-v1.1.0.zip)** · [▶ 動画 32 秒](https://github.com/ShadowsenceAGI/presales-life/releases/download/v1.1.0/presales-life-tour.mp4) · [更新内容](https://github.com/ShadowsenceAGI/presales-life/releases/tag/v1.1.0)
 
-<img src="docs/images/v110-city.jpg" width="100%" alt="仕事エリアの画面。左上に次の目標、下部に六つの行き先が並ぶ。">
+<a href="https://github.com/ShadowsenceAGI/presales-life/releases/download/v1.1.0/presales-life-tour.mp4"><img src="docs/images/v110-stage.jpg" width="100%" alt="デモの舞台で手を振る星澈。クリックすると 32 秒のプレイ動画をダウンロードできます。"></a>
 
-**v1.1.0 ローカルプレビュー** · 1人用 · 画面は簡体字中国語 · [更新履歴](CHANGELOG.md) · [MIT](LICENSE)
+[起動](#起動方法) · [初案件](#初めての案件) · [操作](#操作方法) · [保存](#保存とトラブル対処) · [開発](CONTRIBUTING.md)
 
 </div>
 
-プリセールス担当の星澈（シンチェ）として、架空の企業「星橋科技」の顧客サポートを改善します。街で仲間に話を聞き、提案を組み立て、デモで顧客からの質問に答えます。34 か所の作業スポットでは自分の考えを書き留め、案件ノートとして持ち帰れます。
+セールを前に、星橋科技から「AI でサポートの待ち時間を短くしたい」と相談が来ました。**初回の打ち合わせに、どの三つの資料を持っていきますか？**
+
+プリセールス担当の星澈（シンチェ）として、六つの部屋を巡り、要件の確認やデモでの質疑応答に挑みます。34 か所の作業スポットで書いたメモは、案件ノートとして Markdown 形式で持ち帰れます。仕事の後は街で買い物をしたり、自宅にコレクションを飾ったりして楽しめます。**ゲーム画面の言語は簡体字中国語です。**
 
 ## 起動方法
 
-最近のブラウザーと [Node.js](https://nodejs.org/)（22 以降を推奨）を用意します。プレイにアカウント登録、API キー、npm パッケージのインストールは不要です。
+1. 最近のブラウザーと [Node.js](https://nodejs.org/)（22 以降を推奨）を用意します。アカウント登録、API キー、`npm install` は不要です。
+2. [ゲームの ZIP](https://github.com/ShadowsenceAGI/presales-life/releases/download/v1.1.0/presales-life-v1.1.0.zip)（約 310 MiB）を新しいフォルダーにすべて展開し、`package.json` のあるフォルダーを開きます。
+3. 下の表に従って起動します。仕事エリアの右下にある **继续项目**（案件を続ける）を押すと最初の課題が始まります。
 
-- **Windows**　ZIP をすべて展開し、`启动游戏.cmd` をダブルクリックします。
-- **macOS**　展開後に `启动游戏.command` をダブルクリックします。開けないときは下のコマンドを使えます。
-- **Linux またはソースコードから起動する場合**　`package.json` のあるフォルダーでターミナルを開き、次のコマンドを実行します。
+| OS | 起動方法 |
+| --- | --- |
+| Windows | `启动游戏.cmd` をダブルクリック |
+| macOS | `启动游戏.command` をダブルクリックするか、このフォルダーでターミナルを開いて `npm start` を実行 |
+| Linux | このフォルダーで `npm start` を実行 |
 
-```sh
-npm start
-```
+プレイ中はターミナルを開いたままにしてください。ブラウザーが自動で開かない場合は、ターミナルに表示されたアドレスを使います。通常は [仕事エリア](http://127.0.0.1:18796/index.html#town) です。ポートが使用中ならアドレスが変わります。ローカルリンクは起動後にご利用ください。終了時は `Ctrl+C` を押します。
 
-ブラウザーが自動で開かないときは [仕事エリア](http://127.0.0.1:18796/index.html#town) を開きます。ポートが使用中なら、ターミナルに表示されたアドレスを使ってください。プレイ中はウィンドウを開いたままにし、終了時に `Ctrl+C` を押します。
-
-> このページは手元の v1.1.0 プレビュー向けです。公開版をダウンロードするときは [GitHub Releases](https://github.com/ShadowsenceAGI/presales-life/releases) でタグをご確認ください。以前の版ではメニューやキャラクターの外見が異なります。
+> **v1.0.0 からの更新**　旧版を終了し、新しいフォルダーから起動してください。前回と同じブラウザー、アドレス、ポートを使うと進捗や持ち物を引き継げます。初回は「经典 Q 版」で始まります。以前に別の姿を選んだ場合は **设置 → 星澈的形象** から変更できます。
 
 <details>
-<summary>公開ソース、ポートの指定、Docker</summary>
+<summary>最初の画面と課題の場所</summary>
 
-公開ブランチを取得する例です。プレビューと公開版の内容は異なる場合があります。
+![左上に次の目標、右下に案件を続けるボタンがある仕事エリア](docs/images/v110-city.jpg)
+
+左上のカードで目標を確認できます。自由に探索する場合は下のバーから部屋を選びます。
+
+</details>
+
+<details>
+<summary>ダウンロードの検証、ソースコードからの起動、Docker の使い方</summary>
+
+[チェックサム](https://github.com/ShadowsenceAGI/presales-life/releases/download/v1.1.0/presales-life-v1.1.0.zip.sha256) を ZIP と同じ場所に保存します。macOS では `shasum -a 256 -c presales-life-v1.1.0.zip.sha256` を実行します。Windows の PowerShell では `Get-FileHash .\presales-life-v1.1.0.zip -Algorithm SHA256` の結果をファイルの値と比較します。
+
+**ソースコードから v1.1.0 を起動**
 
 ```sh
-git clone https://github.com/ShadowsenceAGI/presales-life.git
+git clone --depth 1 --branch v1.1.0 https://github.com/ShadowsenceAGI/presales-life.git
 cd presales-life
 npm start
 ```
 
 ブラウザーを開かずに起動するには `node tools/serve.mjs --no-open --port 18796` を使います。空きポートの自動選択には `--port 0` を指定します。
 
-手元のファイルから Docker イメージを作る場合は、次のコマンドを実行して [ローカルのコンテナ](http://127.0.0.1:8080/index.html#town) にアクセスします。
+**Docker で起動**
+
+```sh
+docker run --rm -p 127.0.0.1:8080:80 ghcr.io/shadowsenceagi/presales-life:1.1.0
+```
+
+[ポート 8080 の仕事エリア](http://127.0.0.1:8080/index.html#town) を開きます。レジストリへのログインが必要な場合は、展開したフォルダーからイメージをビルドすることもできます。
 
 ```sh
 docker build -t presales-life:local .
@@ -56,7 +75,7 @@ docker run --rm -p 127.0.0.1:8080:80 presales-life:local
 
 ## 初めての案件
 
-1. 仕事エリアの右下にある **继续项目**（案件を続ける）か、左上の案件カードを押します。
+1. 仕事エリアの右下にある **继续项目** か、左上の案件カードを押して顧客の要望を確認します。
 2. **情报站** で、日付が新しく出典を確認できる情報を三つ選び、**锁定研判结果** で回答します。迷ったら **NOVA-AI 辅助研判** がヒントをくれます。
 3. カードごとの解説を読み、**继续** で次の課題へ進みます。六つすべてをクリアすると、一度だけ契約ボーナス 120 コインを受け取れます。
 
@@ -64,7 +83,9 @@ docker run --rm -p 127.0.0.1:8080:80 presales-life:local
 | --- | --- |
 | ![一枚選んだ状態の情報カード](docs/images/v110-clue.jpg) | ![顧客からの質問と三つの回答候補](docs/images/v110-demo.jpg) |
 
-| 場所 | 判断すること | 初回報酬 |
+### 六つの課題と報酬
+
+| 場所 | 判断すること | 初回の基本報酬 |
 | --- | --- | ---: |
 | 情报站 | 訪問前に裏付けられる事実は何か | 30 |
 | 标书工坊 | 条件の確認や社内承認が必要なのはどこか | 35 |
@@ -73,7 +94,9 @@ docker run --rm -p 127.0.0.1:8080:80 presales-life:local
 | 交付驿站 | 残課題の担当者と再検証の日程が決まっているか | 30 |
 | 复盘书屋 | 次の案件にも生かせる知見はどれか | 25 |
 
-**自分で提案を作るには** 手帳を閉じ、部屋の下部にある作業スポットを選びます。星澈が着いたら **打开工作台 → 工位草稿** を開きます。**查看示例** で例を読み、次のアクションを書いて **保存草稿** で保存します。**项目手记** から元の席へ戻ったり、保存したメモとクリア済みの要点をまとめて Markdown で書き出したりできます。訪問スタンプと課題の進捗は別々に記録されます。
+### 自分の提案を作る
+
+手帳を閉じ、部屋の下部にある作業スポットを選びます。星澈が着いたら **打开工作台 → 工位草稿** を開きます。**查看示例** で例を読み、次のアクションを書いて **保存草稿** で保存します。**项目手记** から元の席へ戻ったり、保存したメモとクリア済みの要点をまとめて Markdown で書き出したりできます。訪問スタンプと課題の進捗は別々に記録されます。
 
 | デモルーム | 自宅 |
 | --- | --- |
@@ -97,7 +120,7 @@ docker run --rm -p 127.0.0.1:8080:80 presales-life:local
 | ヒントを見る | **AI 智脑** を押す | `Q` |
 | カメラ | ドラッグで視点移動、ホイールでズーム | `C` 中央に戻す、`V` 視点切替、`H` 画面表示の切替 |
 
-「AI 智脑」はゲーム内のルールと進捗から次の行き先を提案します。起動後 60 秒間は課題の報酬が 25% 増えます。再挑戦の基本報酬は初回の約半分です。演習データはブラウザー内で処理され、外部モデルや顧客への送信はありません。
+「AI 智脑」はゲーム内のルールと進捗から次の行き先を提案します。ヒントを有効にしてから 60 秒間は課題の報酬が 25% 増えます。再挑戦の基本報酬は初回の約半分です。演習データはブラウザー内で処理され、外部モデルや顧客への送信はありません。
 
 ## 保存とトラブル対処
 
@@ -110,4 +133,4 @@ docker run --rm -p 127.0.0.1:8080:80 presales-life:local
 
 基本テストは `npm test` で実行できます。描画テストには `npm ci` と `npm run test:render` を使います。スクリプトや CSS を変更したら `npm run stamp:assets` で HTML を更新します。
 
-[貢献ガイド](CONTRIBUTING.md) · [不具合の報告](https://github.com/ShadowsenceAGI/presales-life/issues/new/choose) · [セキュリティ](SECURITY.md) · [行動規範](CODE_OF_CONDUCT.md)
+[貢献ガイド](CONTRIBUTING.md) · [不具合の報告](https://github.com/ShadowsenceAGI/presales-life/issues/new/choose) · [セキュリティ](SECURITY.md) · [行動規範](CODE_OF_CONDUCT.md) · [更新履歴](CHANGELOG.md) · [MIT ライセンス](LICENSE)
