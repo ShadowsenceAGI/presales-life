@@ -170,6 +170,33 @@ for (const protocol of ['file:', 'http:']) {
     local(rig.portraitUrl(id));
   }
 }
+// The legacy player still needs its original action files. The new player
+// should only stream the next room after the active map and hero are ready.
+for (const painted of [true, false]) {
+  const loaded = [];
+  const page = {
+    V17SpriteRig: { isConsultantReady: () => painted },
+  };
+  class Image {
+    set src(url) {
+      loaded.push(url);
+      queueMicrotask(() => this.onload());
+    }
+  }
+  vm.runInNewContext(text('source/cozy-loader.js'), { window: page, Image });
+  const entries = [
+    ['town', 'street'],
+    ['room_demo', 'stage'],
+    ['rig_hero16_task_SE_wave_base', 'wave'],
+    ['rig_hero16_task_SE_reach_base', 'reach'],
+  ];
+  await page.CozyLoader.loadProgressive(entries, {}, { activeKeys: ['town'] });
+  assert.deepEqual(loaded, painted ? ['street', 'stage'] : ['street', 'wave', 'stage', 'reach']);
+  if (painted) {
+    await page.CozyLoader.prioritize(['rig_hero16_task_SE_wave_base']);
+    assert.equal(loaded.at(-1), 'wave', 'An explicit fallback request still works');
+  }
+}
 for (const scene of [
   'town.png',
   'promenade.jpg',

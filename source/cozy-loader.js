@@ -208,10 +208,14 @@
     for (var i = 0; i < concurrency; i++) pool.push(worker());
     // The map and painted player load in parallel. Keep the curtain up
     // until the active player has decoded or its fallback has settled.
-    if (root.V17SpriteRig) pool.push(root.V17SpriteRig.preloadPlayer());
+    if (root.V17SpriteRig?.preloadPlayer) pool.push(root.V17SpriteRig.preloadPlayer());
 
     return Promise.all(pool).then(function () {
-      queue = deferredWave.concat(deferredRooms, deferredOther);
+      // Only the legacy player needs the 60 task images. Keep their URLs
+      // available to prioritizeTask without queuing them ahead of rooms.
+      queue = root.V17SpriteRig?.isConsultantReady?.()
+        ? deferredRooms
+        : deferredWave.concat(deferredRooms, deferredOther);
       bgRunning = true;
       pumpBackground();
       return A;
