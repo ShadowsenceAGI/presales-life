@@ -85,7 +85,9 @@ Visit [Life Street](http://127.0.0.1:18796/life.html#street) to shop and play ar
 
 ![Xingche walks, runs, waves, turns and checks a notebook on the waterfront](docs/images/v110-motion.webp)
 
-Choose **轻盈 Q 版** or **经典 Q 版** under **设置 → 星澈的形象**. Open the [art book](http://127.0.0.1:18796/character-lab.html) for five-view character sheets. The [motion studio](http://127.0.0.1:18796/motion-preview.html) lets you inspect 13 characters and eight directions. In [the two-build view](http://127.0.0.1:18796/motion-preview.html?mode=duo), use the arrows to step through both performances. The orange guide estimates the projected center of mass. Green marks ground contact.
+Xingche starts with **经典 Q 版**, the round-faced chibi design. Choose **轻盈 Q 版** for longer proportions under **设置 → 星澈的形象**. The browser remembers your choice. With the game running, [restore the classic look](http://127.0.0.1:18796/index.html?look=classic#town) to switch back and keep your progress.
+
+Open the [art book](http://127.0.0.1:18796/character-lab.html) for five-view character sheets. The [motion studio](http://127.0.0.1:18796/motion-preview.html) lets you inspect 13 characters and eight directions. In [the two-build view](http://127.0.0.1:18796/motion-preview.html?mode=duo), use the arrows to step through both performances. The orange guide estimates the projected center of mass. Green marks ground contact.
 
 | Action | Mouse or touch | Keys |
 | --- | --- | --- |
@@ -101,7 +103,7 @@ NOVA uses local rules and game progress for hints. Its 60-second bonus adds 25% 
 
 - Return in the same browser at the same address and port to keep saved drafts, progress, inventory and appearance. Unsubmitted choices and unsaved edits use the current tab's temporary storage.
 - **导出项目手记** downloads a readable Markdown file. It doesn't restore a game save. Use fictional or redacted material and review your notes before sharing.
-- If the launcher fails, check `node --version` and run `node tools/serve.mjs` from the extracted directory. Loading `index.html` directly may block assets.
+- If the launcher fails, check `node --version` and run `node tools/serve.mjs` from the extracted directory. You can preview the characters by opening `index.html` directly. To resume a save, use the same address and port as before.
 - If a reward or draft fails to save, check browser site storage and retry. Clearing site data or closing a private session can erase your progress.
 
 ## Contributing

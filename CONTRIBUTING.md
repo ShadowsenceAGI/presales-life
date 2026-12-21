@@ -45,7 +45,7 @@ These optional checks use the pinned Node canvas dependency. Keep the browser ru
 | 触屏移动 | 按住左下方空地，依次轻推、推远、回中停一秒，再反向推并松手 | 先走后跑，回中时停住。反向能重新起步，松手后不会再走向触点。 |
 | 小家 | 点「沙发小憩」，到达前改点「找妈妈」。对话后再坐下 | 第一次取消不加数值。坐稳后只结算一次，恢复提示在两侧按钮之间。 |
 
-`npm run preview:motion` 会更新说明页的动画。安装 FFmpeg 后可用 `npm run preview:duo` 在 `dist/` 导出两套星澈的同屏视频。历史研究命令 `validate:motion:legacy` 需要早期研究时保存的本地对照稿，日常开发使用 `validate:motion`。图鉴页底部保留早期动作台。早期 B 组的部件索引可在安装渲染依赖后用 `node source/author-cast-b.mjs --base` 从公开图集重新生成。
+更换角色原画或调整头像坐标后，用 `node tools/render-portraits.mjs` 更新头像。用 `npm run preview:motion` 更新说明页的默认形象动画。安装 FFmpeg 后可用 `npm run preview:duo` 在 `dist/` 导出两套星澈的同屏视频。历史研究命令 `validate:motion:legacy` 需要早期研究时保存的本地对照稿，日常开发使用 `validate:motion`。图鉴页底部保留早期动作台。早期 B 组的部件索引可在安装渲染依赖后用 `node source/author-cast-b.mjs --base` 从公开图集重新生成。
 
 ## 贡献和打包
 

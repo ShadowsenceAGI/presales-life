@@ -45,16 +45,12 @@
           face: entry.faces?.[name],
         });
       }
-      const portrait =
-        entry.portrait === true
-          ? { url: id === 'hero' ? 'assets/v17/portraits/hero-v110.png' : 'assets/v17/portraits/' + id + '_SE.png' }
-          : null;
       const cycles = new Map();
       for (const view of views) {
         const eight = phases.map((phase) => frames.get(view + '_' + phase));
         cycles.set(view, { eight, four: [eight[0], eight[2], eight[4], eight[6]] });
       }
-      actors.set(id, { frames, cycles, portrait, profile });
+      actors.set(id, { frames, cycles, profile });
     }
   }
 
@@ -63,6 +59,13 @@
     if (!hero) return;
     hero.frames.set('atlas', hero.frames.get(root.StarRig.style));
   });
+  // The two hero sheets and all paired cast sheets are already described by
+  // StarRig / TeamArt. Only the older individual pose files need the JSON.
+  // file: cannot fetch that JSON. Register the four common views in its place.
+  function registerSheets() {
+    if (!root.StarRig || !root.TeamArt || !root.Consultant) return;
+    register(Object.fromEntries(ids.map((id) => [id, { poses: castViews }])));
+  }
   function initManifest() {
     if (manifestRequest) return manifestRequest;
     // The delivery stamp advertises this URL only when the file actually exists.
@@ -70,12 +73,15 @@
     if (root.V17_CHAR_MANIFEST) {
       register(root.V17_CHAR_MANIFEST);
       manifestRequest = Promise.resolve();
-    } else if (url && root.fetch) {
+    } else if (url && (root.location?.protocol === 'file:' || !root.fetch)) {
+      registerSheets();
+      manifestRequest = Promise.resolve();
+    } else if (url) {
       manifestRequest = root
         .fetch(url, { cache: 'no-cache' })
         .then((response) => (response.ok ? response.json() : null))
-        .then(register)
-        .catch(() => {});
+        .then((data) => (data ? register(data) : registerSheets()))
+        .catch(registerSheets);
     } else {
       manifestRequest = Promise.resolve();
     }
@@ -126,7 +132,6 @@
           ? root.StarRig.ids.map((key) => actor.frames.get(key))
           : [atlas]
         : [...actor.frames.values()];
-      if (actor.portrait && !(supported && actor.profile)) slots.push(actor.portrait);
       actor.loading = Promise.all(slots.map(load)).then(async () => {
         if (supported && slots.some((slot) => !slot.image)) await Promise.all([...actor.frames.values()].map(load));
         if (hasCast(id) && (atlas?.image || castViews.every((view) => actor.frames.get(view).image)))
@@ -142,44 +147,25 @@
     );
   }
 
+  async function preloadPlayer() {
+    await initManifest();
+    const hero = actors.get('hero');
+    if (!hero || !root.Image) return;
+    const fallback = loadActor('hero');
+    // The alternate style may be loading over a slow connection. Only the
+    // selected one is on the critical path for the first visible frame.
+    const selected = hero.frames.get('atlas');
+    if (selected) await load(selected);
+    if (!selected?.image) await fallback;
+  }
+
+  // Pre-rendered from the same sheets. These also work before the atlas
+  // finishes decoding and on file: where canvas readback is restricted.
   function portraitUrl(id, style = root.StarRig?.style) {
-    const actor = actors.get(id);
-    if (id === 'hero' && actor?.frames.get(style)?.image && root.document) {
-      const slot = actor.frames.get(style);
-      if (slot.avatar) return slot.avatar;
-      const cv = root.document.createElement('canvas');
-      cv.width = cv.height = 192;
-      const c = cv.getContext('2d');
-      const g = c.createLinearGradient(12, 12, 115, 192);
-      g.addColorStop(0, '#79bdf8');
-      g.addColorStop(0.76, '#d0f5fa');
-      g.addColorStop(1, '#71d4d0');
-      c.fillStyle = g;
-      c.fillRect(0, 0, 192, 192);
-      const size = style === 'sky' ? 260 : 365;
-      c.drawImage(slot.image, 660 - size / 2, 0, size, size, 0, 0, 192, 192);
-      slot.avatar = cv.toDataURL('image/png');
-      return slot.avatar;
-    }
-    const image = actor?.frames.get('atlas')?.image;
-    if (image && actor.profile && root.document) {
-      if (actor.avatar) return actor.avatar;
-      const cv = root.document.createElement('canvas');
-      cv.width = cv.height = 192;
-      const c = cv.getContext('2d'),
-        d = actor.profile;
-      const { x, y, size } = d.portrait;
-      const g = c.createLinearGradient(0, 0, 160, 192);
-      g.addColorStop(0, d.accent);
-      g.addColorStop(1, '#13253a');
-      c.fillStyle = g;
-      c.fillRect(0, 0, 192, 192);
-      c.drawImage(image, x - size * 0.5, y, size, size, 0, 5, 192, 192);
-      actor.avatar = cv.toDataURL('image/png');
-      return actor.avatar;
-    }
-    const slot = actor?.portrait;
-    return slot?.image ? slot.url : '';
+    const folder = 'assets/v17/portraits/game/';
+    if (id === 'hero' && root.StarRig?.ids.includes(style)) return folder + 'xingche-' + style + '.png';
+    if (ids.includes(id) && root.TeamArt?.profiles[id]) return folder + id + '.png';
+    return '';
   }
 
   // Register the split at the ankles in the oblique plates. The painted toes
@@ -742,6 +728,7 @@
   root.V17SpriteRig = {
     initManifest,
     preload,
+    preloadPlayer,
     portraitUrl,
     castRig,
     hasCast,

@@ -57,6 +57,7 @@
     sky: {
       name: '轻盈 Q 版',
       url: 'assets/v17/chars/xingche-sky.png',
+      portrait: { x: 660, y: 0, size: 260 },
       crown: 90,
       neck: 17,
       back: 65,
@@ -81,6 +82,7 @@
     classic: {
       name: '经典 Q 版',
       url: 'assets/v17/chars/xingche-classic.png',
+      portrait: { x: 660, y: 0, size: 365 },
       crown: 133,
       neck: 14,
       back: 51.5,
@@ -130,28 +132,48 @@
     b.id = key;
     Object.freeze(b);
   }
-  const ids = ['sky', 'classic'];
+  const ids = Object.freeze(['classic', 'sky']);
+  const defaultStyle = ids[0];
   const storageKey = 'presales-life:player-style:v1';
-  let style = 'sky';
-  try {
-    const id = root.localStorage?.getItem(storageKey);
-    if (ids.includes(id)) style = id;
-  } catch {}
-  const profile = (id = style) => builds[id] || builds.sky;
+  const resolveStyle = (id) => (ids.includes(id) ? id : defaultStyle);
+  function savedStyle() {
+    try {
+      return resolveStyle(root.localStorage?.getItem(storageKey));
+    } catch {
+      return defaultStyle;
+    }
+  }
+  let style = savedStyle();
+  const profile = (id = style) => (Object.hasOwn(builds, id) ? builds[id] : builds[defaultStyle]);
   function choose(id, save = true) {
     if (!ids.includes(id)) return false;
-    if (id === style) return true;
-    style = id;
     if (save)
       try {
         root.localStorage?.setItem(storageKey, id);
       } catch {}
+    if (id === style) return true;
+    style = id;
     if (typeof root.CustomEvent === 'function')
       root.dispatchEvent(new root.CustomEvent('star:style', { detail: id }));
     return true;
   }
+  // Apply an explicit wardrobe link before the renderer registers any sheets.
+  // Consume just this parameter so a subsequent manual change survives reload.
+  if (root.location?.search) {
+    try {
+      const url = new URL(root.location.href);
+      const look = url.searchParams.get('look');
+      if (look && choose(look)) {
+        url.searchParams.delete('look');
+        root.history.replaceState(root.history.state, '', url.href);
+      }
+    } catch {}
+  }
   root.addEventListener?.('storage', (e) => {
-    if (e.key === storageKey) choose(e.newValue || 'sky', false);
+    if (e.key === storageKey || e.key === null) choose(resolveStyle(e.newValue), false);
+  });
+  root.addEventListener?.('pageshow', (e) => {
+    if (e.persisted) choose(savedStyle(), false);
   });
   // Both districts and the rehearsal room expose the same wardrobe.
   function wardrobe(host, onSelect) {

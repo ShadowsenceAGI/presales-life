@@ -616,7 +616,7 @@
       const title = step ? tasks[step.id] : cs.jackpotClaimed ? '查看项目复盘' : '签单领取 120 星币';
       const stages = window.RoomData.rooms.map(r=>'<i class="'+(cs.doneMap[r.id]?'done':r.id===step?.id?'next':'')+'"></i>').join('');
       campaignPill.classList.toggle('is-jackpot',cs.allDone && !cs.jackpotClaimed);
-      campaignPill.innerHTML = '<img alt="" data-star-portrait src="'+(window.V17SpriteRig?.portraitUrl?.('hero')||'assets/v17/portraits/hero-v110.png')+'"><span class="mission-copy">' +
+      campaignPill.innerHTML = '<img alt="" data-star-portrait src="'+(window.V17SpriteRig?.portraitUrl?.('hero')||'assets/v17/portraits/game/xingche-classic.png')+'"><span class="mission-copy">' +
         '<small>星桥科技 <em>'+cs.doneCount+' / '+cs.total+'</em></small><b>'+title+' <span>›</span></b>' +
         '<span class="mission-progress" aria-hidden="true">'+stages+'</span></span>';
       campaignPill.title = step ? '继续项目 · '+step.title : title;

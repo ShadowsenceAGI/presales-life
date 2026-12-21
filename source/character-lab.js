@@ -3,8 +3,8 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const hero = StarRig.ids.map((id) => {
-    const { name, url } = StarRig.profile(id);
-    return { id, label: name, url, x: 660, y: 0, crop: id === 'sky' ? 260 : 365, width: 2172, height: 724 };
+    const { name, url, portrait } = StarRig.profile(id);
+    return { id, label: name, url, x: portrait.x, y: portrait.y, crop: portrait.size, width: 2172, height: 724 };
   });
   const cast = hero.concat(
     Object.values(TeamArt.profiles).map((d) => ({

@@ -206,6 +206,9 @@
     var pool = [];
     var concurrency = Math.min(8, Math.max(1, critical.length));
     for (var i = 0; i < concurrency; i++) pool.push(worker());
+    // The map and painted player load in parallel. Keep the curtain up
+    // until the active player has decoded or its fallback has settled.
+    if (root.V17SpriteRig) pool.push(root.V17SpriteRig.preloadPlayer());
 
     return Promise.all(pool).then(function () {
       queue = deferredWave.concat(deferredRooms, deferredOther);

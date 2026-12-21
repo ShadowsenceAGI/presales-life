@@ -163,7 +163,7 @@
     card.className = 'cozy-campaign-pill return-work';
     card.innerHTML =
       '<img alt="" data-star-portrait src="' +
-      (window.V17SpriteRig?.portraitUrl?.('hero') || 'assets/v17/portraits/hero-v110.png') +
+      (window.V17SpriteRig?.portraitUrl?.('hero') || 'assets/v17/portraits/game/xingche-classic.png') +
       '">' +
       '<span class="mission-copy"><small>星澈 · 下班时间</small><b>返回工作街 <span>›</span></b></span>';
     document.body.append(card);

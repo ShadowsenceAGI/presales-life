@@ -37,6 +37,7 @@ for (const entry of pages) {
     local(target);
   }
   if (['index', 'life', 'motion-preview'].includes(entry)) {
+    assert(html.includes('data-v17-char-manifest="assets/v17/chars/manifest.json"'), name + ' character data');
     for (const script of ['star-rig', 'actor-motion', 'consultant', 'team-art', 'v17-sprite-rig']) {
       assert(html.includes('source/' + script + '.js?v=motion-'), name + ' should load ' + script);
     }
@@ -59,6 +60,7 @@ for (const file of [
   'tools/serve.mjs',
   'tools/rebuild.mjs',
   'tools/paint-input.mjs',
+  'tools/render-portraits.mjs',
   'tools/pack.mjs',
   'tools/capture-motion.mjs',
 ])
@@ -93,6 +95,7 @@ const actors = json('assets/v17/chars/manifest.json');
 assert.equal(Object.keys(actors).length, 13);
 let frames = 0;
 for (const [id, data] of Object.entries(actors)) {
+  for (const v of ['S', 'SE', 'E', 'N']) assert(data.poses.includes(v), 'Local file view ' + id + '/' + v);
   for (const pose of data.poses) {
     local('assets/v17/chars/' + id + '/' + pose + '.png');
     frames++;
@@ -110,9 +113,17 @@ function atlas(file, width, height) {
   assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20), data[25]], [width, height, 6], file);
   atlases.add(file);
 }
-for (const style of StarRig.ids) atlas(StarRig.profile(style).url, 2172, 724);
+function gamePortrait(name) {
+  const data = readFileSync(local('assets/v17/portraits/game/' + name + '.png'));
+  assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20)], [192, 192], name);
+}
+for (const style of StarRig.ids) {
+  atlas(StarRig.profile(style).url, 2172, 724);
+  gamePortrait('xingche-' + style);
+}
 for (const id of Object.keys(actors).filter((id) => id !== 'hero')) {
   const d = TeamArt.profiles[id];
+  gamePortrait(id);
   assert(d?.label, 'No painted profile for ' + id);
   atlas('assets/v17/chars/team-' + d.sheet + '.png', 1536, 1024);
   const { x, y, size } = d.portrait;
@@ -122,6 +133,43 @@ for (const id of Object.keys(actors).filter((id) => id !== 'hero')) {
   );
 }
 assert.equal(atlases.size, 8);
+// A double-clicked HTML file cannot fetch the JSON pose list. All current
+// characters must still load from their registered sheets. Check the actual
+// runtime URLs against the files in an extracted build, including the HUD.
+for (const protocol of ['file:', 'http:']) {
+  let requests = 0;
+  const loaded = new Set();
+  const page = {
+    StarRig,
+    TeamArt,
+    location: { protocol },
+    document: { body: { dataset: { v17CharManifest: 'assets/v17/chars/manifest.json' } } },
+    async fetch() {
+      requests++;
+      throw new Error('Manifest unavailable');
+    },
+    Image: class {
+      set src(url) {
+        loaded.add(url);
+        this.naturalWidth = this.naturalHeight = 1;
+        this.onload();
+      }
+    },
+  };
+  for (const script of ['consultant', 'v17-sprite-rig'])
+    vm.runInNewContext(text('source/' + script + '.js'), { window: page, Path2D: class {} });
+  const rig = page.V17SpriteRig;
+  await rig.preloadPlayer();
+  assert(rig.isAtlasReady('hero', 'classic'));
+  assert.equal(rig.portraitUrl('hero'), 'assets/v17/portraits/game/xingche-classic.png');
+  await rig.preload();
+  assert.equal(requests, protocol === 'file:' ? 0 : 1);
+  assert.deepEqual(loaded, atlases);
+  for (const id of Object.keys(actors)) {
+    assert(rig.isAtlasReady(id), id + ' missing from ' + protocol);
+    local(rig.portraitUrl(id));
+  }
+}
 for (const scene of [
   'town.png',
   'promenade.jpg',

@@ -467,7 +467,7 @@
       '</span>' +
       '</div>' +
       '<div class="pg-commission"><img data-star-portrait src="' +
-      (window.V17SpriteRig?.portraitUrl?.('hero') || 'assets/v17/portraits/hero-v110.png') +
+      (window.V17SpriteRig?.portraitUrl?.('hero') || 'assets/v17/portraits/game/xingche-classic.png') +
       '" width="56" height="56" alt=""><div><small>星桥科技 · 客服升级项目</small><h3>' +
       sc.title +
       '</h3></div></div>' +

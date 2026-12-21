@@ -12,13 +12,72 @@ const window = {
   },
   dispatchEvent: (e) => events.push(e),
 };
-vm.runInNewContext(fs.readFileSync(new URL('star-rig.js', import.meta.url), 'utf8'), { window });
+const starSource = fs.readFileSync(new URL('star-rig.js', import.meta.url), 'utf8');
+vm.runInNewContext(starSource, { window });
 vm.runInNewContext(fs.readFileSync(new URL('consultant.js', import.meta.url), 'utf8'), { window });
 const { posture, foot } = window.Consultant;
 
 const { StarRig, Consultant } = window;
-assert.equal(StarRig.style, 'sky');
+assert.equal(StarRig.style, 'classic');
+assert.equal(StarRig.profile().id, 'classic');
 assert.equal(StarRig.choose('unknown'), false);
+assert.equal(StarRig.style, 'classic');
+// First visit, an existing manual preference and an explicit style link must
+// work independently of the career save and the scene in the fragment.
+{
+  const key = 'presales-life:player-style:v1';
+  const store = new Map([['career', 'saved']]);
+  const localStorage = {
+    getItem: (k) => store.get(k) ?? null,
+    setItem: (k, value) => store.set(k, value),
+  };
+  function boot(query = '', blocked = false) {
+    const listeners = {};
+    const page = {
+      ...window,
+      location: new URL('http://localhost/index.html' + query + '#demo'),
+      history: { replaceState: (_, __, url) => (page.location = new URL(url)) },
+      addEventListener: (type, fn) => (listeners[type] = fn),
+      dispatchEvent: () => {},
+      get localStorage() {
+        if (blocked) throw new Error('Storage unavailable');
+        return localStorage;
+      },
+    };
+    vm.runInNewContext(starSource, { window: page, URL });
+    return { rig: page.StarRig, listeners, location: page.location };
+  }
+  assert.equal(boot().rig.style, 'classic');
+  assert.equal(store.size, 1, 'The default must not create a preference');
+  store.set(key, 'retired');
+  assert.equal(boot().rig.style, 'classic');
+  store.set(key, 'sky');
+  assert.equal(boot().rig.style, 'sky');
+  assert.equal(boot('?look=cast').rig.style, 'sky');
+  const { rig, listeners, location } = boot('?look=classic&play=1');
+  assert.equal(rig.style, 'classic');
+  assert.equal(location.search + location.hash, '?play=1#demo');
+  assert.equal(store.get(key), 'classic');
+  rig.choose('sky');
+  assert.equal(boot(location.search).rig.style, 'sky');
+  listeners.storage({ key: 'career', newValue: 'safe' });
+  assert.equal(rig.style, 'sky');
+  listeners.storage({ key, newValue: null });
+  assert.equal(rig.style, 'classic');
+  listeners.pageshow({ persisted: true });
+  assert.equal(rig.style, 'sky');
+  listeners.storage({ key: null, newValue: null });
+  assert.equal(rig.style, 'classic');
+  assert.equal(boot('', true).rig.style, 'classic');
+  assert.equal(boot('?look=sky', true).rig.style, 'sky');
+  assert.deepEqual(
+    [...store],
+    [
+      ['career', 'saved'],
+      [key, 'sky'],
+    ]
+  );
+}
 function length(ends, i = 0) {
   const a = ends[i],
     b = ends[i + 1];
@@ -154,7 +213,7 @@ for (const style of [...StarRig.ids, 'cast']) {
   }
 }
 console.log({ samples, contacts, styles: StarRig.ids.length });
-assert.ok(events.some((e) => e.type === 'star:style' && e.detail === 'classic'));
+assert.ok(events.some((e) => e.type === 'star:style' && e.detail === 'sky'));
 StarRig.choose('sky');
 const { motionWeight, projectedBalance } = StarRig;
 for (const name of ['rig-v32-reference', 'rig', 'locomotion']) {
@@ -302,7 +361,7 @@ for (const [index, id] of StarRig.ids.entries()) {
   assert.deepEqual(Promenade.at(2.34, 'hero', id), pair[index]);
 }
 assert.equal(StarRig.style, 'classic');
-assert.equal(Promenade.at(2.34).study.stride, pair[1].study.stride);
+assert.equal(Promenade.at(2.34).study.stride, pair[StarRig.ids.indexOf(StarRig.style)].study.stride);
 
 // Cross-fade walk → run → walk while moving on the street. A change of
 // wardrobe in a second tab must not remap the whole journey onto a new

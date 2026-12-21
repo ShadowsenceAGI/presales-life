@@ -34,6 +34,7 @@ try {
   assert.match(home.headers.get('Content-Type'), /^text\/html/);
   assert.equal(await home.text(), await readFile(new URL('index.html', root), 'utf8'));
   for (const [path, mime] of [
+    ['index.html?look=classic#town', 'text/html'],
     ['life.html#home', 'text/html'],
     ['motion-preview.html?mode=duo', 'text/html'],
     ['character-lab.html', 'text/html'],
@@ -42,6 +43,7 @@ try {
     ['source/play-shell.css', 'text/css'],
     ['assets/v17/chars/manifest.json', 'application/json'],
     ['assets/v17/chars/xingche-classic.png', 'image/png'],
+    ['assets/v17/portraits/game/xingche-classic.png', 'image/png'],
     ['assets/v17/promenade.jpg', 'image/jpeg'],
     ['docs/images/v110-motion.webp', 'image/webp'],
   ]) {

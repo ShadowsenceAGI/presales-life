@@ -20,7 +20,7 @@ class LocalImage extends Image {
 
 const compare = process.argv.includes('--compare');
 const video = compare || process.argv.includes('--video');
-const classic = process.argv.includes('--classic');
+const variant = process.argv.includes('--sky') ? 'sky' : process.argv.includes('--classic') ? 'classic' : '';
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
 async function init(style) {
   const runtime = vm.createContext({
@@ -34,12 +34,12 @@ async function init(style) {
   for (const module of ['star-rig', 'consultant', 'team-art', 'actor-motion', 'promenade', 'v17-sprite-rig'])
     vm.runInContext(readFileSync('source/' + module + '.js', 'utf8'), runtime, { filename: module + '.js' });
   const { Promenade, V17SpriteRig, HeroRig } = runtime;
-  runtime.StarRig.choose(style, false);
+  if (style) runtime.StarRig.choose(style, false);
   await V17SpriteRig.preload(['hero']);
   assert.ok(V17SpriteRig.isAtlasReady('hero'), 'Missing hero artwork');
   return { Promenade, HeroRig };
 }
-const tracks = await Promise.all((compare ? ['sky', 'classic'] : [classic ? 'classic' : 'sky']).map(init));
+const tracks = await Promise.all((compare ? ['classic', 'sky'] : [variant]).map(init));
 const { duration, ground, height } = tracks[0].Promenade;
 const background = await loadImage('assets/v17/promenade.jpg');
 const w = compare ? 1620 : video ? 1920 : 864,
@@ -64,7 +64,7 @@ for (const i of tracks.keys()) {
     back.font = 'bold 19px sans-serif';
     back.fillText(i ? '02' : '01', 20, 30);
     back.fillStyle = '#f4fcff';
-    back.fillText(i ? 'CLASSIC' : 'SKY', 62, 30);
+    back.fillText(i ? 'SKY' : 'CLASSIC', 62, 30);
     back.restore();
   }
 }
@@ -111,8 +111,7 @@ function draw(frame) {
 }
 if (video) {
   mkdirSync('dist', { recursive: true });
-  const output =
-    'dist/presales-life-v' + version + '-' + (compare ? 'compare' : classic ? 'classic' : 'motion') + '.mp4';
+  const output = 'dist/presales-life-v' + version + '-' + (compare ? 'compare' : variant || 'motion') + '.mp4';
   const proc = spawn(
     'ffmpeg',
     [
@@ -210,7 +209,7 @@ if (video) {
     parts.push(chunk('ANMF', Buffer.concat([header, bitstream])));
     last = x;
   }
-  const output = 'docs/images/v' + version.replaceAll('.', '') + (classic ? '-classic' : '-motion') + '.webp';
+  const output = 'docs/images/v' + version.replaceAll('.', '') + '-' + (variant || 'motion') + '.webp';
   mkdirSync('docs/images', { recursive: true });
   writeFileSync(output, chunk('RIFF', Buffer.concat(parts)));
   console.log(output);

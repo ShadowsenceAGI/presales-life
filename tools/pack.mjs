@@ -32,6 +32,7 @@ const files = [
   'tools/pack.mjs',
   'tools/capture-motion.mjs',
   'tools/paint-input.mjs',
+  'tools/render-portraits.mjs',
   'package.json',
   'package-lock.json',
   'LICENSE',
