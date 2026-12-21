@@ -1,0 +1,7055 @@
+{
+  "version": "7-original-pixel-parts-1",
+  "coordinateSystem": "All root/pivot/end/joint points and spriteBox values are relative to each direction original zero frame; source coordinates are also retained.",
+  "sourceRGB": "assets/hero-v5/hero-five-view-design.png",
+  "sourceAlpha": "assets/hero-v7/zero-five.png",
+  "sourceRGBSHA256": "9bf95e9d607c26059e1cbe9d5a8d7555c841c01d28db248f1a6a1385635b9d2e",
+  "sourceAlphaSHA256": "1f8dcdb980729e994e800ec2f636336c370126ccaae4990defbee2395ab68546",
+  "rgbPolicy": "Every nontransparent pixel is copied from the approved source at the same coordinate. No redraw, recolor, fill or scaling.",
+  "alphaPolicy": "Source alpha >= 240 is set to 255; values 0..239 are unchanged. This is a matte-only correction explicitly requested for mesh seam prevention.",
+  "anchorPolicy": "Shoulder/elbow/hip/knee positions under clothing are authored estimates for rotation, not anatomy measured through clothing. Wrist/cuff and ankle/sole landmarks are directly visible. Never change zero proportions to fit inferred joints.",
+  "directions": {
+    "S": {
+      "frameSourceXYWH": [
+        24,
+        141,
+        316,
+        634
+      ],
+      "zeroImageSize": [
+        316,
+        634
+      ],
+      "zeroFile": "assets/hero-v7/parts/S_zero_original.png",
+      "zeroGeneratedReferenceFile": "assets/hero-v7/zero_S.png",
+      "root": [
+        156,
+        633
+      ],
+      "rootSource": [
+        180,
+        774
+      ],
+      "neck": [
+        160,
+        287
+      ],
+      "nearDefinition": "screen-left arm and leg; frontal depth is essentially symmetric",
+      "joints": {
+        "near_shoulder": [
+          80,
+          313
+        ],
+        "near_elbow": [
+          56,
+          386
+        ],
+        "near_wrist": [
+          52,
+          438
+        ],
+        "far_shoulder": [
+          234,
+          313
+        ],
+        "far_elbow": [
+          258,
+          386
+        ],
+        "far_wrist": [
+          262,
+          437
+        ],
+        "near_hip": [
+          112,
+          471
+        ],
+        "near_knee": [
+          105,
+          527
+        ],
+        "near_ankle": [
+          102,
+          569
+        ],
+        "near_toe": [
+          91,
+          625
+        ],
+        "far_hip": [
+          202,
+          471
+        ],
+        "far_knee": [
+          204,
+          527
+        ],
+        "far_ankle": [
+          205,
+          569
+        ],
+        "far_toe": [
+          224,
+          625
+        ],
+        "near_ground": [
+          92,
+          633
+        ],
+        "far_ground": [
+          218,
+          632
+        ]
+      },
+      "jointsSource": {
+        "near_shoulder": [
+          104,
+          454
+        ],
+        "near_elbow": [
+          80,
+          527
+        ],
+        "near_wrist": [
+          76,
+          579
+        ],
+        "far_shoulder": [
+          258,
+          454
+        ],
+        "far_elbow": [
+          282,
+          527
+        ],
+        "far_wrist": [
+          286,
+          578
+        ],
+        "near_hip": [
+          136,
+          612
+        ],
+        "near_knee": [
+          129,
+          668
+        ],
+        "near_ankle": [
+          126,
+          710
+        ],
+        "near_toe": [
+          115,
+          766
+        ],
+        "far_hip": [
+          226,
+          612
+        ],
+        "far_knee": [
+          228,
+          668
+        ],
+        "far_ankle": [
+          229,
+          710
+        ],
+        "far_toe": [
+          248,
+          766
+        ],
+        "near_ground": [
+          116,
+          774
+        ],
+        "far_ground": [
+          242,
+          773
+        ]
+      },
+      "sides": {
+        "near": {
+          "hip": [
+            112,
+            471
+          ],
+          "knee": [
+            105,
+            527
+          ],
+          "ankle": [
+            102,
+            569
+          ],
+          "ground": [
+            92,
+            633
+          ],
+          "groundSource": [
+            116,
+            774
+          ]
+        },
+        "far": {
+          "hip": [
+            202,
+            471
+          ],
+          "knee": [
+            204,
+            527
+          ],
+          "ankle": [
+            205,
+            569
+          ],
+          "ground": [
+            218,
+            632
+          ],
+          "groundSource": [
+            242,
+            773
+          ]
+        }
+      },
+      "drawOrderDefault": [
+        "far_upperarm",
+        "far_forearm_hand",
+        "far_thigh",
+        "far_shin",
+        "far_shoe",
+        "near_thigh",
+        "near_shin",
+        "near_shoe",
+        "pelvis",
+        "torso",
+        "near_upperarm",
+        "near_forearm_hand",
+        "head"
+      ],
+      "rotationLimitsNote": "Attachment completeness is limited by the original view. Empty/partial far-side parts require authored pose replacements when they become exposed. Do not scale existing pieces to manufacture those hidden surfaces.",
+      "parts": {
+        "head": {
+          "file": "assets/hero-v7/parts/S_head.png",
+          "spriteBox": [
+            0,
+            0,
+            316,
+            298
+          ],
+          "spriteSourceBox": [
+            24,
+            141,
+            316,
+            298
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            160,
+            287
+          ],
+          "end": [
+            160,
+            187
+          ],
+          "pivotInSprite": [
+            160,
+            287
+          ],
+          "pivotSource": [
+            184,
+            428
+          ],
+          "endSource": [
+            184,
+            328
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                15,
+                130
+              ],
+              [
+                345,
+                130
+              ],
+              [
+                345,
+                398
+              ],
+              [
+                278,
+                398
+              ],
+              [
+                245,
+                413
+              ],
+              [
+                216,
+                418
+              ],
+              [
+                214,
+                435
+              ],
+              [
+                155,
+                436
+              ],
+              [
+                152,
+                417
+              ],
+              [
+                115,
+                410
+              ],
+              [
+                82,
+                398
+              ],
+              [
+                15,
+                398
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "torso": {
+          "file": "assets/hero-v7/parts/S_torso.png",
+          "spriteBox": [
+            16,
+            266,
+            282,
+            196
+          ],
+          "spriteSourceBox": [
+            40,
+            407,
+            282,
+            196
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            160,
+            454
+          ],
+          "end": [
+            160,
+            287
+          ],
+          "pivotInSprite": [
+            144,
+            188
+          ],
+          "pivotSource": [
+            184,
+            595
+          ],
+          "endSource": [
+            184,
+            428
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                107,
+                404
+              ],
+              [
+                144,
+                409
+              ],
+              [
+                158,
+                432
+              ],
+              [
+                184,
+                440
+              ],
+              [
+                210,
+                433
+              ],
+              [
+                221,
+                411
+              ],
+              [
+                248,
+                405
+              ],
+              [
+                264,
+                425
+              ],
+              [
+                272,
+                456
+              ],
+              [
+                263,
+                506
+              ],
+              [
+                270,
+                601
+              ],
+              [
+                233,
+                604
+              ],
+              [
+                137,
+                602
+              ],
+              [
+                95,
+                601
+              ],
+              [
+                100,
+                561
+              ],
+              [
+                111,
+                500
+              ],
+              [
+                114,
+                457
+              ],
+              [
+                103,
+                438
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_upperarm": {
+          "file": "assets/hero-v7/parts/S_near_upperarm.png",
+          "spriteBox": [
+            18,
+            287,
+            65,
+            115
+          ],
+          "spriteSourceBox": [
+            42,
+            428,
+            65,
+            115
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            80,
+            313
+          ],
+          "end": [
+            56,
+            386
+          ],
+          "pivotInSprite": [
+            62,
+            26
+          ],
+          "pivotSource": [
+            104,
+            454
+          ],
+          "endSource": [
+            80,
+            527
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                94,
+                432
+              ],
+              [
+                113,
+                441
+              ],
+              [
+                121,
+                466
+              ],
+              [
+                113,
+                496
+              ],
+              [
+                103,
+                528
+              ],
+              [
+                96,
+                541
+              ],
+              [
+                54,
+                542
+              ],
+              [
+                41,
+                534
+              ],
+              [
+                58,
+                493
+              ],
+              [
+                77,
+                454
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_forearm_hand": {
+          "file": "assets/hero-v7/parts/S_near_forearm_hand.png",
+          "spriteBox": [
+            14,
+            381,
+            69,
+            101
+          ],
+          "spriteSourceBox": [
+            38,
+            522,
+            69,
+            101
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            56,
+            386
+          ],
+          "end": [
+            52,
+            438
+          ],
+          "pivotInSprite": [
+            42,
+            5
+          ],
+          "pivotSource": [
+            80,
+            527
+          ],
+          "endSource": [
+            76,
+            579
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                54,
+                522
+              ],
+              [
+                104,
+                522
+              ],
+              [
+                106,
+                544
+              ],
+              [
+                99,
+                573
+              ],
+              [
+                99,
+                605
+              ],
+              [
+                90,
+                620
+              ],
+              [
+                67,
+                623
+              ],
+              [
+                50,
+                612
+              ],
+              [
+                47,
+                583
+              ],
+              [
+                41,
+                562
+              ],
+              [
+                39,
+                542
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_upperarm": {
+          "file": "assets/hero-v7/parts/S_far_upperarm.png",
+          "spriteBox": [
+            217,
+            290,
+            79,
+            112
+          ],
+          "spriteSourceBox": [
+            241,
+            431,
+            79,
+            112
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            234,
+            313
+          ],
+          "end": [
+            258,
+            386
+          ],
+          "pivotInSprite": [
+            17,
+            23
+          ],
+          "pivotSource": [
+            258,
+            454
+          ],
+          "endSource": [
+            282,
+            527
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                268,
+                432
+              ],
+              [
+                249,
+                441
+              ],
+              [
+                241,
+                466
+              ],
+              [
+                249,
+                496
+              ],
+              [
+                259,
+                528
+              ],
+              [
+                266,
+                541
+              ],
+              [
+                308,
+                542
+              ],
+              [
+                321,
+                534
+              ],
+              [
+                304,
+                493
+              ],
+              [
+                285,
+                454
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_forearm_hand": {
+          "file": "assets/hero-v7/parts/S_far_forearm_hand.png",
+          "spriteBox": [
+            232,
+            381,
+            66,
+            101
+          ],
+          "spriteSourceBox": [
+            256,
+            522,
+            66,
+            101
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            258,
+            386
+          ],
+          "end": [
+            262,
+            437
+          ],
+          "pivotInSprite": [
+            26,
+            5
+          ],
+          "pivotSource": [
+            282,
+            527
+          ],
+          "endSource": [
+            286,
+            578
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                308,
+                522
+              ],
+              [
+                258,
+                522
+              ],
+              [
+                256,
+                544
+              ],
+              [
+                263,
+                573
+              ],
+              [
+                263,
+                605
+              ],
+              [
+                272,
+                620
+              ],
+              [
+                295,
+                623
+              ],
+              [
+                312,
+                612
+              ],
+              [
+                315,
+                583
+              ],
+              [
+                321,
+                562
+              ],
+              [
+                323,
+                542
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "pelvis": {
+          "file": "assets/hero-v7/parts/S_pelvis.png",
+          "spriteBox": [
+            23,
+            444,
+            242,
+            46
+          ],
+          "spriteSourceBox": [
+            47,
+            585,
+            242,
+            46
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            157.0,
+            471.0
+          ],
+          "end": [
+            156,
+            633
+          ],
+          "pivotInSprite": [
+            134.0,
+            27.0
+          ],
+          "pivotSource": [
+            181.0,
+            612.0
+          ],
+          "endSource": [
+            180,
+            774
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                98,
+                585
+              ],
+              [
+                269,
+                585
+              ],
+              [
+                266,
+                617
+              ],
+              [
+                263,
+                630
+              ],
+              [
+                195,
+                632
+              ],
+              [
+                181,
+                626
+              ],
+              [
+                169,
+                632
+              ],
+              [
+                97,
+                630
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_thigh": {
+          "file": "assets/hero-v7/parts/S_near_thigh.png",
+          "spriteBox": [
+            66,
+            481,
+            92,
+            55
+          ],
+          "spriteSourceBox": [
+            90,
+            622,
+            92,
+            55
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            112,
+            471
+          ],
+          "end": [
+            105,
+            527
+          ],
+          "pivotInSprite": [
+            46,
+            -10
+          ],
+          "pivotSource": [
+            136,
+            612
+          ],
+          "endSource": [
+            129,
+            668
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                96,
+                622
+              ],
+              [
+                180,
+                622
+              ],
+              [
+                175,
+                645
+              ],
+              [
+                169,
+                676
+              ],
+              [
+                89,
+                676
+              ],
+              [
+                91,
+                649
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_shin": {
+          "file": "assets/hero-v7/parts/S_near_shin.png",
+          "spriteBox": [
+            60,
+            517,
+            98,
+            61
+          ],
+          "spriteSourceBox": [
+            84,
+            658,
+            98,
+            61
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            105,
+            527
+          ],
+          "end": [
+            102,
+            569
+          ],
+          "pivotInSprite": [
+            45,
+            10
+          ],
+          "pivotSource": [
+            129,
+            668
+          ],
+          "endSource": [
+            126,
+            710
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                91,
+                661
+              ],
+              [
+                171,
+                661
+              ],
+              [
+                168,
+                697
+              ],
+              [
+                160,
+                717
+              ],
+              [
+                142,
+                724
+              ],
+              [
+                109,
+                720
+              ],
+              [
+                88,
+                707
+              ],
+              [
+                85,
+                690
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_shoe": {
+          "file": "assets/hero-v7/parts/S_near_shoe.png",
+          "spriteBox": [
+            41,
+            556,
+            105,
+            78
+          ],
+          "spriteSourceBox": [
+            65,
+            697,
+            105,
+            78
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            102,
+            569
+          ],
+          "end": [
+            91,
+            625
+          ],
+          "pivotInSprite": [
+            61,
+            13
+          ],
+          "pivotSource": [
+            126,
+            710
+          ],
+          "endSource": [
+            115,
+            766
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                68,
+                703
+              ],
+              [
+                164,
+                703
+              ],
+              [
+                164,
+                780
+              ],
+              [
+                68,
+                780
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_thigh": {
+          "file": "assets/hero-v7/parts/S_far_thigh.png",
+          "spriteBox": [
+            157,
+            481,
+            88,
+            55
+          ],
+          "spriteSourceBox": [
+            181,
+            622,
+            88,
+            55
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            202,
+            471
+          ],
+          "end": [
+            204,
+            527
+          ],
+          "pivotInSprite": [
+            45,
+            -10
+          ],
+          "pivotSource": [
+            226,
+            612
+          ],
+          "endSource": [
+            228,
+            668
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                181,
+                622
+              ],
+              [
+                267,
+                622
+              ],
+              [
+                267,
+                653
+              ],
+              [
+                269,
+                677
+              ],
+              [
+                190,
+                676
+              ],
+              [
+                186,
+                646
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_shin": {
+          "file": "assets/hero-v7/parts/S_far_shin.png",
+          "spriteBox": [
+            159,
+            519,
+            90,
+            59
+          ],
+          "spriteSourceBox": [
+            183,
+            660,
+            90,
+            59
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            204,
+            527
+          ],
+          "end": [
+            205,
+            569
+          ],
+          "pivotInSprite": [
+            45,
+            8
+          ],
+          "pivotSource": [
+            228,
+            668
+          ],
+          "endSource": [
+            229,
+            710
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                189,
+                662
+              ],
+              [
+                269,
+                662
+              ],
+              [
+                270,
+                697
+              ],
+              [
+                264,
+                717
+              ],
+              [
+                226,
+                724
+              ],
+              [
+                195,
+                714
+              ],
+              [
+                190,
+                691
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_shoe": {
+          "file": "assets/hero-v7/parts/S_far_shoe.png",
+          "spriteBox": [
+            164,
+            556,
+            102,
+            78
+          ],
+          "spriteSourceBox": [
+            188,
+            697,
+            102,
+            78
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            205,
+            569
+          ],
+          "end": [
+            224,
+            625
+          ],
+          "pivotInSprite": [
+            41,
+            13
+          ],
+          "pivotSource": [
+            229,
+            710
+          ],
+          "endSource": [
+            248,
+            766
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                190,
+                702
+              ],
+              [
+                290,
+                702
+              ],
+              [
+                290,
+                780
+              ],
+              [
+                190,
+                780
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        }
+      },
+      "convenience": {
+        "near_arm": {
+          "file": "assets/hero-v7/parts/S_near_arm.png",
+          "spriteBox": [
+            14,
+            287,
+            69,
+            195
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            80,
+            313
+          ],
+          "end": [
+            52,
+            438
+          ],
+          "pivotInSprite": [
+            66,
+            26
+          ],
+          "visible": true
+        },
+        "far_arm": {
+          "file": "assets/hero-v7/parts/S_far_arm.png",
+          "spriteBox": [
+            217,
+            290,
+            81,
+            192
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            234,
+            313
+          ],
+          "end": [
+            262,
+            437
+          ],
+          "pivotInSprite": [
+            17,
+            23
+          ],
+          "visible": true
+        },
+        "near_leg": {
+          "file": "assets/hero-v7/parts/S_near_leg.png",
+          "spriteBox": [
+            60,
+            481,
+            98,
+            97
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            112,
+            471
+          ],
+          "end": [
+            102,
+            569
+          ],
+          "pivotInSprite": [
+            52,
+            -10
+          ],
+          "visible": true,
+          "knee": [
+            105,
+            527
+          ],
+          "containsShoe": false
+        },
+        "far_leg": {
+          "file": "assets/hero-v7/parts/S_far_leg.png",
+          "spriteBox": [
+            157,
+            481,
+            92,
+            97
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            202,
+            471
+          ],
+          "end": [
+            205,
+            569
+          ],
+          "pivotInSprite": [
+            45,
+            -10
+          ],
+          "visible": true,
+          "knee": [
+            204,
+            527
+          ],
+          "containsShoe": false
+        },
+        "torso_clean": {
+          "file": "assets/hero-v7/parts/S_torso_clean.png",
+          "spriteBox": [
+            16,
+            266,
+            282,
+            196
+          ],
+          "root": [
+            156,
+            633
+          ],
+          "pivot": [
+            160,
+            454
+          ],
+          "end": [
+            160,
+            287
+          ],
+          "pivotInSprite": [
+            144,
+            188
+          ],
+          "visible": true
+        }
+      }
+    },
+    "SE": {
+      "frameSourceXYWH": [
+        362,
+        144,
+        317,
+        634
+      ],
+      "zeroImageSize": [
+        317,
+        634
+      ],
+      "zeroFile": "assets/hero-v7/parts/SE_zero_original.png",
+      "zeroGeneratedReferenceFile": "assets/hero-v7/zero_SE.png",
+      "root": [
+        168,
+        633
+      ],
+      "rootSource": [
+        530,
+        777
+      ],
+      "neck": [
+        176,
+        279
+      ],
+      "nearDefinition": "screen-left sleeve and left/low shoe; far arm partially hidden by torso",
+      "joints": {
+        "near_shoulder": [
+          89,
+          310
+        ],
+        "near_elbow": [
+          70,
+          385
+        ],
+        "near_wrist": [
+          68,
+          435
+        ],
+        "far_shoulder": [
+          259,
+          315
+        ],
+        "far_elbow": [
+          271,
+          386
+        ],
+        "far_wrist": [
+          269,
+          432
+        ],
+        "near_hip": [
+          124,
+          471
+        ],
+        "near_knee": [
+          116,
+          528
+        ],
+        "near_ankle": [
+          110,
+          568
+        ],
+        "near_toe": [
+          103,
+          626
+        ],
+        "far_hip": [
+          207,
+          468
+        ],
+        "far_knee": [
+          206,
+          525
+        ],
+        "far_ankle": [
+          206,
+          562
+        ],
+        "far_toe": [
+          243,
+          612
+        ],
+        "near_ground": [
+          102,
+          633
+        ],
+        "far_ground": [
+          226,
+          621
+        ]
+      },
+      "jointsSource": {
+        "near_shoulder": [
+          451,
+          454
+        ],
+        "near_elbow": [
+          432,
+          529
+        ],
+        "near_wrist": [
+          430,
+          579
+        ],
+        "far_shoulder": [
+          621,
+          459
+        ],
+        "far_elbow": [
+          633,
+          530
+        ],
+        "far_wrist": [
+          631,
+          576
+        ],
+        "near_hip": [
+          486,
+          615
+        ],
+        "near_knee": [
+          478,
+          672
+        ],
+        "near_ankle": [
+          472,
+          712
+        ],
+        "near_toe": [
+          465,
+          770
+        ],
+        "far_hip": [
+          569,
+          612
+        ],
+        "far_knee": [
+          568,
+          669
+        ],
+        "far_ankle": [
+          568,
+          706
+        ],
+        "far_toe": [
+          605,
+          756
+        ],
+        "near_ground": [
+          464,
+          777
+        ],
+        "far_ground": [
+          588,
+          765
+        ]
+      },
+      "sides": {
+        "near": {
+          "hip": [
+            124,
+            471
+          ],
+          "knee": [
+            116,
+            528
+          ],
+          "ankle": [
+            110,
+            568
+          ],
+          "ground": [
+            102,
+            633
+          ],
+          "groundSource": [
+            464,
+            777
+          ]
+        },
+        "far": {
+          "hip": [
+            207,
+            468
+          ],
+          "knee": [
+            206,
+            525
+          ],
+          "ankle": [
+            206,
+            562
+          ],
+          "ground": [
+            226,
+            621
+          ],
+          "groundSource": [
+            588,
+            765
+          ]
+        }
+      },
+      "drawOrderDefault": [
+        "far_upperarm",
+        "far_forearm_hand",
+        "far_thigh",
+        "far_shin",
+        "far_shoe",
+        "near_thigh",
+        "near_shin",
+        "near_shoe",
+        "pelvis",
+        "torso",
+        "near_upperarm",
+        "near_forearm_hand",
+        "head"
+      ],
+      "rotationLimitsNote": "Attachment completeness is limited by the original view. Empty/partial far-side parts require authored pose replacements when they become exposed. Do not scale existing pieces to manufacture those hidden surfaces.",
+      "parts": {
+        "head": {
+          "file": "assets/hero-v7/parts/SE_head.png",
+          "spriteBox": [
+            0,
+            0,
+            317,
+            291
+          ],
+          "spriteSourceBox": [
+            362,
+            144,
+            317,
+            291
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            176,
+            279
+          ],
+          "end": [
+            176,
+            179
+          ],
+          "pivotInSprite": [
+            176,
+            279
+          ],
+          "pivotSource": [
+            538,
+            423
+          ],
+          "endSource": [
+            538,
+            323
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                350,
+                130
+              ],
+              [
+                690,
+                130
+              ],
+              [
+                690,
+                399
+              ],
+              [
+                640,
+                397
+              ],
+              [
+                602,
+                411
+              ],
+              [
+                562,
+                416
+              ],
+              [
+                558,
+                432
+              ],
+              [
+                519,
+                434
+              ],
+              [
+                510,
+                420
+              ],
+              [
+                476,
+                407
+              ],
+              [
+                443,
+                400
+              ],
+              [
+                350,
+                400
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "torso": {
+          "file": "assets/hero-v7/parts/SE_torso.png",
+          "spriteBox": [
+            27,
+            256,
+            268,
+            203
+          ],
+          "spriteSourceBox": [
+            389,
+            400,
+            268,
+            203
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            176,
+            451
+          ],
+          "end": [
+            176,
+            279
+          ],
+          "pivotInSprite": [
+            149,
+            195
+          ],
+          "pivotSource": [
+            538,
+            595
+          ],
+          "endSource": [
+            538,
+            423
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                446,
+                400
+              ],
+              [
+                486,
+                399
+              ],
+              [
+                508,
+                412
+              ],
+              [
+                520,
+                430
+              ],
+              [
+                540,
+                435
+              ],
+              [
+                560,
+                429
+              ],
+              [
+                571,
+                410
+              ],
+              [
+                592,
+                406
+              ],
+              [
+                610,
+                423
+              ],
+              [
+                621,
+                451
+              ],
+              [
+                622,
+                599
+              ],
+              [
+                603,
+                603
+              ],
+              [
+                508,
+                604
+              ],
+              [
+                455,
+                592
+              ],
+              [
+                461,
+                561
+              ],
+              [
+                475,
+                531
+              ],
+              [
+                487,
+                496
+              ],
+              [
+                490,
+                468
+              ],
+              [
+                477,
+                444
+              ],
+              [
+                448,
+                429
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_upperarm": {
+          "file": "assets/hero-v7/parts/SE_near_upperarm.png",
+          "spriteBox": [
+            30,
+            280,
+            82,
+            119
+          ],
+          "spriteSourceBox": [
+            392,
+            424,
+            82,
+            119
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            89,
+            310
+          ],
+          "end": [
+            70,
+            385
+          ],
+          "pivotInSprite": [
+            59,
+            30
+          ],
+          "pivotSource": [
+            451,
+            454
+          ],
+          "endSource": [
+            432,
+            529
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                438,
+                432
+              ],
+              [
+                460,
+                440
+              ],
+              [
+                478,
+                463
+              ],
+              [
+                479,
+                491
+              ],
+              [
+                469,
+                522
+              ],
+              [
+                458,
+                541
+              ],
+              [
+                408,
+                542
+              ],
+              [
+                391,
+                532
+              ],
+              [
+                405,
+                488
+              ],
+              [
+                421,
+                454
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_forearm_hand": {
+          "file": "assets/hero-v7/parts/SE_near_forearm_hand.png",
+          "spriteBox": [
+            26,
+            377,
+            86,
+            104
+          ],
+          "spriteSourceBox": [
+            388,
+            521,
+            86,
+            104
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            70,
+            385
+          ],
+          "end": [
+            68,
+            435
+          ],
+          "pivotInSprite": [
+            44,
+            8
+          ],
+          "pivotSource": [
+            432,
+            529
+          ],
+          "endSource": [
+            430,
+            579
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                406,
+                521
+              ],
+              [
+                468,
+                524
+              ],
+              [
+                466,
+                548
+              ],
+              [
+                457,
+                578
+              ],
+              [
+                456,
+                601
+              ],
+              [
+                444,
+                621
+              ],
+              [
+                420,
+                625
+              ],
+              [
+                403,
+                615
+              ],
+              [
+                400,
+                583
+              ],
+              [
+                393,
+                568
+              ],
+              [
+                389,
+                548
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_upperarm": {
+          "file": "assets/hero-v7/parts/SE_far_upperarm.png",
+          "spriteBox": [
+            247,
+            296,
+            47,
+            113
+          ],
+          "spriteSourceBox": [
+            609,
+            440,
+            47,
+            113
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            259,
+            315
+          ],
+          "end": [
+            271,
+            386
+          ],
+          "pivotInSprite": [
+            12,
+            19
+          ],
+          "pivotSource": [
+            621,
+            459
+          ],
+          "endSource": [
+            633,
+            530
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                614,
+                440
+              ],
+              [
+                628,
+                454
+              ],
+              [
+                641,
+                491
+              ],
+              [
+                652,
+                531
+              ],
+              [
+                651,
+                549
+              ],
+              [
+                619,
+                552
+              ],
+              [
+                609,
+                530
+              ],
+              [
+                609,
+                486
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_forearm_hand": {
+          "file": "assets/hero-v7/parts/SE_far_forearm_hand.png",
+          "spriteBox": [
+            248,
+            383,
+            46,
+            88
+          ],
+          "spriteSourceBox": [
+            610,
+            527,
+            46,
+            88
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            271,
+            386
+          ],
+          "end": [
+            269,
+            432
+          ],
+          "pivotInSprite": [
+            23,
+            3
+          ],
+          "pivotSource": [
+            633,
+            530
+          ],
+          "endSource": [
+            631,
+            576
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                618,
+                527
+              ],
+              [
+                650,
+                530
+              ],
+              [
+                655,
+                552
+              ],
+              [
+                647,
+                576
+              ],
+              [
+                647,
+                599
+              ],
+              [
+                635,
+                614
+              ],
+              [
+                615,
+                615
+              ],
+              [
+                610,
+                598
+              ],
+              [
+                615,
+                574
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "pelvis": {
+          "file": "assets/hero-v7/parts/SE_pelvis.png",
+          "spriteBox": [
+            39,
+            439,
+            242,
+            58
+          ],
+          "spriteSourceBox": [
+            401,
+            583,
+            242,
+            58
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            165.5,
+            469.5
+          ],
+          "end": [
+            168,
+            633
+          ],
+          "pivotInSprite": [
+            126.5,
+            30.5
+          ],
+          "pivotSource": [
+            527.5,
+            613.5
+          ],
+          "endSource": [
+            530,
+            777
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                454,
+                581
+              ],
+              [
+                622,
+                579
+              ],
+              [
+                613,
+                619
+              ],
+              [
+                607,
+                639
+              ],
+              [
+                544,
+                645
+              ],
+              [
+                529,
+                637
+              ],
+              [
+                519,
+                646
+              ],
+              [
+                446,
+                640
+              ],
+              [
+                448,
+                614
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_thigh": {
+          "file": "assets/hero-v7/parts/SE_near_thigh.png",
+          "spriteBox": [
+            74,
+            488,
+            100,
+            49
+          ],
+          "spriteSourceBox": [
+            436,
+            632,
+            100,
+            49
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            124,
+            471
+          ],
+          "end": [
+            116,
+            528
+          ],
+          "pivotInSprite": [
+            50,
+            -17
+          ],
+          "pivotSource": [
+            486,
+            615
+          ],
+          "endSource": [
+            478,
+            672
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                447,
+                632
+              ],
+              [
+                535,
+                632
+              ],
+              [
+                527,
+                658
+              ],
+              [
+                519,
+                681
+              ],
+              [
+                431,
+                680
+              ],
+              [
+                438,
+                652
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_shin": {
+          "file": "assets/hero-v7/parts/SE_near_shin.png",
+          "spriteBox": [
+            68,
+            523,
+            90,
+            54
+          ],
+          "spriteSourceBox": [
+            430,
+            667,
+            90,
+            54
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            116,
+            528
+          ],
+          "end": [
+            110,
+            568
+          ],
+          "pivotInSprite": [
+            48,
+            5
+          ],
+          "pivotSource": [
+            478,
+            672
+          ],
+          "endSource": [
+            472,
+            712
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                434,
+                668
+              ],
+              [
+                519,
+                667
+              ],
+              [
+                515,
+                700
+              ],
+              [
+                502,
+                719
+              ],
+              [
+                475,
+                726
+              ],
+              [
+                440,
+                719
+              ],
+              [
+                430,
+                702
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_shoe": {
+          "file": "assets/hero-v7/parts/SE_near_shoe.png",
+          "spriteBox": [
+            58,
+            555,
+            97,
+            79
+          ],
+          "spriteSourceBox": [
+            420,
+            699,
+            97,
+            79
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            110,
+            568
+          ],
+          "end": [
+            103,
+            626
+          ],
+          "pivotInSprite": [
+            52,
+            13
+          ],
+          "pivotSource": [
+            472,
+            712
+          ],
+          "endSource": [
+            465,
+            770
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                418,
+                703
+              ],
+              [
+                510,
+                703
+              ],
+              [
+                510,
+                783
+              ],
+              [
+                418,
+                783
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_thigh": {
+          "file": "assets/hero-v7/parts/SE_far_thigh.png",
+          "spriteBox": [
+            167,
+            488,
+            84,
+            48
+          ],
+          "spriteSourceBox": [
+            529,
+            632,
+            84,
+            48
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            207,
+            468
+          ],
+          "end": [
+            206,
+            525
+          ],
+          "pivotInSprite": [
+            40,
+            -20
+          ],
+          "pivotSource": [
+            569,
+            612
+          ],
+          "endSource": [
+            568,
+            669
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                534,
+                633
+              ],
+              [
+                609,
+                630
+              ],
+              [
+                605,
+                657
+              ],
+              [
+                600,
+                679
+              ],
+              [
+                528,
+                680
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_shin": {
+          "file": "assets/hero-v7/parts/SE_far_shin.png",
+          "spriteBox": [
+            162,
+            519,
+            81,
+            52
+          ],
+          "spriteSourceBox": [
+            524,
+            663,
+            81,
+            52
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            206,
+            525
+          ],
+          "end": [
+            206,
+            562
+          ],
+          "pivotInSprite": [
+            44,
+            6
+          ],
+          "pivotSource": [
+            568,
+            669
+          ],
+          "endSource": [
+            568,
+            706
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                528,
+                666
+              ],
+              [
+                601,
+                665
+              ],
+              [
+                600,
+                698
+              ],
+              [
+                590,
+                714
+              ],
+              [
+                561,
+                721
+              ],
+              [
+                528,
+                710
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_shoe": {
+          "file": "assets/hero-v7/parts/SE_far_shoe.png",
+          "spriteBox": [
+            160,
+            550,
+            121,
+            80
+          ],
+          "spriteSourceBox": [
+            522,
+            694,
+            121,
+            80
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            206,
+            562
+          ],
+          "end": [
+            243,
+            612
+          ],
+          "pivotInSprite": [
+            46,
+            12
+          ],
+          "pivotSource": [
+            568,
+            706
+          ],
+          "endSource": [
+            605,
+            756
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                522,
+                698
+              ],
+              [
+                644,
+                698
+              ],
+              [
+                644,
+                772
+              ],
+              [
+                522,
+                772
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        }
+      },
+      "convenience": {
+        "near_arm": {
+          "file": "assets/hero-v7/parts/SE_near_arm.png",
+          "spriteBox": [
+            26,
+            280,
+            86,
+            201
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            89,
+            310
+          ],
+          "end": [
+            68,
+            435
+          ],
+          "pivotInSprite": [
+            63,
+            30
+          ],
+          "visible": true
+        },
+        "far_arm": {
+          "file": "assets/hero-v7/parts/SE_far_arm.png",
+          "spriteBox": [
+            247,
+            296,
+            47,
+            175
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            259,
+            315
+          ],
+          "end": [
+            269,
+            432
+          ],
+          "pivotInSprite": [
+            12,
+            19
+          ],
+          "visible": true
+        },
+        "near_leg": {
+          "file": "assets/hero-v7/parts/SE_near_leg.png",
+          "spriteBox": [
+            68,
+            488,
+            106,
+            89
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            124,
+            471
+          ],
+          "end": [
+            110,
+            568
+          ],
+          "pivotInSprite": [
+            56,
+            -17
+          ],
+          "visible": true,
+          "knee": [
+            116,
+            528
+          ],
+          "containsShoe": false
+        },
+        "far_leg": {
+          "file": "assets/hero-v7/parts/SE_far_leg.png",
+          "spriteBox": [
+            162,
+            488,
+            89,
+            83
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            207,
+            468
+          ],
+          "end": [
+            206,
+            562
+          ],
+          "pivotInSprite": [
+            45,
+            -20
+          ],
+          "visible": true,
+          "knee": [
+            206,
+            525
+          ],
+          "containsShoe": false
+        },
+        "torso_clean": {
+          "file": "assets/hero-v7/parts/SE_torso_clean.png",
+          "spriteBox": [
+            27,
+            256,
+            268,
+            203
+          ],
+          "root": [
+            168,
+            633
+          ],
+          "pivot": [
+            176,
+            451
+          ],
+          "end": [
+            176,
+            279
+          ],
+          "pivotInSprite": [
+            149,
+            195
+          ],
+          "visible": true
+        }
+      }
+    },
+    "E": {
+      "frameSourceXYWH": [
+        713,
+        143,
+        305,
+        634
+      ],
+      "zeroImageSize": [
+        305,
+        634
+      ],
+      "zeroFile": "assets/hero-v7/parts/E_zero_original.png",
+      "zeroGeneratedReferenceFile": "assets/hero-v7/zero_E.png",
+      "root": [
+        167,
+        633
+      ],
+      "rootSource": [
+        880,
+        776
+      ],
+      "neck": [
+        182,
+        274
+      ],
+      "nearDefinition": "left blue sleeve immediately below orange strap is foreground; entire far arm stays behind torso",
+      "joints": {
+        "near_shoulder": [
+          141,
+          322
+        ],
+        "near_elbow": [
+          141,
+          392
+        ],
+        "near_wrist": [
+          141,
+          440
+        ],
+        "far_shoulder": [
+          204,
+          313
+        ],
+        "far_elbow": [
+          216,
+          381
+        ],
+        "far_wrist": [
+          225,
+          428
+        ],
+        "near_hip": [
+          163,
+          473
+        ],
+        "near_knee": [
+          147,
+          525
+        ],
+        "near_ankle": [
+          140,
+          573
+        ],
+        "near_toe": [
+          200,
+          621
+        ],
+        "far_hip": [
+          191,
+          468
+        ],
+        "far_knee": [
+          191,
+          524
+        ],
+        "far_ankle": [
+          194,
+          561
+        ],
+        "far_toe": [
+          232,
+          598
+        ],
+        "near_ground": [
+          162,
+          633
+        ],
+        "far_ground": [
+          217,
+          610
+        ]
+      },
+      "jointsSource": {
+        "near_shoulder": [
+          854,
+          465
+        ],
+        "near_elbow": [
+          854,
+          535
+        ],
+        "near_wrist": [
+          854,
+          583
+        ],
+        "far_shoulder": [
+          917,
+          456
+        ],
+        "far_elbow": [
+          929,
+          524
+        ],
+        "far_wrist": [
+          938,
+          571
+        ],
+        "near_hip": [
+          876,
+          616
+        ],
+        "near_knee": [
+          860,
+          668
+        ],
+        "near_ankle": [
+          853,
+          716
+        ],
+        "near_toe": [
+          913,
+          764
+        ],
+        "far_hip": [
+          904,
+          611
+        ],
+        "far_knee": [
+          904,
+          667
+        ],
+        "far_ankle": [
+          907,
+          704
+        ],
+        "far_toe": [
+          945,
+          741
+        ],
+        "near_ground": [
+          875,
+          776
+        ],
+        "far_ground": [
+          930,
+          753
+        ]
+      },
+      "sides": {
+        "near": {
+          "hip": [
+            163,
+            473
+          ],
+          "knee": [
+            147,
+            525
+          ],
+          "ankle": [
+            140,
+            573
+          ],
+          "ground": [
+            162,
+            633
+          ],
+          "groundSource": [
+            875,
+            776
+          ]
+        },
+        "far": {
+          "hip": [
+            191,
+            468
+          ],
+          "knee": [
+            191,
+            524
+          ],
+          "ankle": [
+            194,
+            561
+          ],
+          "ground": [
+            217,
+            610
+          ],
+          "groundSource": [
+            930,
+            753
+          ]
+        }
+      },
+      "drawOrderDefault": [
+        "far_upperarm",
+        "far_forearm_hand",
+        "far_thigh",
+        "far_shin",
+        "far_shoe",
+        "near_thigh",
+        "near_shin",
+        "near_shoe",
+        "pelvis",
+        "torso",
+        "near_upperarm",
+        "near_forearm_hand",
+        "head"
+      ],
+      "rotationLimitsNote": "Attachment completeness is limited by the original view. Empty/partial far-side parts require authored pose replacements when they become exposed. Do not scale existing pieces to manufacture those hidden surfaces.",
+      "parts": {
+        "head": {
+          "file": "assets/hero-v7/parts/E_head.png",
+          "spriteBox": [
+            0,
+            0,
+            305,
+            283
+          ],
+          "spriteSourceBox": [
+            713,
+            143,
+            305,
+            283
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            182,
+            274
+          ],
+          "end": [
+            182,
+            174
+          ],
+          "pivotInSprite": [
+            182,
+            274
+          ],
+          "pivotSource": [
+            895,
+            417
+          ],
+          "endSource": [
+            895,
+            317
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                705,
+                130
+              ],
+              [
+                1025,
+                130
+              ],
+              [
+                1025,
+                398
+              ],
+              [
+                969,
+                403
+              ],
+              [
+                952,
+                416
+              ],
+              [
+                914,
+                416
+              ],
+              [
+                899,
+                429
+              ],
+              [
+                879,
+                424
+              ],
+              [
+                868,
+                411
+              ],
+              [
+                837,
+                407
+              ],
+              [
+                806,
+                408
+              ],
+              [
+                779,
+                400
+              ],
+              [
+                705,
+                400
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "torso": {
+          "file": "assets/hero-v7/parts/E_torso.png",
+          "spriteBox": [
+            43,
+            260,
+            199,
+            195
+          ],
+          "spriteSourceBox": [
+            756,
+            403,
+            199,
+            195
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            182,
+            447
+          ],
+          "end": [
+            182,
+            274
+          ],
+          "pivotInSprite": [
+            139,
+            187
+          ],
+          "pivotSource": [
+            895,
+            590
+          ],
+          "endSource": [
+            895,
+            417
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                799,
+                401
+              ],
+              [
+                850,
+                401
+              ],
+              [
+                882,
+                409
+              ],
+              [
+                908,
+                419
+              ],
+              [
+                927,
+                436
+              ],
+              [
+                941,
+                477
+              ],
+              [
+                949,
+                532
+              ],
+              [
+                951,
+                586
+              ],
+              [
+                929,
+                599
+              ],
+              [
+                883,
+                598
+              ],
+              [
+                813,
+                589
+              ],
+              [
+                815,
+                570
+              ],
+              [
+                826,
+                528
+              ],
+              [
+                837,
+                481
+              ],
+              [
+                828,
+                455
+              ],
+              [
+                800,
+                437
+              ]
+            ],
+            [
+              [
+                794,
+                416
+              ],
+              [
+                819,
+                417
+              ],
+              [
+                830,
+                438
+              ],
+              [
+                829,
+                485
+              ],
+              [
+                826,
+                573
+              ],
+              [
+                784,
+                576
+              ],
+              [
+                757,
+                563
+              ],
+              [
+                755,
+                505
+              ],
+              [
+                761,
+                466
+              ],
+              [
+                771,
+                440
+              ],
+              [
+                794,
+                436
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_upperarm": {
+          "file": "assets/hero-v7/parts/E_near_upperarm.png",
+          "spriteBox": [
+            105,
+            300,
+            76,
+            102
+          ],
+          "spriteSourceBox": [
+            818,
+            443,
+            76,
+            102
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            141,
+            322
+          ],
+          "end": [
+            141,
+            392
+          ],
+          "pivotInSprite": [
+            36,
+            22
+          ],
+          "pivotSource": [
+            854,
+            465
+          ],
+          "endSource": [
+            854,
+            535
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                842,
+                443
+              ],
+              [
+                868,
+                443
+              ],
+              [
+                888,
+                455
+              ],
+              [
+                896,
+                479
+              ],
+              [
+                893,
+                515
+              ],
+              [
+                886,
+                544
+              ],
+              [
+                826,
+                544
+              ],
+              [
+                814,
+                532
+              ],
+              [
+                818,
+                501
+              ],
+              [
+                822,
+                474
+              ],
+              [
+                827,
+                456
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_forearm_hand": {
+          "file": "assets/hero-v7/parts/E_near_forearm_hand.png",
+          "spriteBox": [
+            65,
+            385,
+            120,
+            95
+          ],
+          "spriteSourceBox": [
+            778,
+            528,
+            120,
+            95
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            141,
+            392
+          ],
+          "end": [
+            141,
+            440
+          ],
+          "pivotInSprite": [
+            76,
+            7
+          ],
+          "pivotSource": [
+            854,
+            535
+          ],
+          "endSource": [
+            854,
+            583
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                817,
+                528
+              ],
+              [
+                892,
+                528
+              ],
+              [
+                897,
+                552
+              ],
+              [
+                890,
+                579
+              ],
+              [
+                891,
+                607
+              ],
+              [
+                883,
+                623
+              ],
+              [
+                849,
+                624
+              ],
+              [
+                835,
+                614
+              ],
+              [
+                831,
+                592
+              ],
+              [
+                814,
+                584
+              ],
+              [
+                810,
+                559
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_upperarm": {
+          "file": "assets/hero-v7/parts/E_far_upperarm.png",
+          "spriteBox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "spriteSourceBox": [
+            713,
+            143,
+            1,
+            1
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            204,
+            313
+          ],
+          "end": [
+            216,
+            381
+          ],
+          "pivotInSprite": [
+            204,
+            313
+          ],
+          "pivotSource": [
+            917,
+            456
+          ],
+          "endSource": [
+            929,
+            524
+          ],
+          "visible": false,
+          "visibilityNote": "fully occluded by torso in original; empty attachment, no invented pixels",
+          "polygonSource": [],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_forearm_hand": {
+          "file": "assets/hero-v7/parts/E_far_forearm_hand.png",
+          "spriteBox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "spriteSourceBox": [
+            713,
+            143,
+            1,
+            1
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            216,
+            381
+          ],
+          "end": [
+            225,
+            428
+          ],
+          "pivotInSprite": [
+            216,
+            381
+          ],
+          "pivotSource": [
+            929,
+            524
+          ],
+          "endSource": [
+            938,
+            571
+          ],
+          "visible": false,
+          "visibilityNote": "fully occluded by torso in original; empty attachment, no invented pixels",
+          "polygonSource": [],
+          "rgbaOriginalRGBExact": true
+        },
+        "pelvis": {
+          "file": "assets/hero-v7/parts/E_pelvis.png",
+          "spriteBox": [
+            3,
+            440,
+            286,
+            58
+          ],
+          "spriteSourceBox": [
+            716,
+            583,
+            286,
+            58
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            177.0,
+            470.5
+          ],
+          "end": [
+            167,
+            633
+          ],
+          "pivotInSprite": [
+            174.0,
+            30.5
+          ],
+          "pivotSource": [
+            890.0,
+            613.5
+          ],
+          "endSource": [
+            880,
+            776
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                815,
+                583
+              ],
+              [
+                934,
+                584
+              ],
+              [
+                930,
+                620
+              ],
+              [
+                925,
+                639
+              ],
+              [
+                821,
+                640
+              ],
+              [
+                820,
+                619
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_thigh": {
+          "file": "assets/hero-v7/parts/E_near_thigh.png",
+          "spriteBox": [
+            94,
+            489,
+            115,
+            48
+          ],
+          "spriteSourceBox": [
+            807,
+            632,
+            115,
+            48
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            163,
+            473
+          ],
+          "end": [
+            147,
+            525
+          ],
+          "pivotInSprite": [
+            69,
+            -16
+          ],
+          "pivotSource": [
+            876,
+            616
+          ],
+          "endSource": [
+            860,
+            668
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                818,
+                631
+              ],
+              [
+                925,
+                630
+              ],
+              [
+                919,
+                650
+              ],
+              [
+                909,
+                679
+              ],
+              [
+                804,
+                679
+              ],
+              [
+                813,
+                649
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_shin": {
+          "file": "assets/hero-v7/parts/E_near_shin.png",
+          "spriteBox": [
+            93,
+            522,
+            105,
+            57
+          ],
+          "spriteSourceBox": [
+            806,
+            665,
+            105,
+            57
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            147,
+            525
+          ],
+          "end": [
+            140,
+            573
+          ],
+          "pivotInSprite": [
+            54,
+            3
+          ],
+          "pivotSource": [
+            860,
+            668
+          ],
+          "endSource": [
+            853,
+            716
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                809,
+                665
+              ],
+              [
+                910,
+                665
+              ],
+              [
+                902,
+                694
+              ],
+              [
+                892,
+                718
+              ],
+              [
+                860,
+                727
+              ],
+              [
+                817,
+                719
+              ],
+              [
+                803,
+                700
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_shoe": {
+          "file": "assets/hero-v7/parts/E_near_shoe.png",
+          "spriteBox": [
+            89,
+            562,
+            140,
+            72
+          ],
+          "spriteSourceBox": [
+            802,
+            705,
+            140,
+            72
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            140,
+            573
+          ],
+          "end": [
+            200,
+            621
+          ],
+          "pivotInSprite": [
+            51,
+            11
+          ],
+          "pivotSource": [
+            853,
+            716
+          ],
+          "endSource": [
+            913,
+            764
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                807,
+                709
+              ],
+              [
+                836,
+                712
+              ],
+              [
+                861,
+                713
+              ],
+              [
+                876,
+                706
+              ],
+              [
+                892,
+                708
+              ],
+              [
+                899,
+                724
+              ],
+              [
+                918,
+                730
+              ],
+              [
+                935,
+                746
+              ],
+              [
+                939,
+                765
+              ],
+              [
+                925,
+                779
+              ],
+              [
+                868,
+                782
+              ],
+              [
+                800,
+                769
+              ],
+              [
+                799,
+                740
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_thigh": {
+          "file": "assets/hero-v7/parts/E_far_thigh.png",
+          "spriteBox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "spriteSourceBox": [
+            713,
+            143,
+            1,
+            1
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            191,
+            468
+          ],
+          "end": [
+            191,
+            524
+          ],
+          "pivotInSprite": [
+            191,
+            468
+          ],
+          "pivotSource": [
+            904,
+            611
+          ],
+          "endSource": [
+            904,
+            667
+          ],
+          "visible": false,
+          "visibilityNote": "fully occluded by near thigh in original; empty attachment, no invented pixels",
+          "polygonSource": [],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_shin": {
+          "file": "assets/hero-v7/parts/E_far_shin.png",
+          "spriteBox": [
+            190,
+            535,
+            11,
+            26
+          ],
+          "spriteSourceBox": [
+            903,
+            678,
+            11,
+            26
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            191,
+            524
+          ],
+          "end": [
+            194,
+            561
+          ],
+          "pivotInSprite": [
+            1,
+            -11
+          ],
+          "pivotSource": [
+            904,
+            667
+          ],
+          "endSource": [
+            907,
+            704
+          ],
+          "visible": true,
+          "visibilityNote": "only visible outside the near-leg silhouette; partial attachment",
+          "polygonSource": [
+            [
+              [
+                903,
+                672
+              ],
+              [
+                916,
+                674
+              ],
+              [
+                913,
+                694
+              ],
+              [
+                929,
+                709
+              ],
+              [
+                917,
+                718
+              ],
+              [
+                894,
+                716
+              ],
+              [
+                893,
+                701
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_shoe": {
+          "file": "assets/hero-v7/parts/E_far_shoe.png",
+          "spriteBox": [
+            174,
+            546,
+            73,
+            70
+          ],
+          "spriteSourceBox": [
+            887,
+            689,
+            73,
+            70
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            194,
+            561
+          ],
+          "end": [
+            232,
+            598
+          ],
+          "pivotInSprite": [
+            20,
+            15
+          ],
+          "pivotSource": [
+            907,
+            704
+          ],
+          "endSource": [
+            945,
+            741
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                886,
+                690
+              ],
+              [
+                910,
+                690
+              ],
+              [
+                928,
+                703
+              ],
+              [
+                947,
+                713
+              ],
+              [
+                962,
+                731
+              ],
+              [
+                963,
+                749
+              ],
+              [
+                941,
+                760
+              ],
+              [
+                920,
+                756
+              ],
+              [
+                913,
+                736
+              ],
+              [
+                902,
+                723
+              ],
+              [
+                884,
+                720
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        }
+      },
+      "convenience": {
+        "near_arm": {
+          "file": "assets/hero-v7/parts/E_near_arm.png",
+          "spriteBox": [
+            65,
+            300,
+            120,
+            180
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            141,
+            322
+          ],
+          "end": [
+            141,
+            440
+          ],
+          "pivotInSprite": [
+            76,
+            22
+          ],
+          "visible": true
+        },
+        "far_arm": {
+          "file": "assets/hero-v7/parts/E_far_arm.png",
+          "spriteBox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            204,
+            313
+          ],
+          "end": [
+            225,
+            428
+          ],
+          "pivotInSprite": [
+            204,
+            313
+          ],
+          "visible": false
+        },
+        "near_leg": {
+          "file": "assets/hero-v7/parts/E_near_leg.png",
+          "spriteBox": [
+            93,
+            489,
+            116,
+            90
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            163,
+            473
+          ],
+          "end": [
+            140,
+            573
+          ],
+          "pivotInSprite": [
+            70,
+            -16
+          ],
+          "visible": true,
+          "knee": [
+            147,
+            525
+          ],
+          "containsShoe": false
+        },
+        "far_leg": {
+          "file": "assets/hero-v7/parts/E_far_leg.png",
+          "spriteBox": [
+            190,
+            535,
+            11,
+            26
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            191,
+            468
+          ],
+          "end": [
+            194,
+            561
+          ],
+          "pivotInSprite": [
+            1,
+            -67
+          ],
+          "visible": true,
+          "knee": [
+            191,
+            524
+          ],
+          "containsShoe": false
+        },
+        "torso_clean": {
+          "file": "assets/hero-v7/parts/E_torso_clean.png",
+          "spriteBox": [
+            43,
+            260,
+            199,
+            195
+          ],
+          "root": [
+            167,
+            633
+          ],
+          "pivot": [
+            182,
+            447
+          ],
+          "end": [
+            182,
+            274
+          ],
+          "pivotInSprite": [
+            139,
+            187
+          ],
+          "visible": true
+        }
+      }
+    },
+    "NE": {
+      "frameSourceXYWH": [
+        1060,
+        145,
+        314,
+        629
+      ],
+      "zeroImageSize": [
+        314,
+        629
+      ],
+      "zeroFile": "assets/hero-v7/parts/NE_zero_original.png",
+      "zeroGeneratedReferenceFile": "assets/hero-v7/zero_NE.png",
+      "root": [
+        170,
+        628
+      ],
+      "rootSource": [
+        1230,
+        773
+      ],
+      "neck": [
+        191,
+        271
+      ],
+      "nearDefinition": "screen-right arm and leg are foreground; left arm is mostly behind backpack",
+      "joints": {
+        "near_shoulder": [
+          216,
+          318
+        ],
+        "near_elbow": [
+          230,
+          394
+        ],
+        "near_wrist": [
+          233,
+          442
+        ],
+        "far_shoulder": [
+          63,
+          331
+        ],
+        "far_elbow": [
+          47,
+          400
+        ],
+        "far_wrist": [
+          61,
+          433
+        ],
+        "near_hip": [
+          195,
+          473
+        ],
+        "near_knee": [
+          198,
+          531
+        ],
+        "near_ankle": [
+          197,
+          574
+        ],
+        "near_toe": [
+          257,
+          614
+        ],
+        "far_hip": [
+          117,
+          473
+        ],
+        "far_knee": [
+          110,
+          529
+        ],
+        "far_ankle": [
+          108,
+          568
+        ],
+        "far_toe": [
+          86,
+          610
+        ],
+        "near_ground": [
+          210,
+          628
+        ],
+        "far_ground": [
+          107,
+          618
+        ]
+      },
+      "jointsSource": {
+        "near_shoulder": [
+          1276,
+          463
+        ],
+        "near_elbow": [
+          1290,
+          539
+        ],
+        "near_wrist": [
+          1293,
+          587
+        ],
+        "far_shoulder": [
+          1123,
+          476
+        ],
+        "far_elbow": [
+          1107,
+          545
+        ],
+        "far_wrist": [
+          1121,
+          578
+        ],
+        "near_hip": [
+          1255,
+          618
+        ],
+        "near_knee": [
+          1258,
+          676
+        ],
+        "near_ankle": [
+          1257,
+          719
+        ],
+        "near_toe": [
+          1317,
+          759
+        ],
+        "far_hip": [
+          1177,
+          618
+        ],
+        "far_knee": [
+          1170,
+          674
+        ],
+        "far_ankle": [
+          1168,
+          713
+        ],
+        "far_toe": [
+          1146,
+          755
+        ],
+        "near_ground": [
+          1270,
+          773
+        ],
+        "far_ground": [
+          1167,
+          763
+        ]
+      },
+      "sides": {
+        "near": {
+          "hip": [
+            195,
+            473
+          ],
+          "knee": [
+            198,
+            531
+          ],
+          "ankle": [
+            197,
+            574
+          ],
+          "ground": [
+            210,
+            628
+          ],
+          "groundSource": [
+            1270,
+            773
+          ]
+        },
+        "far": {
+          "hip": [
+            117,
+            473
+          ],
+          "knee": [
+            110,
+            529
+          ],
+          "ankle": [
+            108,
+            568
+          ],
+          "ground": [
+            107,
+            618
+          ],
+          "groundSource": [
+            1167,
+            763
+          ]
+        }
+      },
+      "drawOrderDefault": [
+        "far_upperarm",
+        "far_forearm_hand",
+        "far_thigh",
+        "far_shin",
+        "far_shoe",
+        "near_thigh",
+        "near_shin",
+        "near_shoe",
+        "pelvis",
+        "torso",
+        "near_upperarm",
+        "near_forearm_hand",
+        "head"
+      ],
+      "rotationLimitsNote": "Attachment completeness is limited by the original view. Empty/partial far-side parts require authored pose replacements when they become exposed. Do not scale existing pieces to manufacture those hidden surfaces.",
+      "parts": {
+        "head": {
+          "file": "assets/hero-v7/parts/NE_head.png",
+          "spriteBox": [
+            0,
+            0,
+            314,
+            276
+          ],
+          "spriteSourceBox": [
+            1060,
+            145,
+            314,
+            276
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            191,
+            271
+          ],
+          "end": [
+            191,
+            171
+          ],
+          "pivotInSprite": [
+            191,
+            271
+          ],
+          "pivotSource": [
+            1251,
+            416
+          ],
+          "endSource": [
+            1251,
+            316
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1050,
+                130
+              ],
+              [
+                1390,
+                130
+              ],
+              [
+                1390,
+                401
+              ],
+              [
+                1331,
+                399
+              ],
+              [
+                1311,
+                414
+              ],
+              [
+                1282,
+                419
+              ],
+              [
+                1257,
+                420
+              ],
+              [
+                1233,
+                410
+              ],
+              [
+                1208,
+                414
+              ],
+              [
+                1193,
+                405
+              ],
+              [
+                1166,
+                412
+              ],
+              [
+                1141,
+                405
+              ],
+              [
+                1115,
+                400
+              ],
+              [
+                1050,
+                400
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "torso": {
+          "file": "assets/hero-v7/parts/NE_torso.png",
+          "spriteBox": [
+            33,
+            259,
+            241,
+            197
+          ],
+          "spriteSourceBox": [
+            1093,
+            404,
+            241,
+            197
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            191,
+            448
+          ],
+          "end": [
+            191,
+            271
+          ],
+          "pivotInSprite": [
+            158,
+            189
+          ],
+          "pivotSource": [
+            1251,
+            593
+          ],
+          "endSource": [
+            1251,
+            416
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1143,
+                401
+              ],
+              [
+                1192,
+                400
+              ],
+              [
+                1240,
+                406
+              ],
+              [
+                1268,
+                415
+              ],
+              [
+                1287,
+                438
+              ],
+              [
+                1289,
+                477
+              ],
+              [
+                1270,
+                534
+              ],
+              [
+                1288,
+                599
+              ],
+              [
+                1227,
+                603
+              ],
+              [
+                1135,
+                597
+              ],
+              [
+                1134,
+                564
+              ],
+              [
+                1143,
+                526
+              ],
+              [
+                1152,
+                477
+              ],
+              [
+                1139,
+                442
+              ]
+            ],
+            [
+              [
+                1147,
+                417
+              ],
+              [
+                1185,
+                416
+              ],
+              [
+                1205,
+                437
+              ],
+              [
+                1229,
+                447
+              ],
+              [
+                1241,
+                482
+              ],
+              [
+                1243,
+                550
+              ],
+              [
+                1229,
+                580
+              ],
+              [
+                1193,
+                585
+              ],
+              [
+                1111,
+                580
+              ],
+              [
+                1099,
+                558
+              ],
+              [
+                1096,
+                492
+              ],
+              [
+                1104,
+                458
+              ],
+              [
+                1138,
+                437
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_upperarm": {
+          "file": "assets/hero-v7/parts/NE_near_upperarm.png",
+          "spriteBox": [
+            184,
+            295,
+            90,
+            131
+          ],
+          "spriteSourceBox": [
+            1244,
+            440,
+            90,
+            131
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            216,
+            318
+          ],
+          "end": [
+            230,
+            394
+          ],
+          "pivotInSprite": [
+            32,
+            23
+          ],
+          "pivotSource": [
+            1276,
+            463
+          ],
+          "endSource": [
+            1290,
+            539
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1261,
+                440
+              ],
+              [
+                1290,
+                442
+              ],
+              [
+                1306,
+                462
+              ],
+              [
+                1306,
+                491
+              ],
+              [
+                1320,
+                524
+              ],
+              [
+                1331,
+                550
+              ],
+              [
+                1326,
+                568
+              ],
+              [
+                1279,
+                570
+              ],
+              [
+                1251,
+                544
+              ],
+              [
+                1244,
+                509
+              ],
+              [
+                1245,
+                476
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_forearm_hand": {
+          "file": "assets/hero-v7/parts/NE_near_forearm_hand.png",
+          "spriteBox": [
+            194,
+            390,
+            81,
+            89
+          ],
+          "spriteSourceBox": [
+            1254,
+            535,
+            81,
+            89
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            230,
+            394
+          ],
+          "end": [
+            233,
+            442
+          ],
+          "pivotInSprite": [
+            36,
+            4
+          ],
+          "pivotSource": [
+            1290,
+            539
+          ],
+          "endSource": [
+            1293,
+            587
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1257,
+                535
+              ],
+              [
+                1321,
+                535
+              ],
+              [
+                1335,
+                559
+              ],
+              [
+                1327,
+                587
+              ],
+              [
+                1327,
+                607
+              ],
+              [
+                1317,
+                624
+              ],
+              [
+                1291,
+                625
+              ],
+              [
+                1275,
+                613
+              ],
+              [
+                1270,
+                588
+              ],
+              [
+                1254,
+                570
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_upperarm": {
+          "file": "assets/hero-v7/parts/NE_far_upperarm.png",
+          "spriteBox": [
+            33,
+            367,
+            16,
+            50
+          ],
+          "spriteSourceBox": [
+            1093,
+            512,
+            16,
+            50
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            63,
+            331
+          ],
+          "end": [
+            47,
+            400
+          ],
+          "pivotInSprite": [
+            30,
+            -36
+          ],
+          "pivotSource": [
+            1123,
+            476
+          ],
+          "endSource": [
+            1107,
+            545
+          ],
+          "visible": true,
+          "visibilityNote": "only a narrow blue sliver remains visible at the left edge of the backpack",
+          "polygonSource": [
+            [
+              [
+                1102,
+                511
+              ],
+              [
+                1111,
+                515
+              ],
+              [
+                1115,
+                551
+              ],
+              [
+                1106,
+                562
+              ],
+              [
+                1095,
+                560
+              ],
+              [
+                1091,
+                542
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_forearm_hand": {
+          "file": "assets/hero-v7/parts/NE_far_forearm_hand.png",
+          "spriteBox": [
+            40,
+            410,
+            41,
+            62
+          ],
+          "spriteSourceBox": [
+            1100,
+            555,
+            41,
+            62
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            47,
+            400
+          ],
+          "end": [
+            61,
+            433
+          ],
+          "pivotInSprite": [
+            7,
+            -10
+          ],
+          "pivotSource": [
+            1107,
+            545
+          ],
+          "endSource": [
+            1121,
+            578
+          ],
+          "visible": true,
+          "visibilityNote": "partial sleeve plus hand below backpack; no unseen surface reconstructed",
+          "polygonSource": [
+            [
+              [
+                1103,
+                555
+              ],
+              [
+                1120,
+                556
+              ],
+              [
+                1136,
+                578
+              ],
+              [
+                1140,
+                600
+              ],
+              [
+                1135,
+                616
+              ],
+              [
+                1117,
+                614
+              ],
+              [
+                1108,
+                604
+              ],
+              [
+                1104,
+                584
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "pelvis": {
+          "file": "assets/hero-v7/parts/NE_pelvis.png",
+          "spriteBox": [
+            52,
+            446,
+            217,
+            56
+          ],
+          "spriteSourceBox": [
+            1112,
+            591,
+            217,
+            56
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            156.0,
+            473.0
+          ],
+          "end": [
+            170,
+            628
+          ],
+          "pivotInSprite": [
+            104.0,
+            27.0
+          ],
+          "pivotSource": [
+            1216.0,
+            618.0
+          ],
+          "endSource": [
+            1230,
+            773
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1136,
+                591
+              ],
+              [
+                1296,
+                591
+              ],
+              [
+                1297,
+                627
+              ],
+              [
+                1293,
+                646
+              ],
+              [
+                1223,
+                651
+              ],
+              [
+                1211,
+                642
+              ],
+              [
+                1201,
+                650
+              ],
+              [
+                1137,
+                646
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_thigh": {
+          "file": "assets/hero-v7/parts/NE_near_thigh.png",
+          "spriteBox": [
+            151,
+            494,
+            87,
+            47
+          ],
+          "spriteSourceBox": [
+            1211,
+            639,
+            87,
+            47
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            195,
+            473
+          ],
+          "end": [
+            198,
+            531
+          ],
+          "pivotInSprite": [
+            44,
+            -21
+          ],
+          "pivotSource": [
+            1255,
+            618
+          ],
+          "endSource": [
+            1258,
+            676
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1212,
+                639
+              ],
+              [
+                1297,
+                638
+              ],
+              [
+                1295,
+                661
+              ],
+              [
+                1291,
+                685
+              ],
+              [
+                1214,
+                686
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_shin": {
+          "file": "assets/hero-v7/parts/NE_near_shin.png",
+          "spriteBox": [
+            149,
+            523,
+            86,
+            58
+          ],
+          "spriteSourceBox": [
+            1209,
+            668,
+            86,
+            58
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            198,
+            531
+          ],
+          "end": [
+            197,
+            574
+          ],
+          "pivotInSprite": [
+            49,
+            8
+          ],
+          "pivotSource": [
+            1258,
+            676
+          ],
+          "endSource": [
+            1257,
+            719
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1213,
+                671
+              ],
+              [
+                1293,
+                670
+              ],
+              [
+                1294,
+                706
+              ],
+              [
+                1287,
+                725
+              ],
+              [
+                1222,
+                726
+              ],
+              [
+                1210,
+                709
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_shoe": {
+          "file": "assets/hero-v7/parts/NE_near_shoe.png",
+          "spriteBox": [
+            152,
+            561,
+            131,
+            68
+          ],
+          "spriteSourceBox": [
+            1212,
+            706,
+            131,
+            68
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            197,
+            574
+          ],
+          "end": [
+            257,
+            614
+          ],
+          "pivotInSprite": [
+            45,
+            13
+          ],
+          "pivotSource": [
+            1257,
+            719
+          ],
+          "endSource": [
+            1317,
+            759
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1212,
+                712
+              ],
+              [
+                1343,
+                712
+              ],
+              [
+                1343,
+                779
+              ],
+              [
+                1212,
+                779
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_thigh": {
+          "file": "assets/hero-v7/parts/NE_far_thigh.png",
+          "spriteBox": [
+            68,
+            493,
+            84,
+            48
+          ],
+          "spriteSourceBox": [
+            1128,
+            638,
+            84,
+            48
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            117,
+            473
+          ],
+          "end": [
+            110,
+            529
+          ],
+          "pivotInSprite": [
+            49,
+            -20
+          ],
+          "pivotSource": [
+            1177,
+            618
+          ],
+          "endSource": [
+            1170,
+            674
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1136,
+                638
+              ],
+              [
+                1214,
+                639
+              ],
+              [
+                1210,
+                664
+              ],
+              [
+                1204,
+                686
+              ],
+              [
+                1124,
+                683
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_shin": {
+          "file": "assets/hero-v7/parts/NE_far_shin.png",
+          "spriteBox": [
+            63,
+            527,
+            86,
+            51
+          ],
+          "spriteSourceBox": [
+            1123,
+            672,
+            86,
+            51
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            110,
+            529
+          ],
+          "end": [
+            108,
+            568
+          ],
+          "pivotInSprite": [
+            47,
+            2
+          ],
+          "pivotSource": [
+            1170,
+            674
+          ],
+          "endSource": [
+            1168,
+            713
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1127,
+                671
+              ],
+              [
+                1206,
+                673
+              ],
+              [
+                1203,
+                709
+              ],
+              [
+                1197,
+                722
+              ],
+              [
+                1130,
+                723
+              ],
+              [
+                1121,
+                707
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_shoe": {
+          "file": "assets/hero-v7/parts/NE_far_shoe.png",
+          "spriteBox": [
+            58,
+            555,
+            103,
+            71
+          ],
+          "spriteSourceBox": [
+            1118,
+            700,
+            103,
+            71
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            108,
+            568
+          ],
+          "end": [
+            86,
+            610
+          ],
+          "pivotInSprite": [
+            50,
+            13
+          ],
+          "pivotSource": [
+            1168,
+            713
+          ],
+          "endSource": [
+            1146,
+            755
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1118,
+                703
+              ],
+              [
+                1221,
+                703
+              ],
+              [
+                1221,
+                770
+              ],
+              [
+                1118,
+                770
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        }
+      },
+      "convenience": {
+        "near_arm": {
+          "file": "assets/hero-v7/parts/NE_near_arm.png",
+          "spriteBox": [
+            184,
+            295,
+            91,
+            184
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            216,
+            318
+          ],
+          "end": [
+            233,
+            442
+          ],
+          "pivotInSprite": [
+            32,
+            23
+          ],
+          "visible": true
+        },
+        "far_arm": {
+          "file": "assets/hero-v7/parts/NE_far_arm.png",
+          "spriteBox": [
+            33,
+            367,
+            48,
+            105
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            63,
+            331
+          ],
+          "end": [
+            61,
+            433
+          ],
+          "pivotInSprite": [
+            30,
+            -36
+          ],
+          "visible": true
+        },
+        "near_leg": {
+          "file": "assets/hero-v7/parts/NE_near_leg.png",
+          "spriteBox": [
+            149,
+            494,
+            89,
+            87
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            195,
+            473
+          ],
+          "end": [
+            197,
+            574
+          ],
+          "pivotInSprite": [
+            46,
+            -21
+          ],
+          "visible": true,
+          "knee": [
+            198,
+            531
+          ],
+          "containsShoe": false
+        },
+        "far_leg": {
+          "file": "assets/hero-v7/parts/NE_far_leg.png",
+          "spriteBox": [
+            63,
+            493,
+            89,
+            85
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            117,
+            473
+          ],
+          "end": [
+            108,
+            568
+          ],
+          "pivotInSprite": [
+            54,
+            -20
+          ],
+          "visible": true,
+          "knee": [
+            110,
+            529
+          ],
+          "containsShoe": false
+        },
+        "torso_clean": {
+          "file": "assets/hero-v7/parts/NE_torso_clean.png",
+          "spriteBox": [
+            33,
+            259,
+            241,
+            197
+          ],
+          "root": [
+            170,
+            628
+          ],
+          "pivot": [
+            191,
+            448
+          ],
+          "end": [
+            191,
+            271
+          ],
+          "pivotInSprite": [
+            158,
+            189
+          ],
+          "visible": true
+        }
+      }
+    },
+    "N": {
+      "frameSourceXYWH": [
+        1430,
+        141,
+        312,
+        631
+      ],
+      "zeroImageSize": [
+        312,
+        631
+      ],
+      "zeroFile": "assets/hero-v7/parts/N_zero_original.png",
+      "zeroGeneratedReferenceFile": "assets/hero-v7/zero_N.png",
+      "root": [
+        155,
+        630
+      ],
+      "rootSource": [
+        1585,
+        771
+      ],
+      "neck": [
+        155,
+        279
+      ],
+      "nearDefinition": "screen-right arm and leg are designated near; rear-view depth is essentially symmetric",
+      "joints": {
+        "near_shoulder": [
+          238,
+          315
+        ],
+        "near_elbow": [
+          259,
+          391
+        ],
+        "near_wrist": [
+          257,
+          441
+        ],
+        "far_shoulder": [
+          72,
+          315
+        ],
+        "far_elbow": [
+          51,
+          391
+        ],
+        "far_wrist": [
+          53,
+          441
+        ],
+        "near_hip": [
+          199,
+          471
+        ],
+        "near_knee": [
+          203,
+          529
+        ],
+        "near_ankle": [
+          202,
+          577
+        ],
+        "near_toe": [
+          210,
+          623
+        ],
+        "far_hip": [
+          111,
+          471
+        ],
+        "far_knee": [
+          107,
+          529
+        ],
+        "far_ankle": [
+          108,
+          577
+        ],
+        "far_toe": [
+          101,
+          623
+        ],
+        "near_ground": [
+          214,
+          630
+        ],
+        "far_ground": [
+          101,
+          630
+        ]
+      },
+      "jointsSource": {
+        "near_shoulder": [
+          1668,
+          456
+        ],
+        "near_elbow": [
+          1689,
+          532
+        ],
+        "near_wrist": [
+          1687,
+          582
+        ],
+        "far_shoulder": [
+          1502,
+          456
+        ],
+        "far_elbow": [
+          1481,
+          532
+        ],
+        "far_wrist": [
+          1483,
+          582
+        ],
+        "near_hip": [
+          1629,
+          612
+        ],
+        "near_knee": [
+          1633,
+          670
+        ],
+        "near_ankle": [
+          1632,
+          718
+        ],
+        "near_toe": [
+          1640,
+          764
+        ],
+        "far_hip": [
+          1541,
+          612
+        ],
+        "far_knee": [
+          1537,
+          670
+        ],
+        "far_ankle": [
+          1538,
+          718
+        ],
+        "far_toe": [
+          1531,
+          764
+        ],
+        "near_ground": [
+          1644,
+          771
+        ],
+        "far_ground": [
+          1531,
+          771
+        ]
+      },
+      "sides": {
+        "near": {
+          "hip": [
+            199,
+            471
+          ],
+          "knee": [
+            203,
+            529
+          ],
+          "ankle": [
+            202,
+            577
+          ],
+          "ground": [
+            214,
+            630
+          ],
+          "groundSource": [
+            1644,
+            771
+          ]
+        },
+        "far": {
+          "hip": [
+            111,
+            471
+          ],
+          "knee": [
+            107,
+            529
+          ],
+          "ankle": [
+            108,
+            577
+          ],
+          "ground": [
+            101,
+            630
+          ],
+          "groundSource": [
+            1531,
+            771
+          ]
+        }
+      },
+      "drawOrderDefault": [
+        "far_upperarm",
+        "far_forearm_hand",
+        "far_thigh",
+        "far_shin",
+        "far_shoe",
+        "near_thigh",
+        "near_shin",
+        "near_shoe",
+        "pelvis",
+        "torso",
+        "near_upperarm",
+        "near_forearm_hand",
+        "head"
+      ],
+      "rotationLimitsNote": "Attachment completeness is limited by the original view. Empty/partial far-side parts require authored pose replacements when they become exposed. Do not scale existing pieces to manufacture those hidden surfaces.",
+      "parts": {
+        "head": {
+          "file": "assets/hero-v7/parts/N_head.png",
+          "spriteBox": [
+            0,
+            0,
+            312,
+            268
+          ],
+          "spriteSourceBox": [
+            1430,
+            141,
+            312,
+            268
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            155,
+            279
+          ],
+          "end": [
+            155,
+            179
+          ],
+          "pivotInSprite": [
+            155,
+            279
+          ],
+          "pivotSource": [
+            1585,
+            420
+          ],
+          "endSource": [
+            1585,
+            320
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1420,
+                130
+              ],
+              [
+                1750,
+                130
+              ],
+              [
+                1750,
+                399
+              ],
+              [
+                1701,
+                400
+              ],
+              [
+                1676,
+                398
+              ],
+              [
+                1652,
+                405
+              ],
+              [
+                1625,
+                407
+              ],
+              [
+                1608,
+                414
+              ],
+              [
+                1585,
+                408
+              ],
+              [
+                1565,
+                415
+              ],
+              [
+                1545,
+                407
+              ],
+              [
+                1528,
+                408
+              ],
+              [
+                1507,
+                398
+              ],
+              [
+                1469,
+                400
+              ],
+              [
+                1420,
+                399
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "torso": {
+          "file": "assets/hero-v7/parts/N_torso.png",
+          "spriteBox": [
+            20,
+            262,
+            272,
+            198
+          ],
+          "spriteSourceBox": [
+            1450,
+            403,
+            272,
+            198
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            155,
+            452
+          ],
+          "end": [
+            155,
+            279
+          ],
+          "pivotInSprite": [
+            135,
+            190
+          ],
+          "pivotSource": [
+            1585,
+            593
+          ],
+          "endSource": [
+            1585,
+            420
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1514,
+                402
+              ],
+              [
+                1657,
+                402
+              ],
+              [
+                1671,
+                427
+              ],
+              [
+                1671,
+                464
+              ],
+              [
+                1657,
+                511
+              ],
+              [
+                1672,
+                600
+              ],
+              [
+                1500,
+                600
+              ],
+              [
+                1505,
+                555
+              ],
+              [
+                1512,
+                502
+              ],
+              [
+                1499,
+                456
+              ],
+              [
+                1504,
+                425
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_upperarm": {
+          "file": "assets/hero-v7/parts/N_near_upperarm.png",
+          "spriteBox": [
+            215,
+            292,
+            76,
+            113
+          ],
+          "spriteSourceBox": [
+            1645,
+            433,
+            76,
+            113
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            238,
+            315
+          ],
+          "end": [
+            259,
+            391
+          ],
+          "pivotInSprite": [
+            23,
+            23
+          ],
+          "pivotSource": [
+            1668,
+            456
+          ],
+          "endSource": [
+            1689,
+            532
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1672,
+                432
+              ],
+              [
+                1654,
+                445
+              ],
+              [
+                1645,
+                469
+              ],
+              [
+                1648,
+                496
+              ],
+              [
+                1657,
+                528
+              ],
+              [
+                1668,
+                544
+              ],
+              [
+                1706,
+                545
+              ],
+              [
+                1721,
+                533
+              ],
+              [
+                1706,
+                491
+              ],
+              [
+                1687,
+                451
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_forearm_hand": {
+          "file": "assets/hero-v7/parts/N_near_forearm_hand.png",
+          "spriteBox": [
+            225,
+            383,
+            69,
+            96
+          ],
+          "spriteSourceBox": [
+            1655,
+            524,
+            69,
+            96
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            259,
+            391
+          ],
+          "end": [
+            257,
+            441
+          ],
+          "pivotInSprite": [
+            34,
+            8
+          ],
+          "pivotSource": [
+            1689,
+            532
+          ],
+          "endSource": [
+            1687,
+            582
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1710,
+                524
+              ],
+              [
+                1655,
+                526
+              ],
+              [
+                1656,
+                552
+              ],
+              [
+                1664,
+                579
+              ],
+              [
+                1664,
+                603
+              ],
+              [
+                1674,
+                619
+              ],
+              [
+                1696,
+                620
+              ],
+              [
+                1709,
+                608
+              ],
+              [
+                1711,
+                582
+              ],
+              [
+                1720,
+                562
+              ],
+              [
+                1722,
+                543
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_upperarm": {
+          "file": "assets/hero-v7/parts/N_far_upperarm.png",
+          "spriteBox": [
+            21,
+            293,
+            75,
+            112
+          ],
+          "spriteSourceBox": [
+            1451,
+            434,
+            75,
+            112
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            72,
+            315
+          ],
+          "end": [
+            51,
+            391
+          ],
+          "pivotInSprite": [
+            51,
+            22
+          ],
+          "pivotSource": [
+            1502,
+            456
+          ],
+          "endSource": [
+            1481,
+            532
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1498,
+                432
+              ],
+              [
+                1516,
+                445
+              ],
+              [
+                1525,
+                469
+              ],
+              [
+                1522,
+                496
+              ],
+              [
+                1513,
+                528
+              ],
+              [
+                1502,
+                544
+              ],
+              [
+                1464,
+                545
+              ],
+              [
+                1449,
+                533
+              ],
+              [
+                1464,
+                491
+              ],
+              [
+                1483,
+                451
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_forearm_hand": {
+          "file": "assets/hero-v7/parts/N_far_forearm_hand.png",
+          "spriteBox": [
+            19,
+            383,
+            67,
+            96
+          ],
+          "spriteSourceBox": [
+            1449,
+            524,
+            67,
+            96
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            51,
+            391
+          ],
+          "end": [
+            53,
+            441
+          ],
+          "pivotInSprite": [
+            32,
+            8
+          ],
+          "pivotSource": [
+            1481,
+            532
+          ],
+          "endSource": [
+            1483,
+            582
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1460,
+                524
+              ],
+              [
+                1515,
+                526
+              ],
+              [
+                1514,
+                552
+              ],
+              [
+                1506,
+                579
+              ],
+              [
+                1506,
+                603
+              ],
+              [
+                1496,
+                619
+              ],
+              [
+                1474,
+                620
+              ],
+              [
+                1461,
+                608
+              ],
+              [
+                1459,
+                582
+              ],
+              [
+                1450,
+                562
+              ],
+              [
+                1448,
+                543
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "pelvis": {
+          "file": "assets/hero-v7/parts/N_pelvis.png",
+          "spriteBox": [
+            28,
+            449,
+            254,
+            41
+          ],
+          "spriteSourceBox": [
+            1458,
+            590,
+            254,
+            41
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            155.0,
+            471.0
+          ],
+          "end": [
+            155,
+            630
+          ],
+          "pivotInSprite": [
+            127.0,
+            22.0
+          ],
+          "pivotSource": [
+            1585.0,
+            612.0
+          ],
+          "endSource": [
+            1585,
+            771
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1500,
+                590
+              ],
+              [
+                1671,
+                590
+              ],
+              [
+                1669,
+                621
+              ],
+              [
+                1668,
+                630
+              ],
+              [
+                1600,
+                634
+              ],
+              [
+                1585,
+                624
+              ],
+              [
+                1574,
+                633
+              ],
+              [
+                1501,
+                630
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_thigh": {
+          "file": "assets/hero-v7/parts/N_near_thigh.png",
+          "spriteBox": [
+            154,
+            481,
+            90,
+            56
+          ],
+          "spriteSourceBox": [
+            1584,
+            622,
+            90,
+            56
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            199,
+            471
+          ],
+          "end": [
+            203,
+            529
+          ],
+          "pivotInSprite": [
+            45,
+            -10
+          ],
+          "pivotSource": [
+            1629,
+            612
+          ],
+          "endSource": [
+            1633,
+            670
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1586,
+                622
+              ],
+              [
+                1670,
+                622
+              ],
+              [
+                1672,
+                651
+              ],
+              [
+                1674,
+                678
+              ],
+              [
+                1595,
+                677
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_shin": {
+          "file": "assets/hero-v7/parts/N_near_shin.png",
+          "spriteBox": [
+            161,
+            524,
+            86,
+            60
+          ],
+          "spriteSourceBox": [
+            1591,
+            665,
+            86,
+            60
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            203,
+            529
+          ],
+          "end": [
+            202,
+            577
+          ],
+          "pivotInSprite": [
+            42,
+            5
+          ],
+          "pivotSource": [
+            1633,
+            670
+          ],
+          "endSource": [
+            1632,
+            718
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1593,
+                666
+              ],
+              [
+                1674,
+                666
+              ],
+              [
+                1677,
+                705
+              ],
+              [
+                1670,
+                724
+              ],
+              [
+                1602,
+                724
+              ],
+              [
+                1596,
+                705
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "near_shoe": {
+          "file": "assets/hero-v7/parts/N_near_shoe.png",
+          "spriteBox": [
+            168,
+            564,
+            95,
+            67
+          ],
+          "spriteSourceBox": [
+            1598,
+            705,
+            95,
+            67
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            202,
+            577
+          ],
+          "end": [
+            210,
+            623
+          ],
+          "pivotInSprite": [
+            34,
+            13
+          ],
+          "pivotSource": [
+            1632,
+            718
+          ],
+          "endSource": [
+            1640,
+            764
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1596,
+                711
+              ],
+              [
+                1692,
+                711
+              ],
+              [
+                1692,
+                777
+              ],
+              [
+                1596,
+                777
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_thigh": {
+          "file": "assets/hero-v7/parts/N_far_thigh.png",
+          "spriteBox": [
+            67,
+            481,
+            88,
+            57
+          ],
+          "spriteSourceBox": [
+            1497,
+            622,
+            88,
+            57
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            111,
+            471
+          ],
+          "end": [
+            107,
+            529
+          ],
+          "pivotInSprite": [
+            44,
+            -10
+          ],
+          "pivotSource": [
+            1541,
+            612
+          ],
+          "endSource": [
+            1537,
+            670
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1501,
+                622
+              ],
+              [
+                1584,
+                622
+              ],
+              [
+                1579,
+                649
+              ],
+              [
+                1574,
+                677
+              ],
+              [
+                1494,
+                679
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_shin": {
+          "file": "assets/hero-v7/parts/N_far_shin.png",
+          "spriteBox": [
+            63,
+            521,
+            90,
+            63
+          ],
+          "spriteSourceBox": [
+            1493,
+            662,
+            90,
+            63
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            107,
+            529
+          ],
+          "end": [
+            108,
+            577
+          ],
+          "pivotInSprite": [
+            44,
+            8
+          ],
+          "pivotSource": [
+            1537,
+            670
+          ],
+          "endSource": [
+            1538,
+            718
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1497,
+                666
+              ],
+              [
+                1577,
+                666
+              ],
+              [
+                1574,
+                702
+              ],
+              [
+                1568,
+                724
+              ],
+              [
+                1498,
+                724
+              ],
+              [
+                1493,
+                705
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        },
+        "far_shoe": {
+          "file": "assets/hero-v7/parts/N_far_shoe.png",
+          "spriteBox": [
+            47,
+            565,
+            102,
+            66
+          ],
+          "spriteSourceBox": [
+            1477,
+            706,
+            102,
+            66
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            108,
+            577
+          ],
+          "end": [
+            101,
+            623
+          ],
+          "pivotInSprite": [
+            61,
+            12
+          ],
+          "pivotSource": [
+            1538,
+            718
+          ],
+          "endSource": [
+            1531,
+            764
+          ],
+          "visible": true,
+          "visibilityNote": "original visible pixels only",
+          "polygonSource": [
+            [
+              [
+                1475,
+                711
+              ],
+              [
+                1578,
+                711
+              ],
+              [
+                1578,
+                777
+              ],
+              [
+                1475,
+                777
+              ]
+            ]
+          ],
+          "rgbaOriginalRGBExact": true
+        }
+      },
+      "convenience": {
+        "near_arm": {
+          "file": "assets/hero-v7/parts/N_near_arm.png",
+          "spriteBox": [
+            215,
+            292,
+            79,
+            187
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            238,
+            315
+          ],
+          "end": [
+            257,
+            441
+          ],
+          "pivotInSprite": [
+            23,
+            23
+          ],
+          "visible": true
+        },
+        "far_arm": {
+          "file": "assets/hero-v7/parts/N_far_arm.png",
+          "spriteBox": [
+            19,
+            293,
+            77,
+            186
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            72,
+            315
+          ],
+          "end": [
+            53,
+            441
+          ],
+          "pivotInSprite": [
+            53,
+            22
+          ],
+          "visible": true
+        },
+        "near_leg": {
+          "file": "assets/hero-v7/parts/N_near_leg.png",
+          "spriteBox": [
+            154,
+            481,
+            93,
+            103
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            199,
+            471
+          ],
+          "end": [
+            202,
+            577
+          ],
+          "pivotInSprite": [
+            45,
+            -10
+          ],
+          "visible": true,
+          "knee": [
+            203,
+            529
+          ],
+          "containsShoe": false
+        },
+        "far_leg": {
+          "file": "assets/hero-v7/parts/N_far_leg.png",
+          "spriteBox": [
+            63,
+            481,
+            92,
+            103
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            111,
+            471
+          ],
+          "end": [
+            108,
+            577
+          ],
+          "pivotInSprite": [
+            48,
+            -10
+          ],
+          "visible": true,
+          "knee": [
+            107,
+            529
+          ],
+          "containsShoe": false
+        },
+        "torso_clean": {
+          "file": "assets/hero-v7/parts/N_torso_clean.png",
+          "spriteBox": [
+            20,
+            262,
+            272,
+            198
+          ],
+          "root": [
+            155,
+            630
+          ],
+          "pivot": [
+            155,
+            452
+          ],
+          "end": [
+            155,
+            279
+          ],
+          "pivotInSprite": [
+            135,
+            190
+          ],
+          "visible": true
+        }
+      }
+    }
+  }
+}

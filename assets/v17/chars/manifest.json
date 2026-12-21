@@ -1,0 +1,3328 @@
+{
+  "hero": {
+    "poses": [
+      "E",
+      "E_walk1",
+      "E_walk2",
+      "E_wave",
+      "N",
+      "NE",
+      "NE_walk1",
+      "NE_walk2",
+      "N_walk1",
+      "N_walk2",
+      "S",
+      "SE",
+      "SE_carry",
+      "SE_read",
+      "SE_walk1",
+      "SE_walk2",
+      "SE_wave",
+      "S_walk1",
+      "S_walk2",
+      "S_wave"
+    ],
+    "portrait": true,
+    "faces": {
+      "S": {
+        "eyes": [
+          {
+            "x": 85,
+            "y": 160,
+            "w": 36,
+            "h": 31
+          },
+          {
+            "x": 138,
+            "y": 160,
+            "w": 36,
+            "h": 31
+          }
+        ],
+        "mouth": {
+          "x": 124,
+          "y": 200,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fdd6c3",
+        "lidLight": "#fee3d2",
+        "lidShade": "#edb39f",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk1": {
+        "eyes": [
+          {
+            "x": 84,
+            "y": 160,
+            "w": 36,
+            "h": 31
+          },
+          {
+            "x": 137,
+            "y": 161,
+            "w": 36,
+            "h": 31
+          }
+        ],
+        "mouth": {
+          "x": 123,
+          "y": 201,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbd6c2",
+        "lidLight": "#fde1d0",
+        "lidShade": "#ebb39f",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk2": {
+        "eyes": [
+          {
+            "x": 84,
+            "y": 160,
+            "w": 36,
+            "h": 31
+          },
+          {
+            "x": 137,
+            "y": 160,
+            "w": 36,
+            "h": 31
+          }
+        ],
+        "mouth": {
+          "x": 123,
+          "y": 200,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcd9c4",
+        "lidLight": "#fde1d1",
+        "lidShade": "#ecb6a0",
+        "lashColor": "#1b1f33"
+      },
+      "S_wave": {
+        "eyes": [
+          {
+            "x": 84,
+            "y": 157,
+            "w": 36,
+            "h": 31
+          },
+          {
+            "x": 138,
+            "y": 155,
+            "w": 36,
+            "h": 31
+          }
+        ],
+        "mouth": {
+          "x": 117,
+          "y": 194,
+          "w": 27,
+          "h": 12
+        },
+        "skinColor": "#fdd4c1",
+        "lidLight": "#fee4d2",
+        "lidShade": "#edb29e",
+        "lashColor": "#1b1f33"
+      },
+      "SE": {
+        "eyes": [
+          {
+            "x": 115,
+            "y": 160,
+            "w": 40,
+            "h": 31
+          },
+          {
+            "x": 170,
+            "y": 161,
+            "w": 23,
+            "h": 30
+          }
+        ],
+        "mouth": {
+          "x": 154,
+          "y": 200,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fdd7c2",
+        "lidLight": "#fee4d2",
+        "lidShade": "#edb49f",
+        "lashColor": "#1b1f33"
+      },
+      "SE_carry": {
+        "eyes": [
+          {
+            "x": 118,
+            "y": 155,
+            "w": 40,
+            "h": 31
+          },
+          {
+            "x": 170,
+            "y": 161,
+            "w": 21,
+            "h": 28
+          }
+        ],
+        "mouth": {
+          "x": 151,
+          "y": 196,
+          "w": 16,
+          "h": 5
+        },
+        "skinColor": "#fddac5",
+        "lidLight": "#fee5d3",
+        "lidShade": "#edb7a1",
+        "lashColor": "#1b1f33"
+      },
+      "SE_read": {
+        "eyes": [
+          {
+            "x": 109,
+            "y": 171,
+            "w": 37,
+            "h": 29
+          },
+          {
+            "x": 162,
+            "y": 174,
+            "w": 20,
+            "h": 27
+          }
+        ],
+        "mouth": {
+          "x": 141,
+          "y": 208,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fdd9c3",
+        "lidLight": "#fee6d5",
+        "lidShade": "#edb69f",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk1": {
+        "eyes": [
+          {
+            "x": 115,
+            "y": 161,
+            "w": 40,
+            "h": 31
+          },
+          {
+            "x": 170,
+            "y": 162,
+            "w": 23,
+            "h": 30
+          }
+        ],
+        "mouth": {
+          "x": 155,
+          "y": 202,
+          "w": 5,
+          "h": 2
+        },
+        "skinColor": "#fbd5c3",
+        "lidLight": "#fde2d2",
+        "lidShade": "#ebb29f",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk2": {
+        "eyes": [
+          {
+            "x": 115,
+            "y": 161,
+            "w": 40,
+            "h": 31
+          },
+          {
+            "x": 170,
+            "y": 162,
+            "w": 23,
+            "h": 30
+          }
+        ],
+        "mouth": {
+          "x": 155,
+          "y": 202,
+          "w": 11,
+          "h": 2
+        },
+        "skinColor": "#fcd6c4",
+        "lidLight": "#fde4d4",
+        "lidShade": "#ecb3a0",
+        "lashColor": "#1b1f33"
+      },
+      "SE_wave": {
+        "eyes": [
+          {
+            "x": 116,
+            "y": 152,
+            "w": 40,
+            "h": 31
+          },
+          {
+            "x": 171,
+            "y": 152,
+            "w": 25,
+            "h": 32
+          }
+        ],
+        "mouth": {
+          "x": 150,
+          "y": 190,
+          "w": 24,
+          "h": 13
+        },
+        "skinColor": "#fed6c0",
+        "lidLight": "#fee6d5",
+        "lidShade": "#eeb39d",
+        "lashColor": "#1b1f33"
+      },
+      "E": {
+        "eyes": [
+          {
+            "x": 168,
+            "y": 161,
+            "w": 27,
+            "h": 30
+          }
+        ],
+        "mouth": {
+          "x": 187,
+          "y": 205,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fedcca",
+        "lidLight": "#fee4d2",
+        "lidShade": "#eeb8a5",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk1": {
+        "eyes": [
+          {
+            "x": 166,
+            "y": 163,
+            "w": 27,
+            "h": 30
+          }
+        ],
+        "mouth": {
+          "x": 185,
+          "y": 206,
+          "w": 5,
+          "h": 3
+        },
+        "skinColor": "#fcd5c3",
+        "lidLight": "#fde2d4",
+        "lidShade": "#ecb29f",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk2": {
+        "eyes": [
+          {
+            "x": 166,
+            "y": 163,
+            "w": 27,
+            "h": 30
+          }
+        ],
+        "mouth": {
+          "x": 185,
+          "y": 207,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fdd4c0",
+        "lidLight": "#fde3d4",
+        "lidShade": "#edb29d",
+        "lashColor": "#1b1f33"
+      },
+      "E_wave": {
+        "eyes": [
+          {
+            "x": 162,
+            "y": 154,
+            "w": 25,
+            "h": 28
+          }
+        ],
+        "mouth": {
+          "x": 173,
+          "y": 192,
+          "w": 8,
+          "h": 13
+        },
+        "skinColor": "#fddecc",
+        "lidLight": "#fee5d5",
+        "lidShade": "#edbaa7",
+        "lashColor": "#1b1f33"
+      }
+    }
+  },
+  "xiaolan": {
+    "poses": [
+      "E",
+      "E_walk1",
+      "E_walk2",
+      "N",
+      "N_walk1",
+      "N_walk2",
+      "S",
+      "SE",
+      "SE_walk1",
+      "SE_walk2",
+      "SE_wave",
+      "S_walk1",
+      "S_walk2"
+    ],
+    "portrait": true,
+    "faces": {
+      "S": {
+        "eyes": [
+          {
+            "x": 90,
+            "y": 124,
+            "w": 28,
+            "h": 22
+          },
+          {
+            "x": 140,
+            "y": 124,
+            "w": 27,
+            "h": 22
+          }
+        ],
+        "mouth": {
+          "x": 123,
+          "y": 156,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fabfb5",
+        "lidLight": "#fddacb",
+        "lidShade": "#eba094",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk1": {
+        "eyes": [
+          {
+            "x": 90,
+            "y": 124,
+            "w": 28,
+            "h": 22
+          },
+          {
+            "x": 140,
+            "y": 124,
+            "w": 27,
+            "h": 22
+          }
+        ],
+        "mouth": {
+          "x": 123,
+          "y": 156,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fabfb5",
+        "lidLight": "#fddacb",
+        "lidShade": "#eba094",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk2": {
+        "eyes": [
+          {
+            "x": 90,
+            "y": 124,
+            "w": 28,
+            "h": 22
+          },
+          {
+            "x": 140,
+            "y": 124,
+            "w": 27,
+            "h": 22
+          }
+        ],
+        "mouth": {
+          "x": 123,
+          "y": 156,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fabfb5",
+        "lidLight": "#fddacb",
+        "lidShade": "#eba094",
+        "lashColor": "#1b1f33"
+      },
+      "SE": {
+        "eyes": [
+          {
+            "x": 123,
+            "y": 123,
+            "w": 30,
+            "h": 23
+          },
+          {
+            "x": 171,
+            "y": 124,
+            "w": 16,
+            "h": 22
+          }
+        ],
+        "mouth": {
+          "x": 154,
+          "y": 155,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fac0b1",
+        "lidLight": "#fedccb",
+        "lidShade": "#eba191",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk1": {
+        "eyes": [
+          {
+            "x": 123,
+            "y": 123,
+            "w": 30,
+            "h": 23
+          },
+          {
+            "x": 171,
+            "y": 124,
+            "w": 16,
+            "h": 22
+          }
+        ],
+        "mouth": {
+          "x": 154,
+          "y": 155,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fac0b1",
+        "lidLight": "#fedccb",
+        "lidShade": "#eba191",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk2": {
+        "eyes": [
+          {
+            "x": 123,
+            "y": 123,
+            "w": 30,
+            "h": 23
+          },
+          {
+            "x": 171,
+            "y": 124,
+            "w": 16,
+            "h": 22
+          }
+        ],
+        "mouth": {
+          "x": 154,
+          "y": 155,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fac0b1",
+        "lidLight": "#fedccb",
+        "lidShade": "#eba191",
+        "lashColor": "#1b1f33"
+      },
+      "SE_wave": {
+        "eyes": [
+          {
+            "x": 100,
+            "y": 123,
+            "w": 30,
+            "h": 23
+          },
+          {
+            "x": 154,
+            "y": 119,
+            "w": 18,
+            "h": 24
+          }
+        ],
+        "mouth": {
+          "x": 132,
+          "y": 150,
+          "w": 18,
+          "h": 12
+        },
+        "skinColor": "#fbbfb3",
+        "lidLight": "#fed6c7",
+        "lidShade": "#eba092",
+        "lashColor": "#1b1f33"
+      },
+      "E": {
+        "eyes": [
+          {
+            "x": 159,
+            "y": 123,
+            "w": 21,
+            "h": 23
+          }
+        ],
+        "mouth": {
+          "x": 177,
+          "y": 154,
+          "w": 8,
+          "h": 4
+        },
+        "skinColor": "#fcd9c6",
+        "lidLight": "#feeadb",
+        "lidShade": "#ecb6a2",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk1": {
+        "eyes": [
+          {
+            "x": 159,
+            "y": 123,
+            "w": 21,
+            "h": 23
+          }
+        ],
+        "mouth": {
+          "x": 177,
+          "y": 154,
+          "w": 8,
+          "h": 4
+        },
+        "skinColor": "#fcd9c6",
+        "lidLight": "#feeadb",
+        "lidShade": "#ecb6a2",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk2": {
+        "eyes": [
+          {
+            "x": 159,
+            "y": 123,
+            "w": 21,
+            "h": 23
+          }
+        ],
+        "mouth": {
+          "x": 177,
+          "y": 154,
+          "w": 8,
+          "h": 4
+        },
+        "skinColor": "#fcd9c6",
+        "lidLight": "#feeadb",
+        "lidShade": "#ecb6a2",
+        "lashColor": "#1b1f33"
+      }
+    }
+  },
+  "guyan": {
+    "poses": [
+      "E",
+      "E_pass1",
+      "E_pass2",
+      "E_walk1",
+      "E_walk2",
+      "N",
+      "NE",
+      "NE_down1",
+      "NE_down2",
+      "NE_pass1",
+      "NE_pass2",
+      "NE_up1",
+      "NE_up2",
+      "NE_walk1",
+      "NE_walk2",
+      "N_walk1",
+      "N_walk2",
+      "S",
+      "SE",
+      "SE_down1",
+      "SE_down2",
+      "SE_pass1",
+      "SE_pass2",
+      "SE_up1",
+      "SE_up2",
+      "SE_walk1",
+      "SE_walk2",
+      "SE_wave",
+      "S_walk1",
+      "S_walk2"
+    ],
+    "portrait": true,
+    "faces": {
+      "S": {
+        "eyes": [
+          {
+            "x": 95,
+            "y": 128,
+            "w": 28,
+            "h": 19
+          },
+          {
+            "x": 141,
+            "y": 128,
+            "w": 28,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 124,
+          "y": 156,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fddcc8",
+        "lidLight": "#feebd9",
+        "lidShade": "#edb8a4",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk1": {
+        "eyes": [
+          {
+            "x": 95,
+            "y": 128,
+            "w": 28,
+            "h": 19
+          },
+          {
+            "x": 141,
+            "y": 128,
+            "w": 28,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 124,
+          "y": 156,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fddcc8",
+        "lidLight": "#feebd9",
+        "lidShade": "#edb8a4",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk2": {
+        "eyes": [
+          {
+            "x": 95,
+            "y": 128,
+            "w": 28,
+            "h": 19
+          },
+          {
+            "x": 141,
+            "y": 128,
+            "w": 28,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 124,
+          "y": 156,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fddcc8",
+        "lidLight": "#feebd9",
+        "lidShade": "#edb8a4",
+        "lashColor": "#1b1f33"
+      },
+      "SE": {
+        "eyes": [
+          {
+            "x": 119,
+            "y": 126,
+            "w": 29,
+            "h": 18
+          },
+          {
+            "x": 164,
+            "y": 127,
+            "w": 16,
+            "h": 17
+          }
+        ],
+        "mouth": {
+          "x": 148,
+          "y": 154,
+          "w": 13,
+          "h": 2
+        },
+        "skinColor": "#fcd9c4",
+        "lidLight": "#fee9d7",
+        "lidShade": "#ecb6a0",
+        "lashColor": "#1b1f33"
+      },
+      "SE_down1": {
+        "eyes": [
+          {
+            "x": 119,
+            "y": 126,
+            "w": 29,
+            "h": 18
+          },
+          {
+            "x": 164,
+            "y": 127,
+            "w": 16,
+            "h": 17
+          }
+        ],
+        "mouth": {
+          "x": 148,
+          "y": 154,
+          "w": 13,
+          "h": 2
+        },
+        "skinColor": "#fcd9c4",
+        "lidLight": "#fee9d7",
+        "lidShade": "#ecb6a0",
+        "lashColor": "#1b1f33"
+      },
+      "SE_down2": {
+        "eyes": [
+          {
+            "x": 119,
+            "y": 126,
+            "w": 29,
+            "h": 18
+          },
+          {
+            "x": 164,
+            "y": 127,
+            "w": 16,
+            "h": 17
+          }
+        ],
+        "mouth": {
+          "x": 148,
+          "y": 154,
+          "w": 13,
+          "h": 2
+        },
+        "skinColor": "#fcd9c4",
+        "lidLight": "#fee9d7",
+        "lidShade": "#ecb6a0",
+        "lashColor": "#1b1f33"
+      },
+      "SE_pass1": {
+        "eyes": [
+          {
+            "x": 119,
+            "y": 126,
+            "w": 29,
+            "h": 18
+          },
+          {
+            "x": 164,
+            "y": 127,
+            "w": 16,
+            "h": 17
+          }
+        ],
+        "mouth": {
+          "x": 148,
+          "y": 154,
+          "w": 13,
+          "h": 2
+        },
+        "skinColor": "#fcd9c4",
+        "lidLight": "#fee9d7",
+        "lidShade": "#ecb6a0",
+        "lashColor": "#1b1f33"
+      },
+      "SE_pass2": {
+        "eyes": [
+          {
+            "x": 119,
+            "y": 126,
+            "w": 29,
+            "h": 18
+          },
+          {
+            "x": 164,
+            "y": 127,
+            "w": 16,
+            "h": 17
+          }
+        ],
+        "mouth": {
+          "x": 148,
+          "y": 154,
+          "w": 13,
+          "h": 2
+        },
+        "skinColor": "#fcd9c4",
+        "lidLight": "#fee9d7",
+        "lidShade": "#ecb6a0",
+        "lashColor": "#1b1f33"
+      },
+      "SE_up1": {
+        "eyes": [
+          {
+            "x": 119,
+            "y": 126,
+            "w": 29,
+            "h": 18
+          },
+          {
+            "x": 164,
+            "y": 127,
+            "w": 16,
+            "h": 17
+          }
+        ],
+        "mouth": {
+          "x": 148,
+          "y": 154,
+          "w": 13,
+          "h": 2
+        },
+        "skinColor": "#fcd9c4",
+        "lidLight": "#fee9d7",
+        "lidShade": "#ecb6a0",
+        "lashColor": "#1b1f33"
+      },
+      "SE_up2": {
+        "eyes": [
+          {
+            "x": 119,
+            "y": 126,
+            "w": 29,
+            "h": 18
+          },
+          {
+            "x": 164,
+            "y": 127,
+            "w": 16,
+            "h": 17
+          }
+        ],
+        "mouth": {
+          "x": 148,
+          "y": 154,
+          "w": 13,
+          "h": 2
+        },
+        "skinColor": "#fcd9c4",
+        "lidLight": "#fee9d7",
+        "lidShade": "#ecb6a0",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk1": {
+        "eyes": [
+          {
+            "x": 119,
+            "y": 126,
+            "w": 29,
+            "h": 18
+          },
+          {
+            "x": 164,
+            "y": 127,
+            "w": 16,
+            "h": 17
+          }
+        ],
+        "mouth": {
+          "x": 148,
+          "y": 154,
+          "w": 13,
+          "h": 2
+        },
+        "skinColor": "#fcd9c4",
+        "lidLight": "#fee9d7",
+        "lidShade": "#ecb6a0",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk2": {
+        "eyes": [
+          {
+            "x": 119,
+            "y": 126,
+            "w": 29,
+            "h": 18
+          },
+          {
+            "x": 164,
+            "y": 127,
+            "w": 16,
+            "h": 17
+          }
+        ],
+        "mouth": {
+          "x": 148,
+          "y": 154,
+          "w": 13,
+          "h": 2
+        },
+        "skinColor": "#fcd9c4",
+        "lidLight": "#fee9d7",
+        "lidShade": "#ecb6a0",
+        "lashColor": "#1b1f33"
+      },
+      "SE_wave": {
+        "eyes": [
+          {
+            "x": 103,
+            "y": 125,
+            "w": 30,
+            "h": 19
+          },
+          {
+            "x": 151,
+            "y": 121,
+            "w": 18,
+            "h": 20
+          }
+        ],
+        "mouth": {
+          "x": 131,
+          "y": 150,
+          "w": 18,
+          "h": 11
+        },
+        "skinColor": "#fdd4bf",
+        "lidLight": "#fee6d3",
+        "lidShade": "#edb29c",
+        "lashColor": "#1b1f33"
+      },
+      "E": {
+        "eyes": [
+          {
+            "x": 147,
+            "y": 128,
+            "w": 22,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 162,
+          "y": 155,
+          "w": 11,
+          "h": 4
+        },
+        "skinColor": "#fdd7c3",
+        "lidLight": "#fee9d7",
+        "lidShade": "#edb49f",
+        "lashColor": "#1b1f33"
+      },
+      "E_pass1": {
+        "eyes": [
+          {
+            "x": 147,
+            "y": 128,
+            "w": 22,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 162,
+          "y": 155,
+          "w": 11,
+          "h": 4
+        },
+        "skinColor": "#fdd7c3",
+        "lidLight": "#fee9d7",
+        "lidShade": "#edb49f",
+        "lashColor": "#1b1f33"
+      },
+      "E_pass2": {
+        "eyes": [
+          {
+            "x": 147,
+            "y": 128,
+            "w": 22,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 162,
+          "y": 155,
+          "w": 11,
+          "h": 4
+        },
+        "skinColor": "#fdd7c3",
+        "lidLight": "#fee9d7",
+        "lidShade": "#edb49f",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk1": {
+        "eyes": [
+          {
+            "x": 147,
+            "y": 128,
+            "w": 22,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 162,
+          "y": 155,
+          "w": 11,
+          "h": 4
+        },
+        "skinColor": "#fdd7c3",
+        "lidLight": "#fee9d7",
+        "lidShade": "#edb49f",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk2": {
+        "eyes": [
+          {
+            "x": 147,
+            "y": 128,
+            "w": 22,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 162,
+          "y": 155,
+          "w": 11,
+          "h": 4
+        },
+        "skinColor": "#fdd7c3",
+        "lidLight": "#fee9d7",
+        "lidShade": "#edb49f",
+        "lashColor": "#1b1f33"
+      }
+    }
+  },
+  "xiaomai": {
+    "poses": [
+      "E",
+      "E_walk1",
+      "E_walk2",
+      "N",
+      "N_walk1",
+      "N_walk2",
+      "S",
+      "SE",
+      "SE_walk1",
+      "SE_walk2",
+      "SE_wave",
+      "S_walk1",
+      "S_walk2"
+    ],
+    "portrait": true,
+    "faces": {
+      "S": {
+        "eyes": [
+          {
+            "x": 94,
+            "y": 135,
+            "w": 29,
+            "h": 22
+          },
+          {
+            "x": 143,
+            "y": 135,
+            "w": 28,
+            "h": 22
+          }
+        ],
+        "mouth": {
+          "x": 125,
+          "y": 166,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcc5ad",
+        "lidLight": "#fedec6",
+        "lidShade": "#eca58d",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk1": {
+        "eyes": [
+          {
+            "x": 94,
+            "y": 135,
+            "w": 29,
+            "h": 22
+          },
+          {
+            "x": 143,
+            "y": 135,
+            "w": 28,
+            "h": 22
+          }
+        ],
+        "mouth": {
+          "x": 125,
+          "y": 166,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcc5ad",
+        "lidLight": "#fedec6",
+        "lidShade": "#eca58d",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk2": {
+        "eyes": [
+          {
+            "x": 94,
+            "y": 135,
+            "w": 29,
+            "h": 22
+          },
+          {
+            "x": 143,
+            "y": 135,
+            "w": 28,
+            "h": 22
+          }
+        ],
+        "mouth": {
+          "x": 125,
+          "y": 166,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcc5ad",
+        "lidLight": "#fedec6",
+        "lidShade": "#eca58d",
+        "lashColor": "#1b1f33"
+      },
+      "SE": {
+        "eyes": [
+          {
+            "x": 122,
+            "y": 134,
+            "w": 29,
+            "h": 22
+          },
+          {
+            "x": 168,
+            "y": 134,
+            "w": 15,
+            "h": 22
+          }
+        ],
+        "mouth": {
+          "x": 150,
+          "y": 165,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcc1a7",
+        "lidLight": "#fedbc2",
+        "lidShade": "#eca288",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk1": {
+        "eyes": [
+          {
+            "x": 122,
+            "y": 134,
+            "w": 29,
+            "h": 22
+          },
+          {
+            "x": 168,
+            "y": 134,
+            "w": 15,
+            "h": 22
+          }
+        ],
+        "mouth": {
+          "x": 150,
+          "y": 165,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcc1a7",
+        "lidLight": "#fedbc2",
+        "lidShade": "#eca288",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk2": {
+        "eyes": [
+          {
+            "x": 122,
+            "y": 134,
+            "w": 29,
+            "h": 22
+          },
+          {
+            "x": 168,
+            "y": 134,
+            "w": 15,
+            "h": 22
+          }
+        ],
+        "mouth": {
+          "x": 150,
+          "y": 165,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcc1a7",
+        "lidLight": "#fedbc2",
+        "lidShade": "#eca288",
+        "lashColor": "#1b1f33"
+      },
+      "SE_wave": {
+        "eyes": [
+          {
+            "x": 101,
+            "y": 131,
+            "w": 29,
+            "h": 22
+          },
+          {
+            "x": 150,
+            "y": 131,
+            "w": 17,
+            "h": 25
+          }
+        ],
+        "mouth": {
+          "x": 128,
+          "y": 160,
+          "w": 18,
+          "h": 12
+        },
+        "skinColor": "#fcc5af",
+        "lidLight": "#fedcc5",
+        "lidShade": "#eca58f",
+        "lashColor": "#1b1f33"
+      },
+      "E": {
+        "eyes": [
+          {
+            "x": 159,
+            "y": 133,
+            "w": 23,
+            "h": 23
+          }
+        ],
+        "mouth": {
+          "x": 179,
+          "y": 166,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#f9c4ac",
+        "lidLight": "#fedac3",
+        "lidShade": "#eaa48d",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk1": {
+        "eyes": [
+          {
+            "x": 159,
+            "y": 133,
+            "w": 23,
+            "h": 23
+          }
+        ],
+        "mouth": {
+          "x": 179,
+          "y": 166,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#f9c4ac",
+        "lidLight": "#fedac3",
+        "lidShade": "#eaa48d",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk2": {
+        "eyes": [
+          {
+            "x": 159,
+            "y": 133,
+            "w": 23,
+            "h": 23
+          }
+        ],
+        "mouth": {
+          "x": 179,
+          "y": 166,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#f9c4ac",
+        "lidLight": "#fedac3",
+        "lidShade": "#eaa48d",
+        "lashColor": "#1b1f33"
+      }
+    }
+  },
+  "ahe": {
+    "poses": [
+      "E",
+      "E_walk1",
+      "E_walk2",
+      "N",
+      "N_walk1",
+      "N_walk2",
+      "S",
+      "SE",
+      "SE_walk1",
+      "SE_walk2",
+      "SE_wave",
+      "S_walk1",
+      "S_walk2"
+    ],
+    "portrait": true,
+    "faces": {
+      "S": {
+        "eyes": [
+          {
+            "x": 94,
+            "y": 119,
+            "w": 28,
+            "h": 24
+          },
+          {
+            "x": 142,
+            "y": 119,
+            "w": 29,
+            "h": 24
+          }
+        ],
+        "mouth": {
+          "x": 125,
+          "y": 151,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcc9b4",
+        "lidLight": "#fee3d0",
+        "lidShade": "#eca893",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk1": {
+        "eyes": [
+          {
+            "x": 94,
+            "y": 119,
+            "w": 28,
+            "h": 24
+          },
+          {
+            "x": 142,
+            "y": 119,
+            "w": 29,
+            "h": 24
+          }
+        ],
+        "mouth": {
+          "x": 125,
+          "y": 151,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcc9b4",
+        "lidLight": "#fee3d0",
+        "lidShade": "#eca893",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk2": {
+        "eyes": [
+          {
+            "x": 94,
+            "y": 119,
+            "w": 28,
+            "h": 24
+          },
+          {
+            "x": 142,
+            "y": 119,
+            "w": 29,
+            "h": 24
+          }
+        ],
+        "mouth": {
+          "x": 125,
+          "y": 151,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcc9b4",
+        "lidLight": "#fee3d0",
+        "lidShade": "#eca893",
+        "lashColor": "#1b1f33"
+      },
+      "SE": {
+        "eyes": [
+          {
+            "x": 121,
+            "y": 118,
+            "w": 28,
+            "h": 24
+          },
+          {
+            "x": 166,
+            "y": 118,
+            "w": 17,
+            "h": 24
+          }
+        ],
+        "mouth": {
+          "x": 150,
+          "y": 151,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcc9b3",
+        "lidLight": "#fedfcc",
+        "lidShade": "#eca892",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk1": {
+        "eyes": [
+          {
+            "x": 121,
+            "y": 118,
+            "w": 28,
+            "h": 24
+          },
+          {
+            "x": 166,
+            "y": 118,
+            "w": 17,
+            "h": 24
+          }
+        ],
+        "mouth": {
+          "x": 150,
+          "y": 151,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcc9b3",
+        "lidLight": "#fedfcc",
+        "lidShade": "#eca892",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk2": {
+        "eyes": [
+          {
+            "x": 121,
+            "y": 118,
+            "w": 28,
+            "h": 24
+          },
+          {
+            "x": 166,
+            "y": 118,
+            "w": 17,
+            "h": 24
+          }
+        ],
+        "mouth": {
+          "x": 150,
+          "y": 151,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcc9b3",
+        "lidLight": "#fedfcc",
+        "lidShade": "#eca892",
+        "lashColor": "#1b1f33"
+      },
+      "SE_wave": {
+        "eyes": [
+          {
+            "x": 106,
+            "y": 118,
+            "w": 28,
+            "h": 24
+          },
+          {
+            "x": 153,
+            "y": 114,
+            "w": 20,
+            "h": 29
+          }
+        ],
+        "mouth": {
+          "x": 136,
+          "y": 147,
+          "w": 17,
+          "h": 11
+        },
+        "skinColor": "#fccab5",
+        "lidLight": "#fedcc9",
+        "lidShade": "#eca994",
+        "lashColor": "#1b1f33"
+      },
+      "E": {
+        "eyes": [
+          {
+            "x": 153,
+            "y": 120,
+            "w": 24,
+            "h": 23
+          }
+        ],
+        "mouth": {
+          "x": 173,
+          "y": 153,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fccab3",
+        "lidLight": "#fde1cc",
+        "lidShade": "#eca992",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk1": {
+        "eyes": [
+          {
+            "x": 153,
+            "y": 120,
+            "w": 24,
+            "h": 23
+          }
+        ],
+        "mouth": {
+          "x": 173,
+          "y": 153,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fccab3",
+        "lidLight": "#fde1cc",
+        "lidShade": "#eca992",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk2": {
+        "eyes": [
+          {
+            "x": 153,
+            "y": 120,
+            "w": 24,
+            "h": 23
+          }
+        ],
+        "mouth": {
+          "x": 173,
+          "y": 153,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fccab3",
+        "lidLight": "#fde1cc",
+        "lidShade": "#eca992",
+        "lashColor": "#1b1f33"
+      }
+    }
+  },
+  "mom": {
+    "poses": [
+      "E",
+      "N",
+      "S",
+      "SE"
+    ],
+    "portrait": true,
+    "faces": {
+      "S": {
+        "eyes": [
+          {
+            "x": 91,
+            "y": 136,
+            "w": 27,
+            "h": 20
+          },
+          {
+            "x": 138,
+            "y": 137,
+            "w": 26,
+            "h": 20
+          }
+        ],
+        "mouth": {
+          "x": 123,
+          "y": 167,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbc2a6",
+        "lidLight": "#fdd7bb",
+        "lidShade": "#eba288",
+        "lashColor": "#1b1f33"
+      },
+      "SE": {
+        "eyes": [
+          {
+            "x": 128,
+            "y": 133,
+            "w": 24,
+            "h": 21
+          },
+          {
+            "x": 169,
+            "y": 134,
+            "w": 15,
+            "h": 20
+          }
+        ],
+        "mouth": {
+          "x": 153,
+          "y": 162,
+          "w": 14,
+          "h": 4
+        },
+        "skinColor": "#fbc0a3",
+        "lidLight": "#fdd3b7",
+        "lidShade": "#eba185",
+        "lashColor": "#1b1f33"
+      },
+      "E": {
+        "eyes": [
+          {
+            "x": 160,
+            "y": 132,
+            "w": 18,
+            "h": 22
+          }
+        ],
+        "mouth": {
+          "x": 178,
+          "y": 164,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fcc2a4",
+        "lidLight": "#fcd2b8",
+        "lidShade": "#eca286",
+        "lashColor": "#1b1f33"
+      }
+    }
+  },
+  "luo": {
+    "poses": [
+      "E",
+      "N",
+      "S",
+      "SE"
+    ],
+    "portrait": true,
+    "faces": {
+      "S": {
+        "eyes": [
+          {
+            "x": 101,
+            "y": 114,
+            "w": 23,
+            "h": 16
+          },
+          {
+            "x": 141,
+            "y": 114,
+            "w": 22,
+            "h": 16
+          }
+        ],
+        "mouth": {
+          "x": 126,
+          "y": 143,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbc09f",
+        "lidLight": "#fdcdae",
+        "lidShade": "#eba182",
+        "lashColor": "#1b1f33"
+      },
+      "SE": {
+        "eyes": [
+          {
+            "x": 131,
+            "y": 112,
+            "w": 21,
+            "h": 16
+          },
+          {
+            "x": 166,
+            "y": 113,
+            "w": 13,
+            "h": 16
+          }
+        ],
+        "mouth": {
+          "x": 154,
+          "y": 141,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbba97",
+        "lidLight": "#fdcaa8",
+        "lidShade": "#eb9c7b",
+        "lashColor": "#1b1f33"
+      },
+      "E": {
+        "eyes": [
+          {
+            "x": 157,
+            "y": 113,
+            "w": 17,
+            "h": 16
+          }
+        ],
+        "mouth": {
+          "x": 173,
+          "y": 143,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fabc9a",
+        "lidLight": "#fdccaf",
+        "lidShade": "#eb9d7e",
+        "lashColor": "#1b1f33"
+      }
+    }
+  },
+  "linche": {
+    "poses": [
+      "E",
+      "E_pass1",
+      "E_pass2",
+      "E_walk1",
+      "E_walk2",
+      "N",
+      "NE",
+      "NE_down1",
+      "NE_down2",
+      "NE_pass1",
+      "NE_pass2",
+      "NE_up1",
+      "NE_up2",
+      "NE_walk1",
+      "NE_walk2",
+      "N_walk1",
+      "N_walk2",
+      "S",
+      "SE",
+      "SE_down1",
+      "SE_down2",
+      "SE_pass1",
+      "SE_pass2",
+      "SE_up1",
+      "SE_up2",
+      "SE_walk1",
+      "SE_walk2",
+      "S_walk1",
+      "S_walk2"
+    ],
+    "portrait": true,
+    "faces": {
+      "S": {
+        "eyes": [
+          {
+            "x": 96,
+            "y": 131,
+            "w": 26,
+            "h": 18
+          },
+          {
+            "x": 142,
+            "y": 131,
+            "w": 25,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 124,
+          "y": 159,
+          "w": 14,
+          "h": 1
+        },
+        "skinColor": "#fcc8ac",
+        "lidLight": "#fddcc2",
+        "lidShade": "#eca88d",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk1": {
+        "eyes": [
+          {
+            "x": 96,
+            "y": 131,
+            "w": 26,
+            "h": 18
+          },
+          {
+            "x": 142,
+            "y": 131,
+            "w": 25,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 124,
+          "y": 159,
+          "w": 14,
+          "h": 1
+        },
+        "skinColor": "#fcc8ac",
+        "lidLight": "#fddcc2",
+        "lidShade": "#eca88d",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk2": {
+        "eyes": [
+          {
+            "x": 96,
+            "y": 131,
+            "w": 26,
+            "h": 18
+          },
+          {
+            "x": 142,
+            "y": 131,
+            "w": 25,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 124,
+          "y": 159,
+          "w": 14,
+          "h": 1
+        },
+        "skinColor": "#fcc8ac",
+        "lidLight": "#fddcc2",
+        "lidShade": "#eca88d",
+        "lashColor": "#1b1f33"
+      },
+      "SE": {
+        "eyes": [
+          {
+            "x": 141,
+            "y": 127,
+            "w": 26,
+            "h": 19
+          },
+          {
+            "x": 181,
+            "y": 129,
+            "w": 12,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 166,
+          "y": 155,
+          "w": 12,
+          "h": 3
+        },
+        "skinColor": "#fbc8ad",
+        "lidLight": "#fddbc1",
+        "lidShade": "#eba88d",
+        "lashColor": "#1b1f33"
+      },
+      "SE_down1": {
+        "eyes": [
+          {
+            "x": 141,
+            "y": 127,
+            "w": 26,
+            "h": 19
+          },
+          {
+            "x": 181,
+            "y": 129,
+            "w": 12,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 166,
+          "y": 155,
+          "w": 12,
+          "h": 3
+        },
+        "skinColor": "#fbc8ad",
+        "lidLight": "#fddbc1",
+        "lidShade": "#eba88d",
+        "lashColor": "#1b1f33"
+      },
+      "SE_down2": {
+        "eyes": [
+          {
+            "x": 141,
+            "y": 127,
+            "w": 26,
+            "h": 19
+          },
+          {
+            "x": 181,
+            "y": 129,
+            "w": 12,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 166,
+          "y": 155,
+          "w": 12,
+          "h": 3
+        },
+        "skinColor": "#fbc8ad",
+        "lidLight": "#fddbc1",
+        "lidShade": "#eba88d",
+        "lashColor": "#1b1f33"
+      },
+      "SE_pass1": {
+        "eyes": [
+          {
+            "x": 141,
+            "y": 127,
+            "w": 26,
+            "h": 19
+          },
+          {
+            "x": 181,
+            "y": 129,
+            "w": 12,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 166,
+          "y": 155,
+          "w": 12,
+          "h": 3
+        },
+        "skinColor": "#fbc8ad",
+        "lidLight": "#fddbc1",
+        "lidShade": "#eba88d",
+        "lashColor": "#1b1f33"
+      },
+      "SE_pass2": {
+        "eyes": [
+          {
+            "x": 141,
+            "y": 127,
+            "w": 26,
+            "h": 19
+          },
+          {
+            "x": 181,
+            "y": 129,
+            "w": 12,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 166,
+          "y": 155,
+          "w": 12,
+          "h": 3
+        },
+        "skinColor": "#fbc8ad",
+        "lidLight": "#fddbc1",
+        "lidShade": "#eba88d",
+        "lashColor": "#1b1f33"
+      },
+      "SE_up1": {
+        "eyes": [
+          {
+            "x": 141,
+            "y": 127,
+            "w": 26,
+            "h": 19
+          },
+          {
+            "x": 181,
+            "y": 129,
+            "w": 12,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 166,
+          "y": 155,
+          "w": 12,
+          "h": 3
+        },
+        "skinColor": "#fbc8ad",
+        "lidLight": "#fddbc1",
+        "lidShade": "#eba88d",
+        "lashColor": "#1b1f33"
+      },
+      "SE_up2": {
+        "eyes": [
+          {
+            "x": 141,
+            "y": 127,
+            "w": 26,
+            "h": 19
+          },
+          {
+            "x": 181,
+            "y": 129,
+            "w": 12,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 166,
+          "y": 155,
+          "w": 12,
+          "h": 3
+        },
+        "skinColor": "#fbc8ad",
+        "lidLight": "#fddbc1",
+        "lidShade": "#eba88d",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk1": {
+        "eyes": [
+          {
+            "x": 141,
+            "y": 127,
+            "w": 26,
+            "h": 19
+          },
+          {
+            "x": 181,
+            "y": 129,
+            "w": 12,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 166,
+          "y": 155,
+          "w": 12,
+          "h": 3
+        },
+        "skinColor": "#fbc8ad",
+        "lidLight": "#fddbc1",
+        "lidShade": "#eba88d",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk2": {
+        "eyes": [
+          {
+            "x": 141,
+            "y": 127,
+            "w": 26,
+            "h": 19
+          },
+          {
+            "x": 181,
+            "y": 129,
+            "w": 12,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 166,
+          "y": 155,
+          "w": 12,
+          "h": 3
+        },
+        "skinColor": "#fbc8ad",
+        "lidLight": "#fddbc1",
+        "lidShade": "#eba88d",
+        "lashColor": "#1b1f33"
+      },
+      "E": {
+        "eyes": [
+          {
+            "x": 172,
+            "y": 127,
+            "w": 19,
+            "h": 20
+          }
+        ],
+        "mouth": {
+          "x": 189,
+          "y": 157,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fcc7ab",
+        "lidLight": "#fcd5bb",
+        "lidShade": "#eca78c",
+        "lashColor": "#1b1f33"
+      },
+      "E_pass1": {
+        "eyes": [
+          {
+            "x": 172,
+            "y": 127,
+            "w": 19,
+            "h": 20
+          }
+        ],
+        "mouth": {
+          "x": 189,
+          "y": 157,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fcc7ab",
+        "lidLight": "#fcd5bb",
+        "lidShade": "#eca78c",
+        "lashColor": "#1b1f33"
+      },
+      "E_pass2": {
+        "eyes": [
+          {
+            "x": 172,
+            "y": 127,
+            "w": 19,
+            "h": 20
+          }
+        ],
+        "mouth": {
+          "x": 189,
+          "y": 157,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fcc7ab",
+        "lidLight": "#fcd5bb",
+        "lidShade": "#eca78c",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk1": {
+        "eyes": [
+          {
+            "x": 172,
+            "y": 127,
+            "w": 19,
+            "h": 20
+          }
+        ],
+        "mouth": {
+          "x": 189,
+          "y": 157,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fcc7ab",
+        "lidLight": "#fcd5bb",
+        "lidShade": "#eca78c",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk2": {
+        "eyes": [
+          {
+            "x": 172,
+            "y": 127,
+            "w": 19,
+            "h": 20
+          }
+        ],
+        "mouth": {
+          "x": 189,
+          "y": 157,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fcc7ab",
+        "lidLight": "#fcd5bb",
+        "lidShade": "#eca78c",
+        "lashColor": "#1b1f33"
+      }
+    }
+  },
+  "granny": {
+    "poses": [
+      "E",
+      "N",
+      "S",
+      "SE"
+    ],
+    "portrait": true,
+    "faces": {
+      "S": {
+        "eyes": [
+          {
+            "x": 95,
+            "y": 126,
+            "w": 26,
+            "h": 16
+          },
+          {
+            "x": 139,
+            "y": 126,
+            "w": 25,
+            "h": 16
+          }
+        ],
+        "mouth": {
+          "x": 121,
+          "y": 153,
+          "w": 17,
+          "h": 3
+        },
+        "skinColor": "#fcc6aa",
+        "lidLight": "#fdd3b5",
+        "lidShade": "#eca68b",
+        "lashColor": "#1b1f33"
+      },
+      "SE": {
+        "eyes": [
+          {
+            "x": 129,
+            "y": 121,
+            "w": 24,
+            "h": 17
+          },
+          {
+            "x": 171,
+            "y": 122,
+            "w": 13,
+            "h": 17
+          }
+        ],
+        "mouth": {
+          "x": 153,
+          "y": 149,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbc0a1",
+        "lidLight": "#fdd8bb",
+        "lidShade": "#eba184",
+        "lashColor": "#1b1f33"
+      },
+      "E": {
+        "eyes": [
+          {
+            "x": 164,
+            "y": 117,
+            "w": 16,
+            "h": 17
+          }
+        ],
+        "mouth": {
+          "x": 177,
+          "y": 145,
+          "w": 8,
+          "h": 4
+        },
+        "skinColor": "#fbc0a1",
+        "lidLight": "#fcc8a8",
+        "lidShade": "#eba184",
+        "lashColor": "#1b1f33"
+      }
+    }
+  },
+  "atuo": {
+    "poses": [
+      "E",
+      "E_walk1",
+      "E_walk2",
+      "N",
+      "N_walk1",
+      "N_walk2",
+      "S",
+      "SE",
+      "SE_walk1",
+      "SE_walk2",
+      "S_walk1",
+      "S_walk2"
+    ],
+    "portrait": true,
+    "faces": {
+      "S": {
+        "eyes": [
+          {
+            "x": 94,
+            "y": 132,
+            "w": 26,
+            "h": 21
+          },
+          {
+            "x": 139,
+            "y": 132,
+            "w": 25,
+            "h": 21
+          }
+        ],
+        "mouth": {
+          "x": 121,
+          "y": 158,
+          "w": 17,
+          "h": 10
+        },
+        "skinColor": "#fbbea7",
+        "lidLight": "#fdd3bc",
+        "lidShade": "#eb9f88",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk1": {
+        "eyes": [
+          {
+            "x": 94,
+            "y": 132,
+            "w": 26,
+            "h": 21
+          },
+          {
+            "x": 139,
+            "y": 132,
+            "w": 25,
+            "h": 21
+          }
+        ],
+        "mouth": {
+          "x": 121,
+          "y": 158,
+          "w": 17,
+          "h": 10
+        },
+        "skinColor": "#fbbea7",
+        "lidLight": "#fdd3bc",
+        "lidShade": "#eb9f88",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk2": {
+        "eyes": [
+          {
+            "x": 94,
+            "y": 132,
+            "w": 26,
+            "h": 21
+          },
+          {
+            "x": 139,
+            "y": 132,
+            "w": 25,
+            "h": 21
+          }
+        ],
+        "mouth": {
+          "x": 121,
+          "y": 158,
+          "w": 17,
+          "h": 10
+        },
+        "skinColor": "#fbbea7",
+        "lidLight": "#fdd3bc",
+        "lidShade": "#eb9f88",
+        "lashColor": "#1b1f33"
+      },
+      "SE": {
+        "eyes": [
+          {
+            "x": 124,
+            "y": 127,
+            "w": 26,
+            "h": 21
+          },
+          {
+            "x": 165,
+            "y": 131,
+            "w": 15,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 147,
+          "y": 155,
+          "w": 15,
+          "h": 10
+        },
+        "skinColor": "#fbc6b0",
+        "lidLight": "#fedbc9",
+        "lidShade": "#eba690",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk1": {
+        "eyes": [
+          {
+            "x": 124,
+            "y": 127,
+            "w": 26,
+            "h": 21
+          },
+          {
+            "x": 165,
+            "y": 131,
+            "w": 15,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 147,
+          "y": 155,
+          "w": 15,
+          "h": 10
+        },
+        "skinColor": "#fbc6b0",
+        "lidLight": "#fedbc9",
+        "lidShade": "#eba690",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk2": {
+        "eyes": [
+          {
+            "x": 124,
+            "y": 127,
+            "w": 26,
+            "h": 21
+          },
+          {
+            "x": 165,
+            "y": 131,
+            "w": 15,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 147,
+          "y": 155,
+          "w": 15,
+          "h": 10
+        },
+        "skinColor": "#fbc6b0",
+        "lidLight": "#fedbc9",
+        "lidShade": "#eba690",
+        "lashColor": "#1b1f33"
+      },
+      "E": {
+        "eyes": [
+          {
+            "x": 145,
+            "y": 127,
+            "w": 22,
+            "h": 20
+          }
+        ],
+        "mouth": {
+          "x": 160,
+          "y": 156,
+          "w": 8,
+          "h": 11
+        },
+        "skinColor": "#fbc3ad",
+        "lidLight": "#fddbc7",
+        "lidShade": "#eba38d",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk1": {
+        "eyes": [
+          {
+            "x": 145,
+            "y": 127,
+            "w": 22,
+            "h": 20
+          }
+        ],
+        "mouth": {
+          "x": 160,
+          "y": 156,
+          "w": 8,
+          "h": 11
+        },
+        "skinColor": "#fbc3ad",
+        "lidLight": "#fddbc7",
+        "lidShade": "#eba38d",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk2": {
+        "eyes": [
+          {
+            "x": 145,
+            "y": 127,
+            "w": 22,
+            "h": 20
+          }
+        ],
+        "mouth": {
+          "x": 160,
+          "y": 156,
+          "w": 8,
+          "h": 11
+        },
+        "skinColor": "#fbc3ad",
+        "lidLight": "#fddbc7",
+        "lidShade": "#eba38d",
+        "lashColor": "#1b1f33"
+      }
+    }
+  },
+  "suke": {
+    "poses": [
+      "E",
+      "E_walk1",
+      "E_walk2",
+      "N",
+      "N_walk1",
+      "N_walk2",
+      "S",
+      "SE",
+      "SE_walk1",
+      "SE_walk2",
+      "S_walk1",
+      "S_walk2"
+    ],
+    "portrait": true,
+    "faces": {
+      "S": {
+        "eyes": [
+          {
+            "x": 90,
+            "y": 131,
+            "w": 27,
+            "h": 20
+          },
+          {
+            "x": 138,
+            "y": 124,
+            "w": 28,
+            "h": 21
+          }
+        ],
+        "mouth": {
+          "x": 124,
+          "y": 156,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcc9b9",
+        "lidLight": "#fde1ce",
+        "lidShade": "#eca897",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk1": {
+        "eyes": [
+          {
+            "x": 90,
+            "y": 131,
+            "w": 27,
+            "h": 20
+          },
+          {
+            "x": 138,
+            "y": 124,
+            "w": 28,
+            "h": 21
+          }
+        ],
+        "mouth": {
+          "x": 124,
+          "y": 156,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcc9b9",
+        "lidLight": "#fde1ce",
+        "lidShade": "#eca897",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk2": {
+        "eyes": [
+          {
+            "x": 90,
+            "y": 131,
+            "w": 27,
+            "h": 20
+          },
+          {
+            "x": 138,
+            "y": 124,
+            "w": 28,
+            "h": 21
+          }
+        ],
+        "mouth": {
+          "x": 124,
+          "y": 156,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fcc9b9",
+        "lidLight": "#fde1ce",
+        "lidShade": "#eca897",
+        "lashColor": "#1b1f33"
+      },
+      "SE": {
+        "eyes": [
+          {
+            "x": 123,
+            "y": 124,
+            "w": 29,
+            "h": 21
+          },
+          {
+            "x": 170,
+            "y": 124,
+            "w": 18,
+            "h": 21
+          }
+        ],
+        "mouth": {
+          "x": 154,
+          "y": 153,
+          "w": 10,
+          "h": 3
+        },
+        "skinColor": "#fccebc",
+        "lidLight": "#fddfcc",
+        "lidShade": "#ecad9a",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk1": {
+        "eyes": [
+          {
+            "x": 123,
+            "y": 124,
+            "w": 29,
+            "h": 21
+          },
+          {
+            "x": 170,
+            "y": 124,
+            "w": 18,
+            "h": 21
+          }
+        ],
+        "mouth": {
+          "x": 154,
+          "y": 153,
+          "w": 10,
+          "h": 3
+        },
+        "skinColor": "#fccebc",
+        "lidLight": "#fddfcc",
+        "lidShade": "#ecad9a",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk2": {
+        "eyes": [
+          {
+            "x": 123,
+            "y": 124,
+            "w": 29,
+            "h": 21
+          },
+          {
+            "x": 170,
+            "y": 124,
+            "w": 18,
+            "h": 21
+          }
+        ],
+        "mouth": {
+          "x": 154,
+          "y": 153,
+          "w": 10,
+          "h": 3
+        },
+        "skinColor": "#fccebc",
+        "lidLight": "#fddfcc",
+        "lidShade": "#ecad9a",
+        "lashColor": "#1b1f33"
+      },
+      "E": {
+        "eyes": [
+          {
+            "x": 153,
+            "y": 123,
+            "w": 23,
+            "h": 20
+          }
+        ],
+        "mouth": {
+          "x": 174,
+          "y": 152,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fccfbe",
+        "lidLight": "#fddfcc",
+        "lidShade": "#ecad9b",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk1": {
+        "eyes": [
+          {
+            "x": 153,
+            "y": 123,
+            "w": 23,
+            "h": 20
+          }
+        ],
+        "mouth": {
+          "x": 174,
+          "y": 152,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fccfbe",
+        "lidLight": "#fddfcc",
+        "lidShade": "#ecad9b",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk2": {
+        "eyes": [
+          {
+            "x": 153,
+            "y": 123,
+            "w": 23,
+            "h": 20
+          }
+        ],
+        "mouth": {
+          "x": 174,
+          "y": 152,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fccfbe",
+        "lidLight": "#fddfcc",
+        "lidShade": "#ecad9b",
+        "lashColor": "#1b1f33"
+      }
+    }
+  },
+  "xuan": {
+    "poses": [
+      "E",
+      "E_pass1",
+      "E_pass2",
+      "E_walk1",
+      "E_walk2",
+      "N",
+      "NE",
+      "NE_down1",
+      "NE_down2",
+      "NE_pass1",
+      "NE_pass2",
+      "NE_up1",
+      "NE_up2",
+      "NE_walk1",
+      "NE_walk2",
+      "N_walk1",
+      "N_walk2",
+      "S",
+      "SE",
+      "SE_down1",
+      "SE_down2",
+      "SE_pass1",
+      "SE_pass2",
+      "SE_up1",
+      "SE_up2",
+      "SE_walk1",
+      "SE_walk2",
+      "S_walk1",
+      "S_walk2"
+    ],
+    "portrait": true,
+    "faces": {
+      "S": {
+        "eyes": [
+          {
+            "x": 94,
+            "y": 132,
+            "w": 26,
+            "h": 15
+          },
+          {
+            "x": 140,
+            "y": 128,
+            "w": 29,
+            "h": 17
+          }
+        ],
+        "mouth": {
+          "x": 125,
+          "y": 155,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbcfba",
+        "lidLight": "#fddbc7",
+        "lidShade": "#ebad98",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk1": {
+        "eyes": [
+          {
+            "x": 94,
+            "y": 132,
+            "w": 26,
+            "h": 15
+          },
+          {
+            "x": 140,
+            "y": 128,
+            "w": 29,
+            "h": 17
+          }
+        ],
+        "mouth": {
+          "x": 125,
+          "y": 155,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbcfba",
+        "lidLight": "#fddbc7",
+        "lidShade": "#ebad98",
+        "lashColor": "#1b1f33"
+      },
+      "S_walk2": {
+        "eyes": [
+          {
+            "x": 94,
+            "y": 132,
+            "w": 26,
+            "h": 15
+          },
+          {
+            "x": 140,
+            "y": 128,
+            "w": 29,
+            "h": 17
+          }
+        ],
+        "mouth": {
+          "x": 125,
+          "y": 155,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbcfba",
+        "lidLight": "#fddbc7",
+        "lidShade": "#ebad98",
+        "lashColor": "#1b1f33"
+      },
+      "SE": {
+        "eyes": [
+          {
+            "x": 126,
+            "y": 128,
+            "w": 27,
+            "h": 17
+          },
+          {
+            "x": 170,
+            "y": 128,
+            "w": 17,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 152,
+          "y": 154,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbd0ba",
+        "lidLight": "#fddcc6",
+        "lidShade": "#ebae98",
+        "lashColor": "#1b1f33"
+      },
+      "SE_down1": {
+        "eyes": [
+          {
+            "x": 126,
+            "y": 128,
+            "w": 27,
+            "h": 17
+          },
+          {
+            "x": 170,
+            "y": 128,
+            "w": 17,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 152,
+          "y": 154,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbd0ba",
+        "lidLight": "#fddcc6",
+        "lidShade": "#ebae98",
+        "lashColor": "#1b1f33"
+      },
+      "SE_down2": {
+        "eyes": [
+          {
+            "x": 126,
+            "y": 128,
+            "w": 27,
+            "h": 17
+          },
+          {
+            "x": 170,
+            "y": 128,
+            "w": 17,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 152,
+          "y": 154,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbd0ba",
+        "lidLight": "#fddcc6",
+        "lidShade": "#ebae98",
+        "lashColor": "#1b1f33"
+      },
+      "SE_pass1": {
+        "eyes": [
+          {
+            "x": 126,
+            "y": 128,
+            "w": 27,
+            "h": 17
+          },
+          {
+            "x": 170,
+            "y": 128,
+            "w": 17,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 152,
+          "y": 154,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbd0ba",
+        "lidLight": "#fddcc6",
+        "lidShade": "#ebae98",
+        "lashColor": "#1b1f33"
+      },
+      "SE_pass2": {
+        "eyes": [
+          {
+            "x": 126,
+            "y": 128,
+            "w": 27,
+            "h": 17
+          },
+          {
+            "x": 170,
+            "y": 128,
+            "w": 17,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 152,
+          "y": 154,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbd0ba",
+        "lidLight": "#fddcc6",
+        "lidShade": "#ebae98",
+        "lashColor": "#1b1f33"
+      },
+      "SE_up1": {
+        "eyes": [
+          {
+            "x": 126,
+            "y": 128,
+            "w": 27,
+            "h": 17
+          },
+          {
+            "x": 170,
+            "y": 128,
+            "w": 17,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 152,
+          "y": 154,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbd0ba",
+        "lidLight": "#fddcc6",
+        "lidShade": "#ebae98",
+        "lashColor": "#1b1f33"
+      },
+      "SE_up2": {
+        "eyes": [
+          {
+            "x": 126,
+            "y": 128,
+            "w": 27,
+            "h": 17
+          },
+          {
+            "x": 170,
+            "y": 128,
+            "w": 17,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 152,
+          "y": 154,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbd0ba",
+        "lidLight": "#fddcc6",
+        "lidShade": "#ebae98",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk1": {
+        "eyes": [
+          {
+            "x": 126,
+            "y": 128,
+            "w": 27,
+            "h": 17
+          },
+          {
+            "x": 170,
+            "y": 128,
+            "w": 17,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 152,
+          "y": 154,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbd0ba",
+        "lidLight": "#fddcc6",
+        "lidShade": "#ebae98",
+        "lashColor": "#1b1f33"
+      },
+      "SE_walk2": {
+        "eyes": [
+          {
+            "x": 126,
+            "y": 128,
+            "w": 27,
+            "h": 17
+          },
+          {
+            "x": 170,
+            "y": 128,
+            "w": 17,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 152,
+          "y": 154,
+          "w": 14,
+          "h": 3
+        },
+        "skinColor": "#fbd0ba",
+        "lidLight": "#fddcc6",
+        "lidShade": "#ebae98",
+        "lashColor": "#1b1f33"
+      },
+      "E": {
+        "eyes": [
+          {
+            "x": 153,
+            "y": 127,
+            "w": 23,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 172,
+          "y": 157,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fbd0bc",
+        "lidLight": "#fddcc6",
+        "lidShade": "#ebae9a",
+        "lashColor": "#1b1f33"
+      },
+      "E_pass1": {
+        "eyes": [
+          {
+            "x": 153,
+            "y": 127,
+            "w": 23,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 172,
+          "y": 157,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fbd0bc",
+        "lidLight": "#fddcc6",
+        "lidShade": "#ebae9a",
+        "lashColor": "#1b1f33"
+      },
+      "E_pass2": {
+        "eyes": [
+          {
+            "x": 153,
+            "y": 127,
+            "w": 23,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 172,
+          "y": 157,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fbd0bc",
+        "lidLight": "#fddcc6",
+        "lidShade": "#ebae9a",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk1": {
+        "eyes": [
+          {
+            "x": 153,
+            "y": 127,
+            "w": 23,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 172,
+          "y": 157,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fbd0bc",
+        "lidLight": "#fddcc6",
+        "lidShade": "#ebae9a",
+        "lashColor": "#1b1f33"
+      },
+      "E_walk2": {
+        "eyes": [
+          {
+            "x": 153,
+            "y": 127,
+            "w": 23,
+            "h": 18
+          }
+        ],
+        "mouth": {
+          "x": 172,
+          "y": 157,
+          "w": 7,
+          "h": 3
+        },
+        "skinColor": "#fbd0bc",
+        "lidLight": "#fddcc6",
+        "lidShade": "#ebae9a",
+        "lashColor": "#1b1f33"
+      }
+    }
+  },
+  "tang": {
+    "poses": [
+      "E",
+      "N",
+      "S",
+      "SE"
+    ],
+    "portrait": true,
+    "faces": {
+      "S": {
+        "eyes": [
+          {
+            "x": 94,
+            "y": 134,
+            "w": 27,
+            "h": 19
+          },
+          {
+            "x": 140,
+            "y": 135,
+            "w": 26,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 125,
+          "y": 161,
+          "w": 17,
+          "h": 10
+        },
+        "skinColor": "#fbc9b5",
+        "lidLight": "#fee0ce",
+        "lidShade": "#eba894",
+        "lashColor": "#1b1f33"
+      },
+      "SE": {
+        "eyes": [
+          {
+            "x": 129,
+            "y": 124,
+            "w": 26,
+            "h": 20
+          },
+          {
+            "x": 172,
+            "y": 130,
+            "w": 15,
+            "h": 19
+          }
+        ],
+        "mouth": {
+          "x": 153,
+          "y": 153,
+          "w": 14,
+          "h": 10
+        },
+        "skinColor": "#fcc8b5",
+        "lidLight": "#fee1cc",
+        "lidShade": "#eca894",
+        "lashColor": "#1b1f33"
+      },
+      "E": {
+        "eyes": [
+          {
+            "x": 160,
+            "y": 123,
+            "w": 20,
+            "h": 20
+          }
+        ],
+        "mouth": {
+          "x": 173,
+          "y": 154,
+          "w": 9,
+          "h": 13
+        },
+        "skinColor": "#f9c2ad",
+        "lidLight": "#fee3d1",
+        "lidShade": "#eaa28d",
+        "lashColor": "#1b1f33"
+      }
+    }
+  }
+}

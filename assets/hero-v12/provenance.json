@@ -1,0 +1,21 @@
+{
+  "created": "2026-11-04",
+  "method": "built-in image_gen, signed-in account",
+  "source": "assets/hero-v12/registered-arms.png",
+  "sha256": "a2458c7ed6eade1b3641e69644bdf0a003b5cd6329374435505ac8c41a4520a1",
+  "referenceFiles": [
+    "assets/hero-v5/hero-five-view-design.png",
+    "assets/hero-v8/run-arms-rgba.png"
+  ],
+  "scope": "Four separately authored front/back bent arms only; no original or NPC pixels changed",
+  "experienceSource": "H:/售前人生/NPC制作资料提取_20261104/交付/NPC制作资料库/docs/制作经验手册.md",
+  "decisions": [
+    "Register actual anatomical R/L and direction",
+    "Keep complete shoulder caps under torso",
+    "Reveal only distal arm above garment where appropriate",
+    "Clip warped cloth by actual alpha contour as well as capped triangle miter"
+  ],
+  "promptFile": "assets/hero-v12/generation-prompt.txt",
+  "encodedOriginal": "assets/hero-v12/generated-arms-original.png",
+  "normalization": "Metadata-only PNG rewrite for native decoder compatibility; raw RGBA pixels verified identical"
+}

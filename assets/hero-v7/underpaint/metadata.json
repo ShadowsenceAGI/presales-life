@@ -1,0 +1,57 @@
+{
+  "S": {
+    "file": "assets/hero-v7/underpaint/S.png",
+    "spriteBox": [
+      0,
+      259,
+      316,
+      230
+    ],
+    "source": "underpaint/source.png",
+    "usage": "hidden torso and trouser root only; approved zero art is never replaced"
+  },
+  "SE": {
+    "file": "assets/hero-v7/underpaint/SE.png",
+    "spriteBox": [
+      0,
+      256,
+      317,
+      235
+    ],
+    "source": "underpaint/source.png",
+    "usage": "hidden torso and trouser root only; approved zero art is never replaced"
+  },
+  "E": {
+    "file": "assets/hero-v7/underpaint/E.png",
+    "spriteBox": [
+      0,
+      257,
+      305,
+      230
+    ],
+    "source": "underpaint/source.png",
+    "usage": "hidden torso and trouser root only; approved zero art is never replaced"
+  },
+  "NE": {
+    "file": "assets/hero-v7/underpaint/NE.png",
+    "spriteBox": [
+      0,
+      255,
+      314,
+      235
+    ],
+    "source": "underpaint/source.png",
+    "usage": "hidden torso and trouser root only; approved zero art is never replaced"
+  },
+  "N": {
+    "file": "assets/hero-v7/underpaint/N.png",
+    "spriteBox": [
+      0,
+      259,
+      312,
+      230
+    ],
+    "source": "underpaint/source.png",
+    "usage": "hidden torso and trouser root only; approved zero art is never replaced"
+  }
+}

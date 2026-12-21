@@ -1,0 +1,393 @@
+{
+  "version": "hero13-continuous-cloth",
+  "created": "2026-11-05",
+  "legs": {
+    "S": {
+      "near": {
+        "key": "rig_hero13_legs",
+        "crop": [
+          94,
+          40,
+          176,
+          364
+        ],
+        "pivot": [
+          182,
+          134.64
+        ],
+        "knee": [
+          182,
+          265.90060606060604
+        ],
+        "end": [
+          182,
+          389.44
+        ],
+        "unit": 0.12951334379905807,
+        "view": "S",
+        "side": "near",
+        "rootOverlap": 12,
+        "cuffInsertion": 1.2
+      },
+      "far": {
+        "key": "rig_hero13_legs",
+        "crop": [
+          95,
+          484,
+          176,
+          364
+        ],
+        "pivot": [
+          183,
+          578.64
+        ],
+        "knee": [
+          183,
+          709.9006060606062
+        ],
+        "end": [
+          183,
+          833.44
+        ],
+        "unit": 0.12951334379905804,
+        "view": "S",
+        "side": "far",
+        "rootOverlap": 12,
+        "cuffInsertion": 1.2
+      }
+    },
+    "SE": {
+      "near": {
+        "key": "rig_hero13_legs",
+        "crop": [
+          443,
+          40,
+          180,
+          365
+        ],
+        "pivot": [
+          533,
+          134.9
+        ],
+        "knee": [
+          533,
+          266.5212121212121
+        ],
+        "end": [
+          533,
+          390.4
+        ],
+        "unit": 0.12915851272015658,
+        "view": "SE",
+        "side": "near",
+        "rootOverlap": 12,
+        "cuffInsertion": 1.2
+      },
+      "far": {
+        "key": "rig_hero13_legs",
+        "crop": [
+          456,
+          484,
+          169,
+          363
+        ],
+        "pivot": [
+          540.5,
+          578.38
+        ],
+        "knee": [
+          540.5,
+          709.28
+        ],
+        "end": [
+          540.5,
+          832.48
+        ],
+        "unit": 0.12987012987012986,
+        "view": "SE",
+        "side": "far",
+        "rootOverlap": 12,
+        "cuffInsertion": 1.2
+      }
+    },
+    "E": {
+      "near": {
+        "key": "rig_hero13_legs",
+        "crop": [
+          798,
+          40,
+          165,
+          364
+        ],
+        "pivot": [
+          880.5,
+          134.64
+        ],
+        "knee": [
+          880.5,
+          265.90060606060604
+        ],
+        "end": [
+          880.5,
+          389.44
+        ],
+        "unit": 0.12951334379905807,
+        "view": "E",
+        "side": "near",
+        "rootOverlap": 12,
+        "cuffInsertion": 1.2
+      },
+      "far": {
+        "key": "rig_hero13_legs",
+        "crop": [
+          811,
+          484,
+          161,
+          363
+        ],
+        "pivot": [
+          891.5,
+          578.38
+        ],
+        "knee": [
+          891.5,
+          709.28
+        ],
+        "end": [
+          891.5,
+          832.48
+        ],
+        "unit": 0.12987012987012986,
+        "view": "E",
+        "side": "far",
+        "rootOverlap": 12,
+        "cuffInsertion": 1.2
+      }
+    },
+    "NE": {
+      "near": {
+        "key": "rig_hero13_legs",
+        "crop": [
+          1155,
+          40,
+          170,
+          364
+        ],
+        "pivot": [
+          1240,
+          134.64
+        ],
+        "knee": [
+          1240,
+          265.90060606060604
+        ],
+        "end": [
+          1240,
+          389.44
+        ],
+        "unit": 0.12951334379905807,
+        "view": "NE",
+        "side": "near",
+        "rootOverlap": 12,
+        "cuffInsertion": 1.2
+      },
+      "far": {
+        "key": "rig_hero13_legs",
+        "crop": [
+          1154,
+          484,
+          173,
+          363
+        ],
+        "pivot": [
+          1240.5,
+          578.38
+        ],
+        "knee": [
+          1240.5,
+          709.28
+        ],
+        "end": [
+          1240.5,
+          832.48
+        ],
+        "unit": 0.12987012987012986,
+        "view": "NE",
+        "side": "far",
+        "rootOverlap": 12,
+        "cuffInsertion": 1.2
+      }
+    },
+    "N": {
+      "near": {
+        "key": "rig_hero13_legs",
+        "crop": [
+          1501,
+          40,
+          184,
+          364
+        ],
+        "pivot": [
+          1593,
+          134.64
+        ],
+        "knee": [
+          1593,
+          265.90060606060604
+        ],
+        "end": [
+          1593,
+          389.44
+        ],
+        "unit": 0.12951334379905807,
+        "view": "N",
+        "side": "near",
+        "rootOverlap": 12,
+        "cuffInsertion": 1.2
+      },
+      "far": {
+        "key": "rig_hero13_legs",
+        "crop": [
+          1502,
+          484,
+          183,
+          364
+        ],
+        "pivot": [
+          1593.5,
+          578.64
+        ],
+        "knee": [
+          1593.5,
+          709.9006060606062
+        ],
+        "end": [
+          1593.5,
+          833.44
+        ],
+        "unit": 0.12951334379905804,
+        "view": "N",
+        "side": "far",
+        "rootOverlap": 12,
+        "cuffInsertion": 1.2
+      }
+    }
+  },
+  "farArms": {
+    "SE": {
+      "key": "rig_hero13_far_arms",
+      "crop": [
+        330,
+        104,
+        290,
+        676
+      ],
+      "pivot": [
+        460.5,
+        212.16
+      ],
+      "elbow": [
+        483.70000000000005,
+        462.28000000000003
+      ],
+      "end": [
+        495.29999999999995,
+        678.6
+      ],
+      "unit": 0.07074864934396706,
+      "view": "SE",
+      "anatomicalSide": "L",
+      "mirror": 1,
+      "thumbInnerEdge": "screen-left"
+    },
+    "NE": {
+      "key": "rig_hero13_far_arms",
+      "crop": [
+        1154,
+        103,
+        259,
+        682
+      ],
+      "pivot": [
+        1270.55,
+        212.12
+      ],
+      "elbow": [
+        1291.27,
+        464.46000000000004
+      ],
+      "end": [
+        1301.63,
+        682.6999999999999
+      ],
+      "unit": 0.07012622720897617,
+      "view": "NE",
+      "anatomicalSide": "L",
+      "mirror": 1,
+      "thumbInnerEdge": "screen-right"
+    }
+  },
+  "shoulders": {
+    "S": {
+      "near": [
+        80,
+        313
+      ],
+      "far": [
+        234,
+        313
+      ]
+    },
+    "SE": {
+      "near": [
+        89,
+        310
+      ],
+      "far": [
+        259,
+        310
+      ]
+    },
+    "E": {
+      "near": [
+        141,
+        322
+      ],
+      "far": [
+        204,
+        313
+      ]
+    },
+    "NE": {
+      "near": [
+        216,
+        318
+      ],
+      "far": [
+        63,
+        318
+      ]
+    },
+    "N": {
+      "near": [
+        238,
+        315
+      ],
+      "far": [
+        72,
+        315
+      ]
+    }
+  },
+  "straps": {
+    "S": {
+      "key": "rig_hero13_S_straps",
+      "source": "approved zero_S source pixels",
+      "figureSize": [
+        316,
+        634
+      ],
+      "registration": "same body transform as original torso"
+    }
+  }
+}

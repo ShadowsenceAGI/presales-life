@@ -1,0 +1,1241 @@
+{
+  "version": "7-trouser-root-1",
+  "coordinateSystem": "All root/pivot/end/joint points and spriteBox values are relative to each direction original zero frame; source coordinates are also retained.",
+  "sourceRGB": "assets/hero-v5/hero-five-view-design.png",
+  "underpaint": "assets/hero-v7/underpaint/source.png",
+  "sourceRGBSHA256": "9bf95e9d607c26059e1cbe9d5a8d7555c841c01d28db248f1a6a1385635b9d2e",
+  "underpaintSHA256": "30c6dc0dffea50a2c458904f9d082f71a23672a48d93b614a7745c6a8afb4fc3",
+  "policy": "Original leg RGBA is unchanged. New root pixels prefer original visible trouser RGB; only missing/hand-occluded root pixels use supplied underpaint. No scales, stretches or shoes.",
+  "directions": {
+    "S": {
+      "frameSourceXYWH": [
+        24,
+        141,
+        316,
+        634
+      ],
+      "zeroImageSize": [
+        316,
+        634
+      ],
+      "root": [
+        156,
+        633
+      ],
+      "joints": {
+        "near_shoulder": [
+          80,
+          313
+        ],
+        "near_elbow": [
+          56,
+          386
+        ],
+        "near_wrist": [
+          52,
+          438
+        ],
+        "far_shoulder": [
+          234,
+          313
+        ],
+        "far_elbow": [
+          258,
+          386
+        ],
+        "far_wrist": [
+          262,
+          437
+        ],
+        "near_hip": [
+          112,
+          471
+        ],
+        "near_knee": [
+          105,
+          527
+        ],
+        "near_ankle": [
+          102,
+          569
+        ],
+        "near_toe": [
+          91,
+          625
+        ],
+        "far_hip": [
+          202,
+          471
+        ],
+        "far_knee": [
+          204,
+          527
+        ],
+        "far_ankle": [
+          205,
+          569
+        ],
+        "far_toe": [
+          224,
+          625
+        ],
+        "near_ground": [
+          92,
+          633
+        ],
+        "far_ground": [
+          218,
+          632
+        ]
+      },
+      "parts": {
+        "near_leg": {
+          "file": "assets/hero-v7/joints/S_near_leg.png",
+          "spriteBox": [
+            60,
+            444,
+            104,
+            134
+          ],
+          "spriteSourceBox": [
+            84,
+            585,
+            104,
+            134
+          ],
+          "pivot": [
+            112,
+            471
+          ],
+          "knee": [
+            105,
+            527
+          ],
+          "end": [
+            102,
+            569
+          ],
+          "pivotInSprite": [
+            52,
+            27
+          ],
+          "visible": true,
+          "containsShoe": false,
+          "root": [
+            156,
+            633
+          ],
+          "originalFile": "assets/hero-v7/parts/S_near_leg.png",
+          "rootPolygonSource": [
+            [
+              98,
+              592
+            ],
+            [
+              137,
+              584
+            ],
+            [
+              181,
+              585
+            ],
+            [
+              187,
+              621
+            ],
+            [
+              180,
+              636
+            ],
+            [
+              90,
+              636
+            ]
+          ],
+          "sourceVisiblePixelsPreserved": true,
+          "needsActionReplacement": false,
+          "visibilityNote": "Visible source leg plus bounded waist root; original leg width and ankle unchanged."
+        },
+        "far_leg": {
+          "file": "assets/hero-v7/joints/S_far_leg.png",
+          "spriteBox": [
+            153,
+            444,
+            96,
+            134
+          ],
+          "spriteSourceBox": [
+            177,
+            585,
+            96,
+            134
+          ],
+          "pivot": [
+            202,
+            471
+          ],
+          "knee": [
+            204,
+            527
+          ],
+          "end": [
+            205,
+            569
+          ],
+          "pivotInSprite": [
+            49,
+            27
+          ],
+          "visible": true,
+          "containsShoe": false,
+          "root": [
+            156,
+            633
+          ],
+          "originalFile": "assets/hero-v7/parts/S_far_leg.png",
+          "rootPolygonSource": [
+            [
+              177,
+              585
+            ],
+            [
+              234,
+              584
+            ],
+            [
+              263,
+              597
+            ],
+            [
+              269,
+              636
+            ],
+            [
+              181,
+              636
+            ],
+            [
+              177,
+              621
+            ]
+          ],
+          "sourceVisiblePixelsPreserved": true,
+          "needsActionReplacement": false,
+          "visibilityNote": "Visible source leg plus bounded waist root; original leg width and ankle unchanged."
+        },
+        "pelvis_cap": {
+          "file": "assets/hero-v7/joints/S_pelvis_cap.png",
+          "spriteBox": [
+            71,
+            444,
+            170,
+            23
+          ],
+          "spriteSourceBox": [
+            95,
+            585,
+            170,
+            23
+          ],
+          "pivot": [
+            157.0,
+            471.0
+          ],
+          "knee": null,
+          "end": [
+            157.0,
+            471.0
+          ],
+          "pivotInSprite": [
+            86.0,
+            27.0
+          ],
+          "visible": true,
+          "containsShoe": false,
+          "root": [
+            156,
+            633
+          ],
+          "columnThicknessMax": 8,
+          "lowerSourceYExclusive": 608,
+          "usage": "Replace original long fixed pelvis, not overlay it. Draw over moving leg roots below torso."
+        }
+      }
+    },
+    "SE": {
+      "frameSourceXYWH": [
+        362,
+        144,
+        317,
+        634
+      ],
+      "zeroImageSize": [
+        317,
+        634
+      ],
+      "root": [
+        168,
+        633
+      ],
+      "joints": {
+        "near_shoulder": [
+          89,
+          310
+        ],
+        "near_elbow": [
+          70,
+          385
+        ],
+        "near_wrist": [
+          68,
+          435
+        ],
+        "far_shoulder": [
+          259,
+          315
+        ],
+        "far_elbow": [
+          271,
+          386
+        ],
+        "far_wrist": [
+          269,
+          432
+        ],
+        "near_hip": [
+          124,
+          471
+        ],
+        "near_knee": [
+          116,
+          528
+        ],
+        "near_ankle": [
+          110,
+          568
+        ],
+        "near_toe": [
+          103,
+          626
+        ],
+        "far_hip": [
+          207,
+          468
+        ],
+        "far_knee": [
+          206,
+          525
+        ],
+        "far_ankle": [
+          206,
+          562
+        ],
+        "far_toe": [
+          243,
+          612
+        ],
+        "near_ground": [
+          102,
+          633
+        ],
+        "far_ground": [
+          226,
+          621
+        ]
+      },
+      "parts": {
+        "near_leg": {
+          "file": "assets/hero-v7/joints/SE_near_leg.png",
+          "spriteBox": [
+            68,
+            440,
+            120,
+            137
+          ],
+          "spriteSourceBox": [
+            430,
+            584,
+            120,
+            137
+          ],
+          "pivot": [
+            124,
+            471
+          ],
+          "knee": [
+            116,
+            528
+          ],
+          "end": [
+            110,
+            568
+          ],
+          "pivotInSprite": [
+            56,
+            31
+          ],
+          "visible": true,
+          "containsShoe": false,
+          "root": [
+            168,
+            633
+          ],
+          "originalFile": "assets/hero-v7/parts/SE_near_leg.png",
+          "rootPolygonSource": [
+            [
+              451,
+              592
+            ],
+            [
+              514,
+              584
+            ],
+            [
+              549,
+              584
+            ],
+            [
+              541,
+              615
+            ],
+            [
+              532,
+              646
+            ],
+            [
+              435,
+              646
+            ]
+          ],
+          "sourceVisiblePixelsPreserved": true,
+          "needsActionReplacement": false,
+          "visibilityNote": "Visible source leg plus bounded waist root; original leg width and ankle unchanged."
+        },
+        "far_leg": {
+          "file": "assets/hero-v7/joints/SE_far_leg.png",
+          "spriteBox": [
+            162,
+            436,
+            89,
+            135
+          ],
+          "spriteSourceBox": [
+            524,
+            580,
+            89,
+            135
+          ],
+          "pivot": [
+            207,
+            468
+          ],
+          "knee": [
+            206,
+            525
+          ],
+          "end": [
+            206,
+            562
+          ],
+          "pivotInSprite": [
+            45,
+            32
+          ],
+          "visible": true,
+          "containsShoe": false,
+          "root": [
+            168,
+            633
+          ],
+          "originalFile": "assets/hero-v7/parts/SE_far_leg.png",
+          "rootPolygonSource": [
+            [
+              545,
+              584
+            ],
+            [
+              598,
+              580
+            ],
+            [
+              610,
+              598
+            ],
+            [
+              611,
+              646
+            ],
+            [
+              530,
+              646
+            ],
+            [
+              541,
+              616
+            ]
+          ],
+          "sourceVisiblePixelsPreserved": true,
+          "needsActionReplacement": false,
+          "visibilityNote": "Visible source leg plus bounded waist root; original leg width and ankle unchanged."
+        },
+        "pelvis_cap": {
+          "file": "assets/hero-v7/joints/SE_pelvis_cap.png",
+          "spriteBox": [
+            86,
+            436,
+            163,
+            28
+          ],
+          "spriteSourceBox": [
+            448,
+            580,
+            163,
+            28
+          ],
+          "pivot": [
+            165.5,
+            469.5
+          ],
+          "knee": null,
+          "end": [
+            165.5,
+            469.5
+          ],
+          "pivotInSprite": [
+            79.5,
+            33.5
+          ],
+          "visible": true,
+          "containsShoe": false,
+          "root": [
+            168,
+            633
+          ],
+          "columnThicknessMax": 8,
+          "lowerSourceYExclusive": 608,
+          "usage": "Replace original long fixed pelvis, not overlay it. Draw over moving leg roots below torso."
+        }
+      }
+    },
+    "E": {
+      "frameSourceXYWH": [
+        713,
+        143,
+        305,
+        634
+      ],
+      "zeroImageSize": [
+        305,
+        634
+      ],
+      "root": [
+        167,
+        633
+      ],
+      "joints": {
+        "near_shoulder": [
+          141,
+          322
+        ],
+        "near_elbow": [
+          141,
+          392
+        ],
+        "near_wrist": [
+          141,
+          440
+        ],
+        "far_shoulder": [
+          204,
+          313
+        ],
+        "far_elbow": [
+          216,
+          381
+        ],
+        "far_wrist": [
+          225,
+          428
+        ],
+        "near_hip": [
+          163,
+          473
+        ],
+        "near_knee": [
+          147,
+          525
+        ],
+        "near_ankle": [
+          140,
+          573
+        ],
+        "near_toe": [
+          200,
+          621
+        ],
+        "far_hip": [
+          191,
+          468
+        ],
+        "far_knee": [
+          191,
+          524
+        ],
+        "far_ankle": [
+          194,
+          561
+        ],
+        "far_toe": [
+          232,
+          598
+        ],
+        "near_ground": [
+          162,
+          633
+        ],
+        "far_ground": [
+          217,
+          610
+        ]
+      },
+      "parts": {
+        "near_leg": {
+          "file": "assets/hero-v7/joints/E_near_leg.png",
+          "spriteBox": [
+            93,
+            447,
+            127,
+            132
+          ],
+          "spriteSourceBox": [
+            806,
+            590,
+            127,
+            132
+          ],
+          "pivot": [
+            163,
+            473
+          ],
+          "knee": [
+            147,
+            525
+          ],
+          "end": [
+            140,
+            573
+          ],
+          "pivotInSprite": [
+            70,
+            26
+          ],
+          "visible": true,
+          "containsShoe": false,
+          "root": [
+            167,
+            633
+          ],
+          "originalFile": "assets/hero-v7/parts/E_near_leg.png",
+          "rootPolygonSource": [
+            [
+              820,
+              590
+            ],
+            [
+              882,
+              590
+            ],
+            [
+              932,
+              594
+            ],
+            [
+              924,
+              621
+            ],
+            [
+              919,
+              645
+            ],
+            [
+              811,
+              645
+            ],
+            [
+              820,
+              614
+            ]
+          ],
+          "sourceVisiblePixelsPreserved": true,
+          "needsActionReplacement": false,
+          "visibilityNote": "Visible source leg plus bounded waist root; original leg width and ankle unchanged."
+        },
+        "far_leg": {
+          "file": "assets/hero-v7/joints/E_far_leg.png",
+          "spriteBox": [
+            190,
+            535,
+            11,
+            26
+          ],
+          "spriteSourceBox": [
+            903,
+            678,
+            11,
+            26
+          ],
+          "pivot": [
+            191,
+            468
+          ],
+          "knee": [
+            191,
+            524
+          ],
+          "end": [
+            194,
+            561
+          ],
+          "pivotInSprite": [
+            1,
+            -67
+          ],
+          "visible": true,
+          "containsShoe": false,
+          "root": [
+            167,
+            633
+          ],
+          "originalFile": "assets/hero-v7/parts/E_far_leg.png",
+          "rootPolygonSource": [],
+          "sourceVisiblePixelsPreserved": true,
+          "needsActionReplacement": true,
+          "visibilityNote": "Original far E upper leg is hidden; use existing authored action far-leg attachment when exposed."
+        },
+        "pelvis_cap": {
+          "file": "assets/hero-v7/joints/E_pelvis_cap.png",
+          "spriteBox": [
+            107,
+            447,
+            113,
+            13
+          ],
+          "spriteSourceBox": [
+            820,
+            590,
+            113,
+            13
+          ],
+          "pivot": [
+            177.0,
+            470.5
+          ],
+          "knee": null,
+          "end": [
+            177.0,
+            470.5
+          ],
+          "pivotInSprite": [
+            70.0,
+            23.5
+          ],
+          "visible": true,
+          "containsShoe": false,
+          "root": [
+            167,
+            633
+          ],
+          "columnThicknessMax": 8,
+          "lowerSourceYExclusive": 607,
+          "usage": "Replace original long fixed pelvis, not overlay it. Draw over moving leg roots below torso."
+        }
+      }
+    },
+    "NE": {
+      "frameSourceXYWH": [
+        1060,
+        145,
+        314,
+        629
+      ],
+      "zeroImageSize": [
+        314,
+        629
+      ],
+      "root": [
+        170,
+        628
+      ],
+      "joints": {
+        "near_shoulder": [
+          216,
+          318
+        ],
+        "near_elbow": [
+          230,
+          394
+        ],
+        "near_wrist": [
+          233,
+          442
+        ],
+        "far_shoulder": [
+          63,
+          331
+        ],
+        "far_elbow": [
+          47,
+          400
+        ],
+        "far_wrist": [
+          61,
+          433
+        ],
+        "near_hip": [
+          195,
+          473
+        ],
+        "near_knee": [
+          198,
+          531
+        ],
+        "near_ankle": [
+          197,
+          574
+        ],
+        "near_toe": [
+          257,
+          614
+        ],
+        "far_hip": [
+          117,
+          473
+        ],
+        "far_knee": [
+          110,
+          529
+        ],
+        "far_ankle": [
+          108,
+          568
+        ],
+        "far_toe": [
+          86,
+          610
+        ],
+        "near_ground": [
+          210,
+          628
+        ],
+        "far_ground": [
+          107,
+          618
+        ]
+      },
+      "parts": {
+        "near_leg": {
+          "file": "assets/hero-v7/joints/NE_near_leg.png",
+          "spriteBox": [
+            144,
+            446,
+            94,
+            135
+          ],
+          "spriteSourceBox": [
+            1204,
+            591,
+            94,
+            135
+          ],
+          "pivot": [
+            195,
+            473
+          ],
+          "knee": [
+            198,
+            531
+          ],
+          "end": [
+            197,
+            574
+          ],
+          "pivotInSprite": [
+            51,
+            27
+          ],
+          "visible": true,
+          "containsShoe": false,
+          "root": [
+            170,
+            628
+          ],
+          "originalFile": "assets/hero-v7/parts/NE_near_leg.png",
+          "rootPolygonSource": [
+            [
+              1210,
+              595
+            ],
+            [
+              1294,
+              591
+            ],
+            [
+              1294,
+              648
+            ],
+            [
+              1212,
+              651
+            ],
+            [
+              1204,
+              626
+            ]
+          ],
+          "sourceVisiblePixelsPreserved": true,
+          "needsActionReplacement": false,
+          "visibilityNote": "Visible source leg plus bounded waist root; original leg width and ankle unchanged."
+        },
+        "far_leg": {
+          "file": "assets/hero-v7/joints/NE_far_leg.png",
+          "spriteBox": [
+            63,
+            448,
+            96,
+            130
+          ],
+          "spriteSourceBox": [
+            1123,
+            593,
+            96,
+            130
+          ],
+          "pivot": [
+            117,
+            473
+          ],
+          "knee": [
+            110,
+            529
+          ],
+          "end": [
+            108,
+            568
+          ],
+          "pivotInSprite": [
+            54,
+            25
+          ],
+          "visible": true,
+          "containsShoe": false,
+          "root": [
+            170,
+            628
+          ],
+          "originalFile": "assets/hero-v7/parts/NE_far_leg.png",
+          "rootPolygonSource": [
+            [
+              1136,
+              593
+            ],
+            [
+              1214,
+              596
+            ],
+            [
+              1218,
+              626
+            ],
+            [
+              1210,
+              651
+            ],
+            [
+              1129,
+              651
+            ]
+          ],
+          "sourceVisiblePixelsPreserved": true,
+          "needsActionReplacement": false,
+          "visibilityNote": "Visible source leg plus bounded waist root; original leg width and ankle unchanged."
+        },
+        "pelvis_cap": {
+          "file": "assets/hero-v7/joints/NE_pelvis_cap.png",
+          "spriteBox": [
+            75,
+            446,
+            160,
+            15
+          ],
+          "spriteSourceBox": [
+            1135,
+            591,
+            160,
+            15
+          ],
+          "pivot": [
+            156.0,
+            473.0
+          ],
+          "knee": null,
+          "end": [
+            156.0,
+            473.0
+          ],
+          "pivotInSprite": [
+            81.0,
+            27.0
+          ],
+          "visible": true,
+          "containsShoe": false,
+          "root": [
+            170,
+            628
+          ],
+          "columnThicknessMax": 8,
+          "lowerSourceYExclusive": 614,
+          "usage": "Replace original long fixed pelvis, not overlay it. Draw over moving leg roots below torso."
+        }
+      }
+    },
+    "N": {
+      "frameSourceXYWH": [
+        1430,
+        141,
+        312,
+        631
+      ],
+      "zeroImageSize": [
+        312,
+        631
+      ],
+      "root": [
+        155,
+        630
+      ],
+      "joints": {
+        "near_shoulder": [
+          238,
+          315
+        ],
+        "near_elbow": [
+          259,
+          391
+        ],
+        "near_wrist": [
+          257,
+          441
+        ],
+        "far_shoulder": [
+          72,
+          315
+        ],
+        "far_elbow": [
+          51,
+          391
+        ],
+        "far_wrist": [
+          53,
+          441
+        ],
+        "near_hip": [
+          199,
+          471
+        ],
+        "near_knee": [
+          203,
+          529
+        ],
+        "near_ankle": [
+          202,
+          577
+        ],
+        "near_toe": [
+          210,
+          623
+        ],
+        "far_hip": [
+          111,
+          471
+        ],
+        "far_knee": [
+          107,
+          529
+        ],
+        "far_ankle": [
+          108,
+          577
+        ],
+        "far_toe": [
+          101,
+          623
+        ],
+        "near_ground": [
+          214,
+          630
+        ],
+        "far_ground": [
+          101,
+          630
+        ]
+      },
+      "parts": {
+        "near_leg": {
+          "file": "assets/hero-v7/joints/N_near_leg.png",
+          "spriteBox": [
+            152,
+            452,
+            95,
+            132
+          ],
+          "spriteSourceBox": [
+            1582,
+            593,
+            95,
+            132
+          ],
+          "pivot": [
+            199,
+            471
+          ],
+          "knee": [
+            203,
+            529
+          ],
+          "end": [
+            202,
+            577
+          ],
+          "pivotInSprite": [
+            47,
+            19
+          ],
+          "visible": true,
+          "containsShoe": false,
+          "root": [
+            155,
+            630
+          ],
+          "originalFile": "assets/hero-v7/parts/N_near_leg.png",
+          "rootPolygonSource": [
+            [
+              1582,
+              596
+            ],
+            [
+              1666,
+              593
+            ],
+            [
+              1674,
+              638
+            ],
+            [
+              1585,
+              638
+            ]
+          ],
+          "sourceVisiblePixelsPreserved": true,
+          "needsActionReplacement": false,
+          "visibilityNote": "Visible source leg plus bounded waist root; original leg width and ankle unchanged."
+        },
+        "far_leg": {
+          "file": "assets/hero-v7/joints/N_far_leg.png",
+          "spriteBox": [
+            63,
+            452,
+            96,
+            132
+          ],
+          "spriteSourceBox": [
+            1493,
+            593,
+            96,
+            132
+          ],
+          "pivot": [
+            111,
+            471
+          ],
+          "knee": [
+            107,
+            529
+          ],
+          "end": [
+            108,
+            577
+          ],
+          "pivotInSprite": [
+            48,
+            19
+          ],
+          "visible": true,
+          "containsShoe": false,
+          "root": [
+            155,
+            630
+          ],
+          "originalFile": "assets/hero-v7/parts/N_far_leg.png",
+          "rootPolygonSource": [
+            [
+              1507,
+              593
+            ],
+            [
+              1588,
+              596
+            ],
+            [
+              1587,
+              638
+            ],
+            [
+              1497,
+              638
+            ]
+          ],
+          "sourceVisiblePixelsPreserved": true,
+          "needsActionReplacement": false,
+          "visibilityNote": "Visible source leg plus bounded waist root; original leg width and ankle unchanged."
+        },
+        "pelvis_cap": {
+          "file": "assets/hero-v7/joints/N_pelvis_cap.png",
+          "spriteBox": [
+            74,
+            452,
+            165,
+            15
+          ],
+          "spriteSourceBox": [
+            1504,
+            593,
+            165,
+            15
+          ],
+          "pivot": [
+            155.0,
+            471.0
+          ],
+          "knee": null,
+          "end": [
+            155.0,
+            471.0
+          ],
+          "pivotInSprite": [
+            81.0,
+            19.0
+          ],
+          "visible": true,
+          "containsShoe": false,
+          "root": [
+            155,
+            630
+          ],
+          "columnThicknessMax": 8,
+          "lowerSourceYExclusive": 608,
+          "usage": "Replace original long fixed pelvis, not overlay it. Draw over moving leg roots below torso."
+        }
+      }
+    }
+  }
+}

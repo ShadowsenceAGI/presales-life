@@ -1,0 +1,190 @@
+header {
+  display: flex;
+  justify-content: space-between;
+}
+article {
+  overflow: hidden;
+  border: 1px solid #d8e5ef;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 8px 36px #25496b0b;
+}
+.caption,
+.actions,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 18px 28px;
+}
+#category {
+  margin: 0;
+  color: #087381;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+h2 {
+  font-size: clamp(18px, 2.2vw, 26px);
+  margin: 0;
+}
+#play {
+  background: #16314f;
+  color: white;
+  border-radius: 30px;
+  padding: 11px 21px;
+}
+#play:hover {
+  background: #096979;
+}
+.paper {
+  overflow-x: auto;
+  background-color: #f5fafd;
+  background-image:
+    radial-gradient(#254f6b24 0.8px, transparent 0.8px),
+    linear-gradient(transparent 62%, color-mix(in srgb, var(--tint), transparent 87%));
+  background-size:
+    16px 16px,
+    100% 100%;
+  padding-block: 18px 0;
+}
+.paper .sheet {
+  background: transparent;
+  border-radius: 0;
+}
+.paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.paper.large > * {
+  min-width: clamp(980px, 150%, 1900px);
+}
+ol {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0;
+  list-style: none;
+  padding: 12px 2.3% 15px;
+  color: #486077;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.actions {
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 68px;
+  padding-block: 10px;
+  color: #536980;
+  font-weight: 500;
+  font-size: 14px;
+}
+.actions button {
+  background: #e6f1f7;
+  color: #1d3954;
+  border-radius: 20px;
+}
+.actions button:hover,
+.actions button[aria-pressed='true'],
+#wear {
+  background: #0b7180;
+  color: white;
+}
+#choice {
+  margin-right: auto;
+}
+#cast {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+#cast button {
+  gap: 6px;
+  padding: 9px 5px;
+  border-radius: 14px;
+  font-size: 13px;
+}
+#cast button span {
+  height: 38px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+}
+#cast button[aria-pressed='true'] {
+  background: #16314f;
+  color: #fff;
+}
+footer {
+  border-top: 1px solid #cfdde6;
+  margin-top: 22px;
+  padding-inline: 0;
+  align-items: baseline;
+}
+footer details {
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  border: 0;
+}
+footer details a {
+  display: inline-block;
+  margin: 12px 0 0 14px;
+}
+#problem {
+  color: #902d25;
+  padding: 0 16px;
+}
+@media (max-width: 970px) {
+  #cast button {
+    flex-direction: column;
+  }
+}
+@media (max-width: 610px) {
+  .caption,
+  .actions {
+    padding: 12px 14px;
+  }
+  article {
+    border-radius: 16px;
+  }
+  #cast {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+    margin-top: 10px;
+  }
+  #cast button {
+    font-size: 12px;
+  }
+  #cast button span {
+    height: 42px;
+  }
+  .actions button,
+  #play {
+    font-size: 12px;
+    padding: 10px;
+  }
+  #choice {
+    font-size: 12px;
+  }
+  .actions {
+    gap: 4px;
+    min-height: 58px;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+  footer details a {
+    margin-left: 0;
+    margin-right: 11px;
+  }
+  footer details {
+    text-align: left;
+  }
+  ol {
+    padding: 7px 2.3% 9px;
+    font-size: 11px;
+  }
+}

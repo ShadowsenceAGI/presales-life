@@ -1,0 +1,1 @@
+window.HERO_LAB_ATLAS = {"fingerprint":"1e04c59e7d174913","width":92,"height":96,"rootX":46,"rootY":84,"framesPerSheet":24,"actions":{"walk":{"period":0.7142857142857143,"frames":43},"run":{"period":0.5208333333333334,"frames":32},"wave":{"period":2.8,"frames":168},"reach":{"period":3.2,"frames":192}}};

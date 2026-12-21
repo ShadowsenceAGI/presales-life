@@ -1,0 +1,21 @@
+{
+  "version": "6.0-textured-pose",
+  "date": "2026-10-25",
+  "scope": "Main hero only. Five authored direction sets, mirrored for eight directions. Idle, walk, run, wave, reach and read.",
+  "approved_references": ["assets/hero-v5/hero-five-view-design.png", "assets/hero-v5/approved-reference.png"],
+  "generation": {
+    "provider": "Built-in image_gen through the current signed-in Codex account",
+    "model_identity": "Tool did not expose a versioned image-model identity",
+    "transparent_background": true,
+    "outputs": [
+      {"file":"generated-parts.png","dimensions":[1284,1225],"original":"H:/CodexData/CodexHome/generated_images/01a16278-39c3-7440-90c0-32cec66a06e1/exec-028b814a-1672-4216-9fb0-09c3c2eacb3c.png","used":"Near sleeves with hands, far sleeves with hands, trouser legs with shoes. Head and torso rows superseded."},
+      {"file":"generated-torsos-armhole-pass.png","dimensions":[2172,724],"original":"H:/CodexData/CodexHome/generated_images/01a16278-39c3-7440-90c0-32cec66a06e1/exec-c1ca6ef5-118a-4f69-b8c7-c5583be497e6.png","used":"First-pass armless torsos. Superseded because dark armholes appeared detached."},
+      {"file":"generated-torsos.png","dimensions":[2172,724],"original":"H:/CodexData/CodexHome/generated_images/01a16278-39c3-7440-90c0-32cec66a06e1/exec-5739872f-16d2-43fc-b225-19799b8a0485.png","used":"Edited first pass to replace hollow armholes with closed blue cloth. Backpack and straps retained."},
+      {"file":"generated-heads.png","dimensions":[2172,724],"original":"H:/CodexData/CodexHome/generated_images/01a16278-39c3-7440-90c0-32cec66a06e1/exec-c59faedc-e10b-482f-a013-cb61b7834c4b.png","used":"Five complete heads. Replaces clipped first-pass heads."}
+    ]
+  },
+  "assembly": "source/slice-hero-v6.py extracts transparent attachment bounds, preserving source pixels. source/rig.js deforms complete limb textures with weighted triangle meshes and anatomical IK. Torso, straps and bag are one direction-specific attachment.",
+  "motion_reference": {"url":"https://blog.animschool.edu/2024/04/10/the-key-poses-of-a-run-cycle/","used":"Contact, down, push and peak phases, body weight and flight. Motion is an authored approximation, not motion capture or copied game sprites."},
+  "limitations": ["Custom Canvas rig and texture deformation, not a native Spine project.", "Five direction artworks plus mirroring, not a continuous 3D model.", "Historical sitting, washing, bending and stretching retain the legacy renderer.", "Numerical regression checks do not establish visual fidelity or naturalness."],
+  "evidence": ["work/hero-v6/acceptance/hero-v6.json", "work/hero-v6/renders/hero-v6-design-vs-runtime.png", "work/hero-v6/renders/hero-v6-gait-closeups.png"]
+}

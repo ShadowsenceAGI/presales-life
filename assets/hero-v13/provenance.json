@@ -1,0 +1,31 @@
+{
+  "created": "2026-11-05",
+  "method": "built-in image_gen, current signed-in account",
+  "externalPaidApi": false,
+  "references": [
+    "assets/hero-v7/zero-five.png"
+  ],
+  "prompts": [
+    "generation-prompt-legs.txt",
+    "generation-prompt-far-arms.txt"
+  ],
+  "generated": {
+    "legs": "exec-caa415a0-bd25-44d9-9157-38c4e259cf56.png",
+    "farArms": "exec-9d8d8592-ef0e-4f1e-affd-6c33f3353e8a.png"
+  },
+  "rawPixelIdentityChecked": true,
+  "encoding": "Runtime PNG is metadata-only normalization of retained original RGBA",
+  "originalSourceCut": {
+    "file": "S-shoulder-straps.png",
+    "source": "assets/hero-v7/zero_S.png",
+    "method": "Original pixels selected around orange strap components; no repainting"
+  },
+  "hashes": {
+    "legs-original.png": "8522296190a0d027ad7b81e79b00971138eecc9ee589ca85fa0b2316c82c7d4e",
+    "legs.png": "9f12e3d98af24b6204f55f032dd8aa74249ba3d10314791a4e515362aee34940",
+    "far-arms-original.png": "00c54e8234db6feeca03617d3747376837ef69e88f3a861ac230a422a125aa07",
+    "far-arms.png": "c2a5f6cd2941f9ad0273e4b0d960a643392f98879a0901ef029be21bb4329a1d",
+    "S-shoulder-straps.png": "fde17ebeb7ca25e9a20b254a9fcd4c1e8c2fd13f73de8c7d643e3f6713d3b037",
+    "registration.json": "321f4af701a156e09e2601afab74e0939dbdfb444120e820b88f375c86f1c47e"
+  }
+}

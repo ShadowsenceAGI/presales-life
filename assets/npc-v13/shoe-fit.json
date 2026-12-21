@@ -1,0 +1,446 @@
+{
+  "coordinateSpace": "absolute source pixels in each 1402x1122 atlas",
+  "method": "Individual visual inspection of all three original atlases, with 5-pixel source-colour grids around the opening and pixel probes. Register the lower interior just behind the tongue/front rim; rear-view insertion may be hidden by the heel tab.",
+  "stateNaming": "recovery is the existing runtime name for the swing/recovery attachment; no swing key is introduced.",
+  "preserve": [
+    "crop",
+    "unit",
+    "heel",
+    "toe"
+  ],
+  "sourceCoordinateTolerancePx": {
+    "visibleOpening": 4,
+    "occludedFrontOrRearOpening": 6
+  },
+  "registrationNotes": {
+    "S": "flat and heel: partially occluded insertion behind the tongue; toe and recovery: bottom interior of visible mouth, above the first lace.",
+    "SE": "flat inherited anchor is already close; heel moves left into the mouth. Toe/recovery move upward from the outer quarter panel into the opening.",
+    "E": "flat/heel are small adjustments; toe/recovery move right and upward off the heel wall into the visible opening.",
+    "NE": "toe/recovery move right off the heel counter into the visible side of the mouth.",
+    "N": "Insertion is hidden by the foreground heel tab. Preserve centred X; toe/recovery move up to the opening instead of the rear shoe panel. A foreground tab/rim may be needed if calf endpoints are rendered over the shoe."
+  },
+  "sources": {
+    "guyan": {
+      "path": "assets/npc-v11/guyan-shoes-rgba.png",
+      "width": 1402,
+      "height": 1122,
+      "sha256": "6780be72d9c63c16f52e19c68cccb4cadc91bf1f4dde50f55ce375d4b9d6a98f"
+    },
+    "xiaolan": {
+      "path": "assets/npc-v11/xiaolan-shoes-rgba.png",
+      "width": 1402,
+      "height": 1122,
+      "sha256": "96b3c4ddc2f5ffaecfee4c5565cde315d77e6c84dfab01d36ec5f6ecca6b09f7"
+    },
+    "xiaomai": {
+      "path": "assets/npc-v11/xiaomai-shoes-rgba.png",
+      "width": 1402,
+      "height": 1122,
+      "sha256": "ac6cc912e706be85cb217d5e57073b604a89ed4c61a6133123918356b98dc22b"
+    }
+  },
+  "characters": {
+    "guyan": {
+      "views": {
+        "S": {
+          "flat": {
+            "pivot": [
+              142,
+              88
+            ]
+          },
+          "heel": {
+            "pivot": [
+              140,
+              332
+            ]
+          },
+          "toe": {
+            "pivot": [
+              139,
+              593
+            ]
+          },
+          "recovery": {
+            "pivot": [
+              136,
+              893
+            ]
+          }
+        },
+        "SE": {
+          "flat": {
+            "pivot": [
+              365,
+              110
+            ]
+          },
+          "heel": {
+            "pivot": [
+              359,
+              351
+            ]
+          },
+          "toe": {
+            "pivot": [
+              381,
+              593
+            ]
+          },
+          "recovery": {
+            "pivot": [
+              404,
+              866
+            ]
+          }
+        },
+        "E": {
+          "flat": {
+            "pivot": [
+              658,
+              115
+            ]
+          },
+          "heel": {
+            "pivot": [
+              654,
+              359
+            ]
+          },
+          "toe": {
+            "pivot": [
+              701,
+              606
+            ]
+          },
+          "recovery": {
+            "pivot": [
+              729,
+              854
+            ]
+          }
+        },
+        "NE": {
+          "flat": {
+            "pivot": [
+              991,
+              118
+            ]
+          },
+          "heel": {
+            "pivot": [
+              990,
+              358
+            ]
+          },
+          "toe": {
+            "pivot": [
+              1042,
+              602
+            ]
+          },
+          "recovery": {
+            "pivot": [
+              1063,
+              870
+            ]
+          }
+        },
+        "N": {
+          "flat": {
+            "pivot": [
+              1268,
+              100
+            ]
+          },
+          "heel": {
+            "pivot": [
+              1268,
+              343
+            ]
+          },
+          "toe": {
+            "pivot": [
+              1268,
+              570
+            ]
+          },
+          "recovery": {
+            "pivot": [
+              1268,
+              832
+            ]
+          }
+        }
+      }
+    },
+    "xiaolan": {
+      "views": {
+        "S": {
+          "flat": {
+            "pivot": [
+              142,
+              96
+            ]
+          },
+          "heel": {
+            "pivot": [
+              140,
+              332
+            ]
+          },
+          "toe": {
+            "pivot": [
+              139,
+              594
+            ]
+          },
+          "recovery": {
+            "pivot": [
+              135,
+              889
+            ]
+          }
+        },
+        "SE": {
+          "flat": {
+            "pivot": [
+              364,
+              110
+            ]
+          },
+          "heel": {
+            "pivot": [
+              357,
+              349
+            ]
+          },
+          "toe": {
+            "pivot": [
+              383,
+              591
+            ]
+          },
+          "recovery": {
+            "pivot": [
+              407,
+              865
+            ]
+          }
+        },
+        "E": {
+          "flat": {
+            "pivot": [
+              656,
+              116
+            ]
+          },
+          "heel": {
+            "pivot": [
+              655,
+              363
+            ]
+          },
+          "toe": {
+            "pivot": [
+              702,
+              607
+            ]
+          },
+          "recovery": {
+            "pivot": [
+              726,
+              853
+            ]
+          }
+        },
+        "NE": {
+          "flat": {
+            "pivot": [
+              992,
+              121
+            ]
+          },
+          "heel": {
+            "pivot": [
+              991,
+              358
+            ]
+          },
+          "toe": {
+            "pivot": [
+              1043,
+              602
+            ]
+          },
+          "recovery": {
+            "pivot": [
+              1069,
+              868
+            ]
+          }
+        },
+        "N": {
+          "flat": {
+            "pivot": [
+              1268,
+              104
+            ]
+          },
+          "heel": {
+            "pivot": [
+              1268,
+              342
+            ]
+          },
+          "toe": {
+            "pivot": [
+              1268,
+              569
+            ]
+          },
+          "recovery": {
+            "pivot": [
+              1268,
+              833
+            ]
+          }
+        }
+      }
+    },
+    "xiaomai": {
+      "views": {
+        "S": {
+          "flat": {
+            "pivot": [
+              143,
+              89
+            ]
+          },
+          "heel": {
+            "pivot": [
+              141,
+              334
+            ]
+          },
+          "toe": {
+            "pivot": [
+              138,
+              589
+            ]
+          },
+          "recovery": {
+            "pivot": [
+              136,
+              888
+            ]
+          }
+        },
+        "SE": {
+          "flat": {
+            "pivot": [
+              367,
+              110
+            ]
+          },
+          "heel": {
+            "pivot": [
+              358,
+              355
+            ]
+          },
+          "toe": {
+            "pivot": [
+              384,
+              597
+            ]
+          },
+          "recovery": {
+            "pivot": [
+              410,
+              870
+            ]
+          }
+        },
+        "E": {
+          "flat": {
+            "pivot": [
+              658,
+              119
+            ]
+          },
+          "heel": {
+            "pivot": [
+              657,
+              364
+            ]
+          },
+          "toe": {
+            "pivot": [
+              705,
+              608
+            ]
+          },
+          "recovery": {
+            "pivot": [
+              735,
+              858
+            ]
+          }
+        },
+        "NE": {
+          "flat": {
+            "pivot": [
+              991,
+              122
+            ]
+          },
+          "heel": {
+            "pivot": [
+              992,
+              363
+            ]
+          },
+          "toe": {
+            "pivot": [
+              1043,
+              605
+            ]
+          },
+          "recovery": {
+            "pivot": [
+              1068,
+              870
+            ]
+          }
+        },
+        "N": {
+          "flat": {
+            "pivot": [
+              1268,
+              100
+            ]
+          },
+          "heel": {
+            "pivot": [
+              1268,
+              343
+            ]
+          },
+          "toe": {
+            "pivot": [
+              1268,
+              570
+            ]
+          },
+          "recovery": {
+            "pivot": [
+              1268,
+              832
+            ]
+          }
+        }
+      }
+    }
+  }
+}

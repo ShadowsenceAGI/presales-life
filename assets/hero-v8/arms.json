@@ -1,0 +1,115 @@
+{
+  "source": "assets/hero-v8/run-arms-rgba.png",
+  "sourceSize": [
+    2172,
+    724
+  ],
+  "policy": "Clean generated bent sleeve and hand, five distinct view attachments. Original torso, shoulder straps and zero pose stay unchanged. Coordinates are authored shoulder/elbow/wrist landmarks in source pixels.",
+  "views": {
+    "S": {
+      "crop": [
+        20,
+        110,
+        280,
+        455
+      ],
+      "pivot": [
+        174,
+        249
+      ],
+      "elbow": [
+        157,
+        382
+      ],
+      "end": [
+        169,
+        484
+      ],
+      "unit": 0.112
+    },
+    "SE": {
+      "crop": [
+        420,
+        110,
+        430,
+        450
+      ],
+      "pivot": [
+        543,
+        251
+      ],
+      "elbow": [
+        569,
+        431
+      ],
+      "end": [
+        760,
+        423
+      ],
+      "unit": 0.095
+    },
+    "E": {
+      "crop": [
+        900,
+        110,
+        410,
+        450
+      ],
+      "pivot": [
+        1020,
+        251
+      ],
+      "elbow": [
+        1040,
+        431
+      ],
+      "end": [
+        1220,
+        423
+      ],
+      "unit": 0.102
+    },
+    "NE": {
+      "crop": [
+        1360,
+        110,
+        420,
+        450
+      ],
+      "pivot": [
+        1480,
+        245
+      ],
+      "elbow": [
+        1543,
+        429
+      ],
+      "end": [
+        1720,
+        429
+      ],
+      "unit": 0.095
+    },
+    "N": {
+      "crop": [
+        1820,
+        110,
+        340,
+        455
+      ],
+      "pivot": [
+        1980,
+        240
+      ],
+      "elbow": [
+        2018,
+        388
+      ],
+      "end": [
+        2037,
+        490
+      ],
+      "unit": 0.104
+    }
+  }
+}
