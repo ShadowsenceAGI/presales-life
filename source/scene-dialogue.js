@@ -185,7 +185,13 @@
       name.textContent = room.npcName || room.title || '星讯伙伴';
       role.textContent = room.npcRole || room.subtitle || stationLabel(station);
       hint.textContent = '点文字继续，也可直接操作';
-      root.querySelector('.scene-dialogue__channel').textContent = station.short || station.title?.split(' / ')[0] || '街区对话';
+      const channel = root.querySelector('.scene-dialogue__channel');
+      const subject = station.short || station.title?.split(' / ')[0] || '街区对话';
+      // A direct conversation has no station. In the compact header,
+      // pair the speaker with their job instead of repeating their name.
+      channel.textContent = subject === name.textContent ? role.textContent : subject;
+      channel.hidden = !channel.textContent || channel.textContent === name.textContent;
+      role.hidden = role.textContent === channel.textContent || role.textContent === name.textContent;
       root.dataset.room = room.id || '';
       renderLine(false);
       setDataset('typing');

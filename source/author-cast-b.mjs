@@ -53,6 +53,11 @@ for(const person of people){const id=person.id,im=await loadImage(folder+'/'+id+
  for(let j=0;j<5;j++){const crop=blob(ld,lc.width,lc.height,[j*lc.width/5,row*lc.height/4,(j+1)*lc.width/5,(row+1)*lc.height/4]);if(j===4)crop[2]=Math.ceil(crop[2]*.5);if(group===1&&j===3&&[0,3].includes(row)){const remove=crop[2]*.37;crop[0]+=Math.round(remove);crop[2]-=Math.round(remove);}const w=crop[2],h=crop[3],a={key:pantsKey,crop,pivot:[scan(ld,lc.width,crop,.10),h*.10],knee:[scan(ld,lc.width,crop,.56),h*.56],end:[scan(ld,lc.width,crop,.95),h*.96],displayWidth:id==='granny'?20:18.5,outline:outline(ld,lc.width,crop)};ch.assets.pants[views[j]]=a;}
 }
 if(fs.existsSync(folder+'/momshoe.png'))result.images.cast_mom_shoes_NE={src:'assets/cast-b/momshoe.png'};
+// The public archive contains the original 19 atlases. V2–V22 require
+// additional historical paintings from the local art workspace.
+if(process.argv.includes('--base')){
+  fs.writeFileSync(folder+'/base.js','window.CAST_B='+JSON.stringify(result)+';\n');
+} else {
 await applyCastBV2(result,root,{blob,scan,outline});
 applyCastBHeadV3(result);
 await applyCastBV4(result,root,{blob,scan,outline});
@@ -82,4 +87,5 @@ applyCastBDoctorSymmetryV21(result);
 applyCastBDoctorDepthV22(result);
 result.version='cast-b-20261031-doctor-depth-v22';
 fs.writeFileSync(folder+'/manifest.json',JSON.stringify(result,null,2));fs.writeFileSync(folder+'/manifest.js','window.CAST_B='+JSON.stringify(result)+';\n');
+}
 console.log('Authored '+Object.keys(result.characters).length+' actors; '+Object.keys(result.images).length+' atlases');

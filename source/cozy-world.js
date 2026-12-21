@@ -899,18 +899,35 @@
 
   function drawPopups(c) {
     if (!popups.length) return;
+    // Project only transient results into the open area between the controls.
+    // The camera can follow a seated hero while the message is rising.
+    const camera = c.canvas?.ownerDocument && root.CozyCamera;
+    const vw = root.innerWidth, vh = root.innerHeight;
+    const inset = vh <= 555 ? 58 : vw <= 670 ? 62 : vw <= 960 ? 84 : 100;
     for (var i = 0; i < popups.length; i++) {
       var p = popups[i];
       var q = p.age / 2.1;
       var alpha = q < 0.15 ? q / 0.15 : Math.max(0, 1 - (q - 0.55) / 0.45);
       var lift = Math.pow(q, 0.72) * 58;
-      var scale = q < 0.16 ? 0.75 + (q / 0.16) * 0.32 : 1;
+      var scale = 1 - 0.25 * Math.pow(Math.max(0, 1 - q / 0.16), 3);
       c.save();
-      c.translate(p.x, p.y - lift);
-      c.scale(scale, scale);
-      c.globalAlpha = Math.min(1, Math.max(0, alpha));
       c.font = '800 16px "PingFang SC", "Microsoft YaHei", sans-serif';
       var w = c.measureText(p.text).width + 28;
+      let x = p.x, y = p.y - lift;
+      if (camera && vw > 2 * inset) {
+        const zoom = camera.state.totalScale || 1;
+        const size = Math.min((vw - 2 * inset) / w, 1.2, Math.max(0.87, zoom));
+        const edge = inset + size * w / 2;
+        const point = camera.worldToScreen(x, y);
+        const left = Math.max(edge, Math.min(vw - edge, point.x));
+        const top = Math.max(vh <= 555 ? 74 : 106, Math.min(vh - (vh <= 555 ? 100 : 163), point.y));
+        x += (left - point.x) / zoom;
+        y += (top - point.y) / zoom;
+        scale *= size / zoom;
+      }
+      c.translate(x, y);
+      c.scale(scale, scale);
+      c.globalAlpha = Math.min(1, Math.max(0, alpha));
       c.fillStyle = 'rgba(2, 6, 23, 0.55)';
       c.beginPath();
       c.roundRect(-w / 2, -14, w, 34, 17);

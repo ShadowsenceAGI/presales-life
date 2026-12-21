@@ -64,6 +64,31 @@ for (const file of [
 ])
   local(file);
 
+// The historical Cast B study uses the public base atlases. Its optional
+// research overlays are absent from a fresh checkout and must not be fetched.
+const legacy = {};
+vm.runInNewContext(text('assets/cast-b/base.js'), { window: legacy });
+const { images, characters } = legacy.CAST_B;
+assert.equal(Object.keys(characters).length, 8);
+for (const { src } of Object.values(images)) {
+  assert(src.startsWith('assets/cast-b/'), src);
+  local(src);
+}
+for (const { assets } of Object.values(characters)) {
+  for (const view of ['S', 'SE', 'E', 'NE', 'N']) {
+    const pieces = [
+      assets.head[view],
+      assets.body[view],
+      ...assets.arms.relaxed[view],
+      ...assets.arms.bent[view],
+      assets.pants[view],
+      assets.shoes[view].flat,
+    ];
+    for (const piece of pieces) {
+      assert(images[piece.key] && piece.crop[2] > 0 && piece.crop[3] > 0, 'Unregistered part ' + piece.key);
+    }
+  }
+}
 const actors = json('assets/v17/chars/manifest.json');
 assert.equal(Object.keys(actors).length, 13);
 let frames = 0;

@@ -37,7 +37,7 @@ npm run validate:motion
 
 These optional checks use the pinned Node canvas dependency. Keep the browser runtime in plain JavaScript, CSS and Canvas. Test both a desktop window and a narrow touch viewport. For changes to a gesture, include the actor, direction, time or frame, and steps to trigger it inside a scene.
 
-`npm run preview:motion` 会更新说明页的动画。安装 FFmpeg 后可用 `npm run preview:duo` 在 `dist/` 导出两套星澈的同屏视频。历史研究命令 `validate:motion:legacy` 需要早期研究时保存的本地对照稿，日常开发使用 `validate:motion`。图鉴页底部保留早期动作台。
+`npm run preview:motion` 会更新说明页的动画。安装 FFmpeg 后可用 `npm run preview:duo` 在 `dist/` 导出两套星澈的同屏视频。历史研究命令 `validate:motion:legacy` 需要早期研究时保存的本地对照稿，日常开发使用 `validate:motion`。图鉴页底部保留早期动作台。早期 B 组的部件索引可在安装渲染依赖后用 `node source/author-cast-b.mjs --base` 从公开图集重新生成。
 
 ## 贡献和打包
 

@@ -39,10 +39,9 @@ function observePeripheral(item){if(peripheralObserver){peripheralByCanvas.set(i
 observePeripheral(selectedPreview);
 const build=document.body.dataset.build,PI=Math.PI,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const locomoting=()=>state.action==='walk'||state.action==='run';
-function script(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src+'?v='+encodeURIComponent(build);s.onload=resolve;s.onerror=()=>reject(Error('未能读取 '+src));document.head.appendChild(s);});}
 function setLoading(text){loading.textContent=text;}
 async function setup(){
- await script('assets/cast-b/manifest.js');await script('source/cast-b-rig.js');rig=window.CastBRig;
+ rig=window.CastBRig;
  if(!rig||typeof rig.pose!=='function'||typeof rig.draw!=='function'||typeof rig.gaitsFor!=='function')throw Error('B 组动作程序尚未准备好');
  const manifest=window.CAST_B;if(!manifest?.characters)throw Error('没有找到 B 组角色清单');
  for(const person of people){const record=manifest.characters[person.id];if(!record)throw Error('角色清单缺少 '+person.name);for(const key of ['name','role','phrase'])if(record[key])person[key]=record[key];}
@@ -119,18 +118,17 @@ function stableRoutePreviewActor(c,x,y,height,id,direction){
 let partsKey='';
 function renderParts(direction){
  const key=state.person+'|'+direction+'|'+state.action;if(key===partsKey)return;partsKey=key;
-  const cv=$('parts-canvas'),c=cv.getContext('2d'),sourceDirection=rig.sourceDirection?.(state.person,direction,state.action)||direction,mirrored=sourceDirection!==direction,set=window.CAST_B.characters[state.person].assets.directional?.[sourceDirection];
+ const cv=$('parts-canvas'),c=cv.getContext('2d');
+ const art=window.CAST_B.characters[state.person].assets;
+ const mirrored=direction.includes('W');
+ const view=direction.replace('SW','SE').replace('NW','NE').replace('W','E');
  c.clearRect(0,0,cv.width,cv.height);c.fillStyle='#fffaf0';c.fillRect(0,0,cv.width,cv.height);
  $('parts-caption').textContent=people.find(p=>p.id===state.person).name+' · '+directions.find(d=>d[0]===direction)[2];
- const waveUpper=state.action==='wave'?set?.waveUpper:null;
- const waveRight=state.action==='wave'?set?.arms?.wave?.R:null,armLabel=waveRight?'右挥手臂':'右臂';
- const waveLeft=state.action==='wave'?set?.arms?.wave?.L:null;
- const idleWalk=['idle','walk'].includes(state.action)?set?.arms?.idleWalk:null;
-  const side=mirrored?['L','R']:['R','L'],rest=s=>(s==='R'?waveRight:waveLeft)||idleWalk?.[s]||set?.arms?.relaxed?.[s];
-  const cells=[[mirrored?'右臂':armLabel,rest(side[0])],[mirrored&&waveRight?'左挥手臂':'左臂',rest(side[1])],['右屈臂',set?.arms?.bent?.[side[0]]],['左屈臂',set?.arms?.bent?.[side[1]]],['右裤腿',set?.pants?.[side[0]]],['左裤腿',set?.pants?.[side[1]]],['右鞋',set?.shoes?.[side[0]]?.flat],['左鞋',set?.shoes?.[side[1]]?.flat]];
- if(waveUpper)cells[0]=['衣身与双臂 · 连贯肩袖',waveUpper];
- if(state.action==='wave'&&set?.waveRestBody)cells[mirrored?0:1]=[mirrored?'衣身与右垂臂':'衣身与左垂臂',set.waveRestBody];
- cells.forEach(([label,a],i)=>{if(waveUpper&&i===1)return;const x=i*150,w=waveUpper&&i===0?300:150;c.fillStyle=i%2?'#edf3e8':'#f7f8ee';c.fillRect(x+5,12,w-10,208);if(a&&assets[a.key]){const r=a.crop,s=Math.min((w-46)/r[2],170/r[3]),dx=x+w/2-r[2]*s/2,dy=108-r[3]*s/2;c.save();if(mirrored){c.translate(x+w/2,0);c.scale(-1,1);c.translate(-x-w/2,0);}if(i>=6&&a.outline?.length){c.beginPath();a.outline.forEach(([u,v],j)=>j?c.lineTo(dx+u*s,dy+v*s):c.moveTo(dx+u*s,dy+v*s));c.closePath();c.clip();}c.drawImage(assets[a.key],...r,dx,dy,r[2]*s,r[3]*s);c.restore();}c.fillStyle='#18365d';c.font='bold 17px "Microsoft YaHei",sans-serif';c.textAlign='center';c.fillText(label,x+w/2,246);});
+ const [armA,armB]=art.arms.relaxed[view];
+ const [bentA,bentB]=art.arms.bent[view];
+ const cells=[['头部',art.head[view]],['衣身',art.body[view]],['垂臂 A',armA],['垂臂 B',armB],
+    ['屈臂 A',bentA],['屈臂 B',bentB],['裤腿',art.pants[view]],['鞋面',art.shoes[view].flat]];
+ cells.forEach(([label,a],i)=>{const x=i*150,w=150;c.fillStyle=i%2?'#edf3e8':'#f7f8ee';c.fillRect(x+5,12,w-10,208);if(a&&assets[a.key]){const r=a.crop,s=Math.min((w-46)/r[2],170/r[3]),dx=x+w/2-r[2]*s/2,dy=108-r[3]*s/2;c.save();if(mirrored){c.translate(x+w/2,0);c.scale(-1,1);c.translate(-x-w/2,0);}if(i>=6&&a.outline?.length){c.beginPath();a.outline.forEach(([u,v],j)=>j?c.lineTo(dx+u*s,dy+v*s):c.moveTo(dx+u*s,dy+v*s));c.closePath();c.clip();}c.drawImage(assets[a.key],...r,dx,dy,r[2]*s,r[3]*s);c.restore();}c.fillStyle='#18365d';c.font='bold 17px "Microsoft YaHei",sans-serif';c.textAlign='center';c.fillText(label,x+w/2,246);});
 }
 function render(mode='all'){if(!state.ready||state.error)return;const started=performance.now();try{
  const movingRoute=state.travel&&locomoting();if(movingRoute)ensureRoute();

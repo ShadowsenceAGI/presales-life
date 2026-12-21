@@ -1,139 +1,148 @@
-/* Carbon Neo-Futuristic Clean-Tech Lab Theme for Hero / NPC / Cast-B / Character Labs */
+/* Shared palette for the earlier studies. The painted stage is light.
+   Each study keeps its own layout and its original transport controls. */
 :root {
-  --neo-bg: #070d19;
-  --neo-panel: rgba(13, 22, 40, 0.84);
-  --neo-panel-solid: #0f192d;
-  --neo-border: rgba(56, 189, 248, 0.28);
-  --neo-cyan: #00e5ff;
-  --neo-violet: #8b5cf6;
-  --neo-mint: #10b981;
-  --neo-text: #eef6ff;
-  --neo-muted: #94a3b8;
+  color-scheme: light;
+  --ink: #18314f;
+  --forest: #183751;
+  --forest-dark: #102842;
+  --blue: #163952;
+  --teal: #087580;
+  --red: #a93e26;
+  --orange: #ee9222;
+  --muted: #4a6277;
+  --line: #c4d8e4;
+  --paper: #ffffff;
+  --canvas: #f7fbfe;
+  --bg: #eef5fa;
+  --rule: #b5c8d5;
+  --light-rule: #ccdce7;
+  --font: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --type: var(--font);
+  --display: var(--font);
+  background: var(--bg);
 }
-
 body {
-  background-color: var(--neo-bg) !important;
-  background-image:
-    radial-gradient(circle at 18% 12%, rgba(0, 229, 255, 0.12) 0, transparent 42%),
-    radial-gradient(circle at 84% 22%, rgba(139, 92, 246, 0.14) 0, transparent 44%),
-    linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px) !important;
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px !important;
-  color: var(--neo-text) !important;
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #f9fcfe, #e6f2f8 52%, #f6f9fb);
+  color: var(--ink);
+  font-family: var(--font);
 }
-
-header.masthead,
-header.topbar,
-header.lab-top {
-  max-width: none !important;
-  background: rgba(8, 14, 28, 0.88) !important;
-  backdrop-filter: blur(16px) saturate(150%) !important;
-  border-bottom: 1px solid var(--neo-border) !important;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(0, 229, 255, 0.18) !important;
-  color: var(--neo-text) !important;
+.masthead,
+.topbar {
+  color: var(--ink);
+  background: transparent;
+  border-bottom: 1px solid #cbdde6;
+  box-shadow: none;
 }
-
-.study {
-  padding: 0 !important;
+.masthead .street-name,
+.masthead nav a,
+.topbar nav a {
+  color: var(--ink);
 }
-
-header.masthead a,
-header.topbar a,
-header.masthead .street-name {
-  color: var(--neo-text) !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.04em;
+.masthead .street-mark {
+  color: white;
+  border: none;
+  border-radius: 9px;
+  background: var(--blue);
 }
-
-header.masthead nav a,
-header.topbar nav a {
-  padding: 6px 14px !important;
-  min-height: 34px !important;
-  border-radius: 999px !important;
-  border: 1px solid var(--neo-border) !important;
-  background: rgba(15, 25, 45, 0.85) !important;
-  color: var(--neo-text) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.3) !important;
-  text-decoration: none !important;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+header nav a:is(:hover, :focus-visible),
+.intro-note a,
+footer a {
+  color: var(--teal);
+  text-underline-offset: 0.22em;
 }
-
-header.masthead nav a:hover,
-header.topbar nav a:hover {
-  border-color: var(--neo-cyan) !important;
-  background: rgba(0, 229, 255, 0.14) !important;
-  box-shadow: 0 0 16px rgba(0, 229, 255, 0.28) !important;
-  transform: translateY(-1px);
+.intro h1,
+.page-title h1 {
+  font-size: clamp(23px, 3vw, 37px);
+  line-height: 1.32;
+  color: var(--ink);
 }
-
-.page-title h1,
-.intro h1 {
-  color: var(--neo-text) !important;
-  text-shadow: 0 0 24px rgba(0, 229, 255, 0.25) !important;
-}
-
 .intro .eyebrow,
-.intro-note,
 .page-title .format {
-  color: var(--neo-cyan) !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.08em;
-  text-shadow: none !important;
+  color: var(--teal);
+  font-weight: 720;
 }
-
 .bench,
 .study,
-.cast-section,
 .turnaround,
-.art-sheet,
+.cast-section,
 .parts-study,
-.source-note,
-.panel,
-.note {
-  background: var(--neo-panel) !important;
-  backdrop-filter: blur(16px) !important;
-  border: 1px solid var(--neo-border) !important;
-  border-radius: 18px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 42px rgba(2, 6, 18, 0.55) !important;
-  color: var(--neo-text) !important;
+.directions-section {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 8px 30px #1c45640c;
   overflow: hidden;
-  padding: 16px;
 }
-
-.bench {
-  padding: 0 !important;
+.turnaround,
+.cast-section {
+  padding: clamp(10px, 1.35vw, 22px);
 }
-
+.inspection,
+.timeline,
+.direction-strip {
+  color: var(--ink);
+  background-color: #f2f7fb;
+}
 .action-library {
-  background: linear-gradient(180deg, rgba(12, 22, 42, 0.95) 0%, rgba(8, 15, 30, 0.95) 100%) !important;
-  border-right: 1px solid var(--neo-border) !important;
+  background: var(--forest);
+  color: #fff;
 }
-
-.action-library button[aria-pressed="true"] {
-  background: linear-gradient(135deg, rgba(0, 229, 255, 0.24), rgba(139, 92, 246, 0.26)) !important;
-  border: 1px solid var(--neo-cyan) !important;
-  color: #ffffff !important;
-  border-radius: 10px !important;
-  box-shadow: 0 0 16px rgba(0, 229, 255, 0.22) !important;
+.action-library h2,
+.action-library p {
+  color: #d3ebf5;
 }
-
-.transport button,
+.action-library button[aria-pressed='true'] {
+  color: #14304b;
+  background: #8ff0e0;
+  border-color: #8ff0e0;
+}
+.cast-person[aria-pressed='true'] {
+  background: #e8f6fa;
+  border-color: #5eabb2;
+}
 .compass button,
-.action-choices button {
-  border-radius: 10px !important;
-  border: 1px solid var(--neo-border) !important;
-  background: rgba(15, 26, 48, 0.9) !important;
-  color: var(--neo-text) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
-  font-weight: 700 !important;
+.transport button,
+.action-choices button,
+.inspection select {
+  border-radius: 9px;
+  font-weight: 650;
 }
-
+.compass button[aria-pressed='true'],
 .transport button.primary,
-.transport button.primary-button,
-.compass button[aria-pressed="true"],
-.action-choices button[aria-pressed="true"] {
-  background: linear-gradient(135deg, #00b8d9 0%, #6d4aff 100%) !important;
-  border-color: var(--neo-cyan) !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 18px rgba(0, 229, 255, 0.35) !important;
+.transport button.primary-button {
+  background: #08727c;
+  color: #fff;
+  border-color: #08727c;
+}
+:where(a, button, select, input, summary):focus-visible {
+  outline: 3px solid #d07a14;
+  outline-offset: 3px;
+}
+@media (max-width: 680px) {
+  .topbar,
+  .topbar nav {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+  .intro-note a {
+    display: inline-block;
+    margin-inline-start: 6px;
+  }
+  .topbar nav a {
+    font-size: 12px;
+    padding: 6px 0;
+  }
+  .cast-section,
+  .turnaround {
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a {
+    transition: none;
+  }
 }

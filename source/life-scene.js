@@ -1,5 +1,7 @@
 (function () {
   'use strict';
+  // The seated pose and camera share a world-space anchor on the cushion.
+  const cushion = Object.freeze({ x: 279, y: 665 });
   const W = 1536,
     H = 1024,
     TAU = Math.PI * 2;
@@ -336,7 +338,7 @@
             settings.paintedAction='sit';
             // The orange cushion is behind the reachable spot on the rug.
             // Both builds sit on the same seam with their feet in front.
-            settings.cushion={x:279,y:665};
+            settings.cushion=cushion;
             settings.actionElapsed=age;
             const progress=Math.min(1,Math.max(0,(age-.24)/.72),Math.max(0,(3.46-age)/.67));
             settings.envelope=progress*progress*(3-2*progress);
@@ -584,5 +586,5 @@
     registeredLayouts.set(layout, result);
     return result;
   }
-  window.LifeScene = { draw, paintedLayout };
+  window.LifeScene = { draw, paintedLayout, cushion };
 })();

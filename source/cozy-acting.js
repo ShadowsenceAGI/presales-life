@@ -150,7 +150,7 @@
 
   function ensureLegacyCastScripts() {
     if (!castState.legacyScripts) {
-      castState.legacyScripts = loadScriptOnce('assets/cast-b/manifest.js')
+      castState.legacyScripts = loadScriptOnce('assets/cast-b/base.js')
         .then(function () { return loadScriptOnce('source/cast-b-rig.js'); })
         .then(function () {
           var manifest = root.CAST_B;
@@ -661,7 +661,8 @@
 
     if (h) {
       var lift = sid === 'home' ? 255 : sid === 'town' ? 145 : 188;
-      root.CozyWorld?.spawnPopup?.(spec.msg, h.x, h.y - lift, '#fff4c2');
+      // Rest has its own result (including cooldown and storage failures).
+      if (spec.id !== 'relax') root.CozyWorld?.spawnPopup?.(spec.msg, h.x, h.y - lift, '#fff4c2');
       root.CozyWorld?.spawnRipple?.(h.x, h.y, spec.id === 'relax' ? '#ef8b80' : '#74c2b1');
 
       // Mutual Social Reactivity! Nearby NPCs notice, turn, hop, blush & wave back!
@@ -704,7 +705,7 @@
       if (spec.id === 'relax') {
         const wait = Math.ceil(12 - (clockNow - lastRelaxStatAt));
         if (wait > 0) {
-          root.CozyWorld?.spawnPopup?.('再等 ' + wait + ' 秒就能恢复状态', h.x, h.y - 178, '#ffe699');
+          root.CozyWorld?.spawnPopup?.('再等 ' + wait + ' 秒就能恢复状态', h.x, h.y - lift, '#ffe699');
         } else if (grantCareBoost(4, 6, 'breath')) {
           lastRelaxStatAt = clockNow;
         }
@@ -1356,15 +1357,16 @@
     const h = currentHeroPos();
     const sid = currentSceneId();
     const lift = sid==='home' ? 255 : sid==='town' ? 145 : 188;
+    const x = tagId === 'home_sofa' ? root.LifeScene?.cushion?.x ?? h?.x : h?.x;
     if(!result?.ok) {
-      if (h) root.CozyWorld?.spawnPopup?.('保存失败，状态未改变',h.x,h.y-lift,'#ffb5a6');
+      if (h) root.CozyWorld?.spawnPopup?.('保存失败，状态未改变',x,h.y-lift,'#ffb5a6');
       return false;
     }
     const plusEnergy=result.energy-before.state.energy, plusMood=result.mood-before.state.mood;
     const label = [plusEnergy && '精神 +'+plusEnergy,plusMood && '心情 +'+plusMood].filter(Boolean).join('  ') || '状态已满';
     root.LifePreview?.refreshHud?.();
     root.dispatchEvent?.(new CustomEvent('cozy:economy-updated',{detail:{source:'care'}}));
-    if(h) root.CozyWorld?.spawnPopup?.(title+' · '+label,h.x,h.y-lift,'#ffe699');
+    if(h) root.CozyWorld?.spawnPopup?.(title+' · '+label,x,h.y-lift,'#ffe699');
     triggerEmote('hero', 'love', 2.4, true, 0);
     root.CozyAudio?.sparkle?.();
     return true;

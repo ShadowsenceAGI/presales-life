@@ -752,15 +752,18 @@
       }
       dialogue.update(dt);
       game?.update(dt);
+      // The navigation endpoint stays on the rug. While resting, frame
+      // the actual seat so the side rail never covers the player's face.
+      const seat=layout.id==='home'&&fx?.type==='sofa'&&!hero.walking?window.LifeScene.cushion:null;
       window.CozyCamera?.update(stage, canvas, dt, {
         scene: layout.id,
-        x: hero.x,
+        x: seat?.x ?? hero.x,
         y: hero.y,
         walking: hero.walking,
         dir: hero.dir,
-        interacting: atPoint && !!fx,
+        interacting: !!seat || (atPoint && !!fx),
         talking: !!window.CozyActing?.talkTarget || (dialogue.state.open && !dialogue.state.collapsed),
-        focusPoint: window.CozyActing?.talkTarget || selected?.look,
+        focusPoint: seat ? null : window.CozyActing?.talkTarget || selected?.look,
       });
       const rendered = window.LifeScene.draw(ctx, A, layout, clock, hero, selected, state, {
         route,
