@@ -21,12 +21,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
+          package-manager-cache: false
 
       - name: Match the requested release to this checkout
         id: meta
@@ -52,7 +53,7 @@ jobs:
           unzip -tq *.zip
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
           target_commitish: ${{ github.sha }}
@@ -84,18 +85,18 @@ jobs:
             [中文指南](https://github.com/${{ github.repository }}/blob/${{ steps.meta.outputs.tag }}/README.md) · [English](https://github.com/${{ github.repository }}/blob/${{ steps.meta.outputs.tag }}/README.en.md) · [日本語](https://github.com/${{ github.repository }}/blob/${{ steps.meta.outputs.tag }}/README.ja.md) · [更新日志](https://github.com/${{ github.repository }}/blob/${{ steps.meta.outputs.tag }}/CHANGELOG.md)
 
       - name: Log in to GitHub Container Registry (GHCR)
-        uses: docker/login-action@v3
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
 
       - name: Build and push Docker image to GitHub Packages
         id: image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
           context: .
           push: true
@@ -121,10 +122,5 @@ jobs:
             test "$revision" = "$GITHUB_SHA"
           done
           test "$(docker image inspect --format '{{.Id}}' "$IMAGE:$VERSION")" = "$(docker image inspect --format '{{.Id}}' "$IMAGE:latest")"
-          container=$(docker run --rm -d -p 127.0.0.1:18796:80 "$IMAGE:$VERSION")
-          trap 'docker stop "$container" >/dev/null' EXIT
-          for file in index.html life.html source/star-rig.js assets/v17/chars/xingche-classic.png; do
-            curl --retry 6 --retry-connrefused --fail --silent --show-error "http://127.0.0.1:18796/$file" -o "$RUNNER_TEMP/check-file"
-            cmp "$RUNNER_TEMP/check-file" "$file"
-          done
+          bash .github/scripts/verify-image.sh "$IMAGE:$VERSION"
           echo "Verified $IMAGE:$VERSION and latest at $GITHUB_SHA ($DIGEST)" >> "$GITHUB_STEP_SUMMARY"

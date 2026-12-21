@@ -14,10 +14,11 @@ jobs:
     name: Game, navigation and character rendering
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
+          package-manager-cache: false
       - name: Check the portable game before installing development tools
         run: |
           test -s docs/demo/presales-life-tour.mp4
@@ -37,7 +38,4 @@ jobs:
         run: |
           set -euo pipefail
           docker build -t presales-life:check .
-          container=$(docker run --rm -d -p 127.0.0.1:18796:80 presales-life:check)
-          trap 'docker stop "$container" >/dev/null' EXIT
-          curl --retry 6 --retry-connrefused --fail --silent --show-error http://127.0.0.1:18796/ -o "$RUNNER_TEMP/home"
-          cmp "$RUNNER_TEMP/home" index.html
+          bash .github/scripts/verify-image.sh presales-life:check
