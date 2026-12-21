@@ -35,6 +35,8 @@ for (const module of [
   'project-notes',
   'workbench',
   'presales-games',
+  'cozy-world',
+  'cozy-acting',
 ]) {
   vm.runInContext(readFileSync(new URL(module + '.js', import.meta.url), 'utf8'), runtime, {
     filename: module + '.js',
@@ -149,3 +151,44 @@ assert.equal(report.total, work.length);
 assert.ok(!markdown.includes('还没保存'));
 for (const station of work) assert.ok(markdown.includes('笔记 ' + station.id), station.id + ' in exported notes');
 console.log({ routes, visits, performances: work.length, notes: report.total, questRollback: true });
+
+// Several people are in earshot at the crossing. Only the nearest replies.
+// Check that he holds the same footfall, then continues the interrupted stride.
+const { CozyWorld: world, CozyActing: acting } = runtime;
+const voices = [];
+const timers = [];
+runtime.CozyAudio = { voice: (id) => voices.push(id) };
+runtime.setTimeout = (fn) => timers.push(fn);
+Object.assign(world.townHero, { x: 890, y: 536 });
+function atCrossing(time) {
+  acting.getSceneNeighbors('town', time, world.townHero, {});
+  return world.townPartners(time).find((npc) => npc.id === 'guyan');
+}
+const beforeGreeting = atCrossing(0.64);
+assert.equal(beforeGreeting.action, 'walk');
+acting.quickGreet();
+const listening = atCrossing(0.64);
+assert.equal(listening.action, 'idle');
+assert.equal(listening.phase, beforeGreeting.phase);
+atCrossing(1.05);
+timers.splice(0).forEach((fn) => fn());
+assert.deepEqual(voices, ['guyan']);
+assert.ok(acting.speechFor('town_guyan', 2));
+for (let i = 0; i < 200; i++) {
+  const friend = atCrossing(1.05 + i / 60);
+  assert.deepEqual([friend.x, friend.y, friend.phase], [listening.x, listening.y, listening.phase]);
+}
+assert.equal(acting.speechFor('town_guyan', 4.6), '');
+let friend = atCrossing(4.6);
+assert.ok(Math.hypot(friend.x - listening.x, friend.y - listening.y) < 1e-6);
+for (let i = 1; i <= 30; i++) {
+  const next = atCrossing(4.6 + i / 60);
+  assert.ok(Math.hypot(next.x - friend.x, next.y - friend.y) <= 76 / 60 + 1e-6);
+  friend = next;
+}
+assert.ok(friend.phase > listening.phase);
+acting.quickGreet();
+acting.closeConversation();
+timers.splice(0).forEach((fn) => fn());
+assert.deepEqual(voices, ['guyan'], 'leaving before the response cancels the voice');
+console.log({ greeting: voices[0], heldFrames: 200, resumedFrames: 30, cancelled: true });

@@ -374,7 +374,8 @@
           window.CozyActing?.drawFaceAndEmote(c, 'hero', hp, 'hero', t, settings.mode);
         } else {
           const actorKey = layout.id + '_' + a.n.id;
-          const nearHero = !a.walking && Math.hypot(hero.x - a.x, hero.y - a.y) < 165;
+          const nearHero = !a.walking && (Math.hypot(hero.x - a.x, hero.y - a.y) < 165 ||
+            window.CozyActing?.speechFor?.(actorKey, t));
           const active = (selected?.npc === a.n.id || nearHero) && !hero.walking;
           const actName = a.walking
             ? a.gait
@@ -435,7 +436,10 @@
           nx = m ? m.x : n.at[0],
           ny = m ? m.y : n.at[1],
           b = npcBubbles[n.id];
-        if (b && (t * 0.45 + idx) % 3 < 2.1)
+        const reply = window.CozyActing?.speechFor?.('street_' + n.id, t);
+        if (reply)
+          window.CozyWorld.drawSpeechBubble(c, nx, ny - lift - 12, reply, '#53a392', t * 2.1 + idx * 1.5, true);
+        else if (b && (t * 0.45 + idx) % 3 < 2.1)
           window.CozyWorld.drawSpeechBubble(c, nx + b[2], ny + b[3], b[0], b[1], t * 2.1 + idx * 1.5);
       });
     }

@@ -32,6 +32,8 @@
   var motes = [];
   var ripples = [];
   var popups = [];
+  let labels = null;
+  let lastScene;
   var actorLast = Object.create(null);
   var lastTime = 0;
 
@@ -339,6 +341,11 @@
   }
 
   function drawGroundFX(c, t, hero, sceneKey, scale) {
+    // The actors between the floor and the final overlay are depth sorted.
+    // Collect their actual head poses before placing any text over the scene.
+    if (lastScene && lastScene !== sceneKey) popups.length = 0;
+    lastScene = sceneKey;
+    labels = c.canvas?.ownerDocument && root.CozyCamera ? { reserved: [], bubbles: [] } : null;
     var dt = stepParticles(t);
     var s = scale || 1;
     if (hero) {
@@ -462,10 +469,57 @@
   const bubbleFont = '700 14px "PingFang SC", "Microsoft YaHei", sans-serif';
   const bubblePlates = new Map();
 
-  function drawSpeechBubble(c, x, y, text, accent, bobPhase) {
+  function reserveHead(head) {
+    if (labels) labels.reserved.push({ x: head.x, y: head.y, w: head.h * 0.62, h: head.h * 0.53 });
+  }
+
+  function overlaps(a, b) {
+    return Math.abs(a.x - b.x) < a.w + b.w && Math.abs(a.y - b.y) < a.h + b.h;
+  }
+
+  function labelInset(vw, vh) {
+    return vh <= 555 ? 58 : vw <= 670 ? 62 : vw <= 960 ? 84 : 100;
+  }
+
+  function drawSpeechBubble(c, x, y, text, accent, bobPhase, reply = false) {
     const by = y + Math.sin(bobPhase || 0) * 3;
-    // Offline renderers can also draw directly into their own canvas.
-    if (!c.canvas.ownerDocument) return paintBubble(c, x, by, text, accent);
+    if (labels) {
+      const bubble = { x, by, text, accent, reply };
+      if (reply) labels.bubbles.unshift(bubble);
+      else labels.bubbles.push(bubble);
+      return;
+    }
+    // Offline renderers draw directly into their own canvas.
+    paintBubble(c, x, by, text, accent);
+  }
+
+  function placeSpeech(c, { x, by, text, accent, reply }, reserved) {
+    const p = root.CozyCamera.worldToScreen(x, by);
+    const zoom = root.CozyCamera.state.totalScale;
+    const inset = labelInset(root.innerWidth, root.innerHeight);
+    if (p.x < inset - 8 || p.x > root.innerWidth - inset + 8 || p.y < 80 + 32 * zoom || p.y > root.innerHeight - 98) return;
+    // Pin the tip to the speaker even if a narrow viewport requires
+    // the rest of a direct answer to move away from a toolbar.
+    if (reply && root.innerWidth > 2 * inset) {
+      c.save();
+      c.font = bubbleFont;
+      const width = Math.max(48, c.measureText(text).width + 26) + 4;
+      const size = Math.min((root.innerWidth - 2 * inset) / width, 1.25, Math.max(0.94, zoom));
+      const edge = width * size / 2 + inset;
+      const center = Math.max(edge, Math.min(root.innerWidth - edge, p.x));
+      const factor = size / zoom;
+      const cx = x + (center - p.x) / zoom;
+      const box = { x: cx, y: by - 14 * factor, w: (width / 2 + 3) * factor, h: 20 * factor };
+      if (!reserved.some(other => overlaps(box, other))) {
+        reserved.push(box);
+        c.translate(cx, by);
+        c.scale(factor, factor);
+        const tip = width / 2 - 19;
+        paintBubble(c, 0, 0, text, accent, Math.max(-tip, Math.min(tip, (p.x - center) / size)));
+      }
+      c.restore();
+      return;
+    }
     const density = Math.max(2, Math.ceil(root.CozyCamera?.rasterScale || 1));
     const key = density + '\n' + (accent || '') + '\n' + text;
     let plate = bubblePlates.get(key);
@@ -482,19 +536,15 @@
       bubblePlates.set(key, plate);
     }
     const width = plate.width / density;
-    if(root.CozyCamera){
-      const p=root.CozyCamera.worldToScreen(x,by);
-      const hw=width*root.CozyCamera.state.totalScale/2;
-      if(p.x<hw+12 || p.x>root.innerWidth-hw-12 || p.y<108 || p.y>root.innerHeight-80)return;
-      if(root.document.documentElement.classList.contains('talking'))return;
-      const overview=root.document.body.dataset.overview==='true';
-      const h=overview?townHero:root.LifePreview?.state.hero || root.IndoorPreview?.state.hero;
-      if(h && Math.abs(h.x-x)<width/2+34 && by>h.y-(h.y>0&&root.LifePreview?.state.scene==='home'?290:207) && by<h.y+40)return;
-    }
+    const edge = width * zoom / 2 + inset;
+    if (p.x < edge || p.x > root.innerWidth - edge) return;
+    const box = { x, y: by - 14, w: width / 2 + 3, h: 20 };
+    if (reserved.some(other => overlaps(box, other))) return;
+    reserved.push(box);
     c.drawImage(plate, x - width / 2, by - 32, width, plate.height / density);
   }
 
-  function paintBubble(c, bx, by, text, accent) {
+  function paintBubble(c, bx, by, text, accent, tip = bx) {
     c.save();
     c.font = bubbleFont;
     var tw = c.measureText(text).width;
@@ -521,15 +571,15 @@
     // Clean cyber pointer tail
     c.fillStyle = 'rgba(10, 18, 34, 0.90)';
     c.beginPath();
-    c.moveTo(bx - 5, ry + h - 0.5);
-    c.lineTo(bx, ry + h + 6);
-    c.lineTo(bx + 5, ry + h - 0.5);
+    c.moveTo(tip - 5, ry + h - 0.5);
+    c.lineTo(tip, ry + h + 6);
+    c.lineTo(tip + 5, ry + h - 0.5);
     c.closePath();
     c.fill();
     c.beginPath();
-    c.moveTo(bx - 5, ry + h);
-    c.lineTo(bx, ry + h + 6);
-    c.lineTo(bx + 5, ry + h);
+    c.moveTo(tip - 5, ry + h);
+    c.lineTo(tip, ry + h + 6);
+    c.lineTo(tip + 5, ry + h);
     c.stroke();
 
     c.fillStyle = accent || '#00e5ff';
@@ -738,7 +788,8 @@
       } else if (actor.kind === 'npc' && root.NPCMotion && A.npc_ahe_S) {
         var nAct = actor.action;
         var nDir = actor.dir;
-        if (root.CozyActing && Math.hypot(townHero.x - actor.x, townHero.y - actor.y) < 165 && actor.action !== 'walk') {
+        const reply = root.CozyActing?.speechFor?.(actor.actorKey, t);
+        if (root.CozyActing && (reply || Math.hypot(townHero.x - actor.x, townHero.y - actor.y) < 165) && actor.action !== 'walk') {
           nAct = 'wave';
           nDir = root.RoomScene ? root.RoomScene.direction(townHero.x - actor.x, townHero.y - actor.y) : actor.dir;
         }
@@ -759,8 +810,8 @@
           ? root.CozyActing.drawRiggedActor(c, actor.actorKey, t, actor.x, actor.y, drawPartner)
           : drawPartner();
         root.CozyActing?.drawFaceAndEmote(c, actor.actorKey, nPose, 'npc', t, nAct);
-        if (Math.floor(t * .33 + ci) % 5 === 0 || Math.hypot(townHero.x - actor.x,townHero.y - actor.y)<195) {
-          drawSpeechBubble(c, actor.x, actor.y - actor.h - 8, actor.bubble, actor.accent, t * 2.2 + ci * 1.4);
+        if (reply || Math.floor(t * .33 + ci) % 5 === 0 || Math.hypot(townHero.x - actor.x,townHero.y - actor.y)<195) {
+          drawSpeechBubble(c, actor.x, actor.y - actor.h - 14, reply || actor.bubble, actor.accent, t * 2.2 + ci * 1.4, !!reply);
         }
       }
       c.restore();
@@ -898,12 +949,14 @@
   }
 
   function drawPopups(c) {
-    if (!popups.length) return;
+    const frame = labels;
+    labels = null;
+    if (!popups.length && !frame?.bubbles.length) return;
     // Project only transient results into the open area between the controls.
     // The camera can follow a seated hero while the message is rising.
     const camera = c.canvas?.ownerDocument && root.CozyCamera;
     const vw = root.innerWidth, vh = root.innerHeight;
-    const inset = vh <= 555 ? 58 : vw <= 670 ? 62 : vw <= 960 ? 84 : 100;
+    const inset = labelInset(vw, vh);
     for (var i = 0; i < popups.length; i++) {
       var p = popups[i];
       var q = p.age / 2.1;
@@ -913,17 +966,37 @@
       c.save();
       c.font = '800 16px "PingFang SC", "Microsoft YaHei", sans-serif';
       var w = c.measureText(p.text).width + 28;
-      let x = p.x, y = p.y - lift;
+      let x = p.x, y = (p.originY ?? p.y) - lift;
       if (camera && vw > 2 * inset) {
         const zoom = camera.state.totalScale || 1;
         const size = Math.min((vw - 2 * inset) / w, 1.2, Math.max(0.87, zoom));
         const edge = inset + size * w / 2;
         const point = camera.worldToScreen(x, y);
         const left = Math.max(edge, Math.min(vw - edge, point.x));
-        const top = Math.max(vh <= 555 ? 74 : 106, Math.min(vh - (vh <= 555 ? 100 : 163), point.y));
+        const minY = vh <= 555 ? 74 : 106;
+        const maxY = vh - (vh <= 555 ? 100 : 163);
+        const top = Math.max(minY, Math.min(maxY, point.y));
         x += (left - point.x) / zoom;
         y += (top - point.y) / zoom;
         scale *= size / zoom;
+        if (frame) {
+          const box = { x, y, w: (w / 2 + 3) * size / zoom, h: 22 * size / zoom };
+          const low = y + (minY - top) / zoom, high = y + (maxY - top) / zoom;
+          // Try above the face first, then below it near the top edge.
+          // Keep the clearance as the result rises, even after a turn.
+          for (const direction of [-1, 1]) {
+            box.y = y;
+            let hit;
+            while ((hit = frame.reserved.find(r => overlaps(box, r)))) {
+              box.y = hit.y + direction * (box.h + hit.h + 2);
+            }
+            if (box.y >= low && box.y <= high) break;
+          }
+          if (box.y < low || box.y > high) box.y = y;
+          if (box.y < y) p.originY = box.y + lift;
+          y = box.y;
+          frame.reserved.push(box);
+        }
       }
       c.translate(x, y);
       c.scale(scale, scale);
@@ -945,6 +1018,9 @@
       c.fillText(p.text, 0, 0);
       c.restore();
     }
+    if (frame?.bubbles.length && !root.document.documentElement.classList.contains('talking')) {
+      for (const bubble of frame.bubbles) placeSpeech(c, bubble, frame.reserved);
+    }
   }
 
   root.CozyWorld = {
@@ -961,6 +1037,7 @@
     onAmbience: onAmbience,
     spawnRipple: spawnRipple,
     spawnPopup: spawnPopup,
+    reserveHead,
     triggerHeroEmote: triggerHeroEmote,
     drawStationPads: drawStationPads,
     moveTownHero: moveTownHero,

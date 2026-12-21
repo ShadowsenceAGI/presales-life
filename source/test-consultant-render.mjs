@@ -182,3 +182,68 @@ for (const profile of profiles) {
   }
 }
 console.log({ samples, atlasCount: sheets.size, people: profiles.length + 1, maxIsland });
+
+// Exercise the same final overlay as the street and home. The painted
+// result must stay clear of both heads and the controls at the screen edge.
+const scene = fs.readFileSync(new URL('cozy-world.js', import.meta.url), 'utf8');
+let overlayFrames = 0;
+for (const [vw, vh, zoom, inset] of [
+  [320, 672, 0.85, 56],
+  [390, 844, 1.1, 56],
+  [844, 390, 0.72, 52],
+  [1440, 880, 1.36, 90],
+]) {
+  const area = createCanvas(vw, vh);
+  const painter = area.getContext('2d');
+  area.ownerDocument = { createElement: () => createCanvas(1, 1) };
+  const camera = {
+    state: { totalScale: zoom },
+    worldToScreen: (x, y) => ({ x: x * zoom, y: y * zoom }),
+  };
+  const env = {
+    CozyCamera: camera,
+    innerWidth: vw,
+    innerHeight: vh,
+    document: { documentElement: { classList: { contains: () => false } } },
+  };
+  vm.runInNewContext(scene, { window: env });
+  const world = env.CozyWorld;
+  const headY = vh * 0.54;
+  const heads = [
+    { x: vw * 0.5, y: headY },
+    { x: vw * 0.65, y: headY - 48 * zoom },
+  ];
+  painter.scale(zoom, zoom);
+  const opaque = (x, y, w, h) =>
+    painter.getImageData(x, y, w, h).data.some((value, i) => i % 4 === 3 && value > 20);
+  for (const side of [0, 0.5, 1]) {
+    const key = 'scene' + side;
+    for (let step = 0; step < 18; step++) {
+      painter.clearRect(0, 0, vw / zoom, vh / zoom);
+      world.drawGroundFX(painter, overlayFrames / 10, null, key, 1);
+      for (const head of heads) world.reserveHead({ x: head.x / zoom, y: head.y / zoom, h: 64 });
+      if (!step) world.spawnPopup('沙发小憩 · 精神 +12  心情 +12', (side * vw) / zoom, headY / zoom);
+      world.drawPopups(painter);
+      if (step > 1) {
+        assert(opaque(0, 0, vw, vh), 'No result on ' + vw);
+        assert(!opaque(0, 0, inset, vh) && !opaque(vw - inset, 0, inset, vh), 'Obscured by rail on ' + vw);
+        for (const { x, y } of heads) {
+          assert(!opaque(x - 29 * zoom, y - 29 * zoom, 58 * zoom, 58 * zoom), 'Obscured face on ' + vw);
+        }
+      }
+      overlayFrames++;
+    }
+  }
+  // A direct reply remains visible even when its speaker is at the rail.
+  for (const x of [inset + 12, vw - inset - 12]) {
+    painter.clearRect(0, 0, vw / zoom, vh / zoom);
+    world.drawGroundFX(painter, overlayFrames / 10, null, 'reply', 1);
+    world.drawSpeechBubble(painter, x / zoom, headY / zoom, '一起过一遍方案？', '#38bdf8', 0, true);
+    world.reserveHead({ x: x / zoom, y: headY / zoom + 52, h: 60 });
+    world.drawPopups(painter);
+    assert(opaque(0, 0, vw, vh), 'Missing reply on ' + vw);
+    assert(!opaque(0, 0, inset, vh) && !opaque(vw - inset, 0, inset, vh), 'Reply behind rail on ' + vw);
+    overlayFrames++;
+  }
+}
+console.log({ overlayFrames });

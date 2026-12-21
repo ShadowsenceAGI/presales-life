@@ -271,6 +271,11 @@
     s.speechOverride = { text: text, until: clockNow + (dur || 3.0), accent: accent || '#e06d53' };
   }
 
+  function speechFor(key, t) {
+    const speech = actorStates[key]?.speechOverride;
+    return speech?.until > t ? speech.text : '';
+  }
+
   function computeBounce(key, t) {
     var s = actorStates[key];
     if (!s) return { jumpY: 0, sx: 1, sy: 1 };
@@ -503,6 +508,7 @@
   function drawFaceAndEmote(c, actorKey, pose, rigKind, t, implicitAction) {
     var head = extractHeadWorld(pose, rigKind, computeBounce(actorKey, t));
     if (!head) return;
+    root.CozyWorld?.reserveHead?.(head);
     var s = getActorState(actorKey);
     var headScale = Math.max(0.75, Math.min(1.35, head.h / 72));
 
@@ -639,6 +645,21 @@
     return root.IndoorPreview && root.IndoorPreview.state && root.IndoorPreview.state.hero;
   }
 
+  const greetingReplies = {
+    mom: '回来啦，歇会儿吧。',
+    luo: '给你留了个饭团。',
+    linche: '早啊，今天去哪儿？',
+    granny: '慢点跑，闻闻桂花香。',
+    atuo: '来比一局？',
+    suke: '手冲咖啡刚泡好。',
+    xuan: '今天也有好心情呀。',
+    tang: '设备调好了，放心试。',
+    ahe: '等你来聊聊新发现。',
+    guyan: '一起过一遍方案？',
+    xiaolan: '等会儿来排练吧！',
+    xiaomai: '交付清单发你了。'
+  };
+
   function performHeroAction(actionId) {
     var spec = HERO_ACTIONS.find(function (a) { return a.id === actionId; }) || HERO_ACTIONS[0];
     var h = currentHeroPos();
@@ -665,40 +686,30 @@
       if (spec.id !== 'relax') root.CozyWorld?.spawnPopup?.(spec.msg, h.x, h.y - lift, '#fff4c2');
       root.CozyWorld?.spawnRipple?.(h.x, h.y, spec.id === 'relax' ? '#ef8b80' : '#74c2b1');
 
-      // Mutual Social Reactivity! Nearby NPCs notice, turn, hop, blush & wave back!
+      // Bystanders acknowledge the gesture. Only the closest person
+      // speaks, and only while this exchange is still happening.
       if (spec.id === 'wave' || spec.id === 'cheer' || spec.id === 'reach') {
-        var allNpcs = collectSceneNpcPositions(sid, clockNow);
-        var nearest = null, nearestD = 360;
-        allNpcs.forEach(function (npc) {
-          var d = Math.hypot(npc.x - h.x, npc.y - h.y);
+        let nearest = null, nearestD = 340;
+        for (const npc of collectSceneNpcPositions(sid, clockNow)) {
+          const d = Math.hypot(npc.x - h.x, npc.y - h.y);
+          if (d >= 340) continue;
           if (d < nearestD) { nearestD = d; nearest = npc; }
-          if (d < 340) {
-            var st = getActorState(npc.actorKey);
-            st.greetUntil = clockNow + 3.0;
-            st.blushUntil = clockNow + 3.2;
-            setTimeout(function () {
-              triggerEmote(npc.actorKey, spec.id === 'cheer' ? 'love' : 'music', 2.4, true, 13);
-              var replies = {
-                mom: '🥰 哎！看你这么精神妈妈就放心啦 ♥',
-                luo: '🍙 哈哈，精神头真足！饿了随时来拿饭团~',
-                linche: '🫡 收到！今天未来街也是一路绿灯 ✦',
-                granny: '✿ 慢点跑孩子，桂花香着呢~',
-                atuo: '🕹️ 哟！这手速一看就是高手！',
-                suke: '☕ 闻到咖啡香啦？给你留了手冲 ♪',
-                xuan: '🌿 笑容是最好的解压药方哦！',
-                tang: '🔧 哈哈，设备满格，尽管放手去干！',
-                ahe: '🍵 慢慢来，好故事都在路上 ♪',
-                guyan: '📐 默契满分，随时可以推演！',
-                xiaolan: '🎬 镜头捕捉到你的好状态啦 ✦',
-                xiaomai: '📦 收到！咱们配合稳稳的！'
-              };
-              triggerSpeech(npc.actorKey, replies[npc.id] || '👋 嗨！一起加油 ♪', 3.1, npc.accent);
-              root.CozyAudio?.voice?.(npc.id);
-            }, 180);
-          }
-        });
-        if (nearest && heroPerf) {
+          const st = getActorState(npc.actorKey);
+          st.blushUntil = clockNow + 2.2;
+        }
+        if (nearest) {
           heroPerf.dirOverride = dirBetween(nearest.x - h.x, nearest.y - h.y);
+          const exchange = heroPerf;
+          const partner = getActorState(nearest.actorKey);
+          partner.greetUntil = clockNow + 3;
+          partner.replyUntil = clockNow + 0.5;
+          setTimeout(function () {
+            if (exchange !== heroPerf || currentSceneId() !== sid || conversationTarget()) return;
+            partner.replyUntil = clockNow + 3.5;
+            triggerEmote(nearest.actorKey, spec.id === 'cheer' ? 'love' : 'music', 2.4, true, 7);
+            triggerSpeech(nearest.actorKey, greetingReplies[nearest.id] || '嗨，今天也加油！', 3.5, nearest.accent);
+            root.CozyAudio?.voice?.(nearest.id);
+          }, 410);
         }
       }
 
@@ -1244,7 +1255,8 @@
         actor.y - actor.h - 10,
         actor.bubble,
         actor.accent || '#00e5ff',
-        t * 2.1 + (idx || 0) * 1.7
+        t * 2.1 + (idx || 0) * 1.7,
+        !!showOverride
       );
     }
     return pose;
@@ -1307,7 +1319,8 @@
     return speaker && state?.open && !state.collapsed ? [speaker.x,speaker.y] : null;
   }
   function waitingFor(key) {
-    return approaching===key || (speaker?.actorKey===key && !!neighborDialogue?.state.open);
+    return approaching===key || (speaker?.actorKey===key && !!neighborDialogue?.state.open)
+      || actorStates[key]?.replyUntil > clockNow;
   }
   // Pause the patrol, including its stride phase, from the instant of a
   // greeting request. Restart at the same place when the visitor leaves.
@@ -1567,6 +1580,7 @@
     triggerHop: triggerHop,
     triggerEmote: triggerEmote,
     triggerSpeech: triggerSpeech,
+    speechFor,
     drawRiggedActor: drawRiggedActor,
     drawFaceAndEmote: drawFaceAndEmote,
     performHeroAction: performHeroAction,

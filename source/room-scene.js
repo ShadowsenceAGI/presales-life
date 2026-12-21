@@ -330,7 +330,7 @@
     window.CozyScenes?.drawOverActors(c, room.id, t, interaction);
     const bubbleLift = window.CozyCamera ? 198 : 162;
     if (dutyState?.speech && window.CozyWorld) {
-      window.CozyWorld.drawSpeechBubble(c, nx, ny - bubbleLift, dutyState.speech, room.color, t * 3.2);
+      window.CozyWorld.drawSpeechBubble(c, nx, ny - bubbleLift, dutyState.speech, room.color, t * 3.2, true);
     } else if (operating && interaction.elapsed > 0.5 && interaction.elapsed < 2.7) {
       const text = {
         intel: '看看这条线索 ✦',

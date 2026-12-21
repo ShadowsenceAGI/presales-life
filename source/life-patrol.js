@@ -8,7 +8,8 @@ function create(layout){
  function yieldForRoute(){entries.forEach(e=>{e.mover.halt();e.hold=true;});}
  function update(dt,hero){if(dt<=0)return;for(const e of entries){
   const s=e.mover.state,near=Math.hypot(hero.x-s.x,hero.y-s.y)<110;
-  if(hero.walking||near){if(!e.hold)e.mover.halt();e.hold=true;e.mover.advance(dt);continue;}
+  const listening=window.CozyActing?.waitingFor?.(layout.id+'_'+e.n.id);
+  if(hero.walking||near||listening){if(!e.hold)e.mover.halt();e.hold=true;e.mover.advance(dt);continue;}
   if(e.hold){e.hold=false;pathTo(e);}
   const next=e.mover.advance(dt);
   if(!next.walking){e.wait+=dt;if(e.wait>1.5){e.wait=0;e.target=1-e.target;pathTo(e);}}
