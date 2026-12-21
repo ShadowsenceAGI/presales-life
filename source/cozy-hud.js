@@ -659,7 +659,7 @@
   }, { passive: true });
 
   // 7. Click-Anywhere-on-World Floor Walking + Click Hero to Emote! + Touch Virtual Joystick!
-  var touchStick = { active: false, id: -1, sx: 0, sy: 0, vx: 0, vy: 0, moved: false };
+  var touchStick = { active: false, id: -1, sx: 0, sy: 0, vx: 0, vy: 0, moved: false, running: false };
   var stickRing = document.createElement('div');
   stickRing.className = 'cozy-touch-stick';
   stickRing.hidden = true;
@@ -685,6 +685,7 @@
       touchStick.vx = 0;
       touchStick.vy = 0;
       touchStick.moved = false;
+      touchStick.running = false;
       stickRing.style.left = e.clientX + 'px';
       stickRing.style.top = e.clientY + 'px';
       stickRing.querySelector('i').style.transform = 'translate(0px,0px)';
@@ -707,11 +708,18 @@
       var dist = Math.hypot(dx, dy);
       if (dist > 14) {
         touchStick.moved = true;
+        // A little hysteresis keeps a steady thumb from toggling the gait.
+        touchStick.running = dist >= (touchStick.running ? 21 : 24);
         stickRing.hidden = false;
         var clamped = Math.min(36, dist);
         touchStick.vx = dx / dist * clamped / 36;
         touchStick.vy = dy / dist * clamped / 36;
         stickRing.querySelector('i').style.transform = 'translate(' + ((dx / dist) * clamped).toFixed(1) + 'px,' + ((dy / dist) * clamped).toFixed(1) + 'px)';
+      } else if (touchStick.moved) {
+        // Stay in the same drag so the release cannot become a floor click.
+        touchStick.vx = touchStick.vy = 0;
+        touchStick.running = false;
+        stickRing.querySelector('i').style.transform = 'translate(0px,0px)';
       }
     }, { passive: true });
 
@@ -728,6 +736,7 @@
     };
     window.addEventListener('pointerup', endTouch, { passive: true });
     window.addEventListener('pointercancel', endTouch, { passive: true });
+    canvasEl.addEventListener('lostpointercapture', endTouch, { passive: true });
     window.addEventListener('blur', endTouch);
 
     canvasEl.addEventListener('click', function (e) {
@@ -875,13 +884,14 @@
   function driveContinuousMovement(now) {
     var hideRecenter = !Cam?.isPanned;
     if (recenterBtn.hidden !== hideRecenter) recenterBtn.hidden = hideRecenter;
-    var hasInput = heldKeys.size > 0 || (touchStick.active && touchStick.moved);
+    const steering = touchStick.active && (touchStick.vx !== 0 || touchStick.vy !== 0);
+    var hasInput = heldKeys.size > 0 || steering;
     var blocked = htmlRoot.classList.contains('board-open') || !!document.querySelector('dialog[open]');
     if (hasInput && !blocked) {
       ctrlHint.classList.add('is-faded');
       if (now - lastMovePush > 45) {
-        var vx = touchStick.active && touchStick.moved ? touchStick.vx : 0;
-        var vy = touchStick.active && touchStick.moved ? touchStick.vy : 0;
+        var vx = steering ? touchStick.vx : 0;
+        var vy = steering ? touchStick.vy : 0;
         if (heldKeys.has('KeyA') || heldKeys.has('ArrowLeft')) vx -= 1;
         if (heldKeys.has('KeyD') || heldKeys.has('ArrowRight')) vx += 1;
         if (heldKeys.has('KeyW') || heldKeys.has('ArrowUp')) vy -= 1;
@@ -896,7 +906,7 @@
           vy /= len;
           lastMovePush = now;
           wasDrivingMove = true;
-          const gait = slowWalk || (touchStick.active && len < .66) ? 'walk' : 'run';
+          const gait = slowWalk || (steering && !touchStick.running) ? 'walk' : 'run';
           if (isWork) window.IndoorPreview?.stepMove?.(vx, vy, gait);
           else window.LifePreview?.stepMove?.(vx, vy, gait);
         }

@@ -138,7 +138,7 @@
     '<span>数字选地点，E 互动，Esc 停步或收起</span>' +
     '<span>N 找伙伴，Q 看提示，G 做动作，F 问好</span>' +
     '<span>V 切镜头，H 隐藏或恢复界面</span>' +
-    '<span>手机在左下方轻推慢走，推远跑步</span>';
+    '<span>左下轻推慢走，推远跑步，回中或松手停步</span>';
   caption.append(shortcuts);
   const all = document.createElement('button');
   all.type = 'button';

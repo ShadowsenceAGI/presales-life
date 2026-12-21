@@ -89,7 +89,7 @@ Choose **轻盈 Q 版** or **经典 Q 版** under **设置 → 星澈的形象**
 
 | Action | Mouse or touch | Keys |
 | --- | --- | --- |
-| Move | Click the floor. On touch screens, drag from the lower left. Short drags walk, longer drags run. | `WASD` or arrows, hold `Shift` to walk, `Esc` to stop |
+| Move | Click the floor to go there. On a touch screen, drag from the lower left to walk and drag farther to run. Return to the starting point or lift your finger to stop. | `WASD` or arrows, hold `Shift` to walk, `Esc` to stop |
 | Find a person or place | Tap **伙伴**, a character, a marker or a destination | `N` people, `E` interact, number keys for destinations |
 | Emote | Tap Xingche or **动作** | `G` actions, `F` wave |
 | Get a suggestion | **AI 智脑** | `Q` |

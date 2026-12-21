@@ -15,7 +15,7 @@ To keep the browser closed, use `node tools/serve.mjs --no-open --port 18796`. U
 | 工作街、房间与人物对话 | `index.html#town` | `source/layouts.js`、`room-scene.js`、`cozy-acting.js` |
 | 闯关、工位、导出 | 工作街 → 继续项目 | `source/presales-games.js`、`workbench.js`、`project-notes.js` |
 | 生活街、小家、商店 | `life.html#street`、`life.html#home` | `source/life.js`、`life-scene.js`、`life-store.js` |
-| 手机和桌面布局 | 三处场景的设置与伙伴菜单 | `source/play-shell.js`、`play-shell.css`、`desk.css` |
+| 触控、键盘和界面布局 | 工作街、生活街和小家的设置与伙伴菜单 | `source/cozy-hud.js`、`play-shell.js`、`play-shell.css`、`desk.css` |
 
 ## 改完怎样检查
 
@@ -36,6 +36,14 @@ npm run validate:motion
 ```
 
 These optional checks use the pinned Node canvas dependency. Keep the browser runtime in plain JavaScript, CSS and Canvas. Test both a desktop window and a narrow touch viewport. For changes to a gesture, include the actor, direction, time or frame, and steps to trigger it inside a scene.
+
+### 三个容易漏掉的交互
+
+| 场景 | 操作 | 预期 |
+| --- | --- | --- |
+| 工作街 | 靠近巡逻中的顾言，按 `F` 问好 | 最近的一人回应。说话时停步，回复结束后从原处继续巡逻。气泡避开两人的脸。 |
+| 触屏移动 | 按住左下方空地，依次轻推、推远、回中停一秒，再反向推并松手 | 先走后跑，回中时停住。反向能重新起步，松手后不会再走向触点。 |
+| 小家 | 点「沙发小憩」，到达前改点「找妈妈」。对话后再坐下 | 第一次取消不加数值。坐稳后只结算一次，恢复提示在两侧按钮之间。 |
 
 `npm run preview:motion` 会更新说明页的动画。安装 FFmpeg 后可用 `npm run preview:duo` 在 `dist/` 导出两套星澈的同屏视频。历史研究命令 `validate:motion:legacy` 需要早期研究时保存的本地对照稿，日常开发使用 `validate:motion`。图鉴页底部保留早期动作台。早期 B 组的部件索引可在安装渲染依赖后用 `node source/author-cast-b.mjs --base` 从公开图集重新生成。
 
